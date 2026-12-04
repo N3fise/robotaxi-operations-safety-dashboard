@@ -1,0 +1,57 @@
+{
+  "dataset_name": "Mowasalat Robotaxi Test Routes",
+  "city": "Doha",
+  "country": "Qatar",
+  "timezone": "Asia/Qatar",
+  "operator": "Mowasalat (Karwa)",
+  "regulatory_authority": "Qatar Ministry of Transport",
+  "source_id": "MOT_001",
+  "publication_date": "2026-07-07",
+  "data_type": "Real Public",
+  "routes": [
+    {
+      "route_id": "R001",
+      "route_name": "Old Doha Port - The Gate Mall",
+      "origin": "Old Doha Port",
+      "destination": "The Gate Mall",
+      "approval_status": "Tested and Approved",
+      "deployment_status": "Announced for Phase 2",
+      "phase": 2,
+      "geometry": null,
+      "distance_km": null,
+      "source_id": "MOT_001"
+    },
+    {
+      "route_id": "R002",
+      "route_name": "Souq Waqif - Sheraton Doha Hotel",
+      "origin": "Souq Waqif",
+      "destination": "Sheraton Doha Hotel",
+      "approval_status": "Tested and Approved",
+      "deployment_status": "Announced for Phase 2",
+      "phase": 2,
+      "geometry": null,
+      "distance_km": null,
+      "source_id": "MOT_001"
+    },
+    {
+      "route_id": "R003",
+      "route_name": "MIA - West Bay",
+      "origin": "Museum of Islamic Art",
+      "destination": "West Bay",
+      "approval_status": "Tested and Approved",
+      "deployment_status": "Announced for Phase 2",
+      "phase": 2,
+      "geometry": null,
+      "distance_km": null,
+      "source_id": "MOT_001"
+    }
+  ],
+  "limitations": [
+    "Official route endpoints are publicly reported.",
+    "Exact approved road geometry is not publicly available in the source.",
+    "Route distances have not been verified.",
+    "Current operational status has not been verified.",
+    "Simulated vehicle positions must not be presented as real telemetry.",
+    "Route-level geofence compliance cannot be verified without official geometry."
+  ]
+}

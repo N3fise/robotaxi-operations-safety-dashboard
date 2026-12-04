@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font:13px system-ui,sans-serif; color:#475569; background:#fff; border:1px solid #DCE8F0; border-radius:14px; overflow:hidden; }
+#map { height:510px; background:#E8EEF5; }
+#bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:14px; border-bottom:1px solid #DCE8F0; }
+#state { color:#1E3A5F; margin-right:auto; font-size:13px; }
+button { cursor:pointer; padding:8px 12px; border:1px solid #DCE8F0; background:#F4F7FB; color:#1E3A5F; border-radius:8px; font:600 12px system-ui; }
+button:hover,button:focus-visible { border-color:#0D9488; color:#0F766E; background:#F0FDFA; }
+#legend { flex-basis:100%; display:flex; flex-wrap:wrap; gap:8px 14px; font-size:11px; color:#475569; padding-top:6px; }
+.legend-item { display:inline-flex; align-items:center; gap:5px; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid #64748B; }
+#detail { padding:16px; border-top:1px solid #DCE8F0; line-height:1.5; }
+.detail-heading { font-weight:750; color:#1E3A5F; font-size:16px; margin-bottom:10px; }
+.detail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(115px,1fr)); gap:8px; }
+.detail-cell { background:#F4F7FB; border:1px solid #DCE8F0; border-radius:8px; padding:9px; overflow-wrap:anywhere; }
+.detail-label { display:block; font-size:11px; color:#64748B; }
+.detail-value { display:block; font-weight:700; color:#1E3A5F; margin-top:4px; }
+#routeInfo { margin-top:12px; font-size:12px; color:#475569; }
+.progress-track { height:7px; background:#E8EEF5; border-radius:10px; margin-top:8px; overflow:hidden; }
+#progress { height:100%; background:#0D9488; border-radius:10px; width:0%; }
+#note { padding:12px 14px; font-size:11px; color:#64748B; background:#F4F7FB; border-top:1px solid #DCE8F0; line-height:1.5; }
+.car { background:none; border:0; }
+.leaflet-popup-content-wrapper { border-radius:12px; color:#1E3A5F; }
+@media(max-width:600px) { #map {height:420px;} #bar {padding:10px;} #state {flex-basis:100%;} #detail {padding:10px;} }
+</style>
+</head>
+
+<body>
+
+<div id="bar">
+    <b id="state">Waiting for data</b>
+    <button id="fit">Fit map</button>
+    <button id="toggleEvents">Hide events</button>
+    <button id="toggleRoute">Hide route</button>
+    <button id="toggleODD">Hide ODD</button>
+
+    <div id="legend"><span class="legend-item"><i class="dot" style="background:#22C55E"></i>Low</span><span class="legend-item"><i class="dot" style="background:#EAB308"></i>Medium</span><span class="legend-item"><i class="dot" style="background:#F97316"></i>High</span><span class="legend-item"><i class="dot" style="background:#EF4444"></i>Critical</span><span class="legend-item"><i class="dot" style="background:#94A3B8"></i>Unknown</span><span>Dashed orange ring: Pickup</span><span>! Recorded scenario event</span></div>
+</div>
+
+<div id="map"></div>
+
+<div id="detail">
+    <div id="vehicleInfo">
+        Select a vehicle to inspect its route.
+    </div>
+
+    <div id="routeInfo"></div>
+
+    <div class="progress-track">
+        <div id="progress"></div>
+    </div>
+</div>
+
+<div id="note">
+   SYNTHETIC SIMULATION | Road-based movement across five Doha zones.
+Road geometry: OpenStreetMap / OSRM.
+Recorded event markers show scenario-injection locations, not current vehicle positions or real crashes. Routes and green dashed ODD boundaries are synthetic, not official Mowasalat authorizations. Blue: service route; dashed orange: pickup route.
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const send = (type, extra = {}) =>
+    parent.postMessage({
+        isStreamlitMessage: true,
+        type,
+        ...extra
+    }, "*");
+
+const isMoving = v => ["In Service", "Heading to Pickup"].includes(v.status);
+
+const colors = {
+    Low: "#22c55e",
+    Medium: "#eab308",
+    High: "#f97316",
+    Critical: "#ef4444",
+    Unknown: "#94a3b8"
+};
+
+let map;
+let markers = new Map();
+let routes = {};
+
+let selected = null;
+let lastZone = null;
+let lastTick = null;
+let running = false;
+
+let routeLine = null;
+let startMarker = null;
+let endMarker = null;
+let displayedRoute = null;
+let showRoute = true;
+let oddLayer = null;
+let oddKey = null;
+let showODD = true;
+let eventLayer = null;
+let eventKey = null;
+let showEvents = true;
+function drawEvents(events) {
+    const key = JSON.stringify(events);
+    if (key === eventKey) return false;
+    eventKey = key;
+    if (eventLayer) eventLayer.remove();
+    eventLayer = L.featureGroup();
+    const groups = new Map();
+    for (const e of events) {
+        if (!Number.isFinite(e.latitude) || !Number.isFinite(e.longitude)) continue;
+        const location = JSON.stringify([e.latitude, e.longitude]);
+        if (!groups.has(location)) groups.set(location, []);
+        groups.get(location).push(e);
+    }
+    for (const group of groups.values()) {
+        const e = group[0];
+        const priority = ["Unknown", "Low", "Medium", "High", "Critical"];
+        const level = group.reduce((best, item) => priority.indexOf(item.risk_level) > priority.indexOf(best) ? item.risk_level : best, "Unknown");
+        const c = group.some(item => item.geographic_odd === "Outside") ? "#dc2626" : (colors[level] || colors.Unknown);
+        const icon = L.divIcon({className:"car", iconSize:[26,26], iconAnchor:[13,13], html:`<div style="background:${c};border:2px solid white;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;color:white;font-weight:bold">${group.length > 1 ? group.length : "!"}</div>`});
+        const popup = document.createElement("div");
+        for (const item of group) {
+            const section = document.createElement("div");
+            section.style.marginBottom = "8px";
+            for (const line of ["SYNTHETIC EVENT", item.scenario, `${item.vehicle_id} | ${item.zone}`, `Risk: ${item.risk_level} | ODD: ${item.odd_assessment}`, `Geographic: ${item.geographic_odd || "Unknown"}`, `Tick ${item.tick} | ${item.elapsed_seconds} s`, `${item.latitude}, ${item.longitude}`, item.risk_reasons]) {
+                const row = document.createElement("div"); row.textContent = line ?? ""; section.appendChild(row);
+            }
+            popup.appendChild(section);
+        }
+        L.marker([e.latitude,e.longitude], {icon, zIndexOffset:1000}).bindPopup(popup,{maxHeight:280}).addTo(eventLayer);
+    }
+    if (showEvents) eventLayer.addTo(map);
+    return true;
+}
+
+function drawODD(a) {
+    const key = JSON.stringify([a.zone, a.geofences]);
+    if (key === oddKey) return;
+    oddKey = key;
+    if (oddLayer) oddLayer.remove();
+    oddLayer = null;
+    if (!a.geofences) return;
+    oddLayer = L.geoJSON(a.geofences, {
+        filter: f => a.zone === "All zones" || f.properties.zone === a.zone,
+        style: {color: "#15803d", weight: 2, dashArray: "6 4", fillColor: "#34D399", fillOpacity: 0.07},
+        onEachFeature: (f, layer) => layer.bindTooltip(f.properties.zone + " — Synthetic ODD")
+    });
+    if (showODD) oddLayer.addTo(map);
+}
+
+
+// POSITION ALONG ROAD GEOMETRY
+
+function positionOnRoute(route, distance) {
+
+    const points = route.coordinates;
+    const distances = route.cumulative_distances;
+
+    distance = Math.max(
+        0,
+        Math.min(distance, distances[distances.length - 1])
+    );
+
+    let low = 0;
+    let high = distances.length - 1;
+
+    while (low < high) {
+
+        const mid = Math.floor((low + high + 1) / 2);
+
+        if (distances[mid] <= distance) {
+            low = mid;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    const i = Math.min(low, points.length - 2);
+
+    const start = points[i];
+    const end = points[i + 1];
+
+    const length = distances[i + 1] - distances[i];
+
+    const fraction = length > 0
+        ? (distance - distances[i]) / length
+        : 0;
+
+    const lat = start[0] +
+        (end[0] - start[0]) * fraction;
+
+    const lon = start[1] +
+        (end[1] - start[1]) * fraction;
+
+    const dy = end[0] - start[0];
+
+    const dx = (end[1] - start[1]) *
+        Math.cos(lat * Math.PI / 180);
+
+    const heading =
+        Math.atan2(dx, dy) * 180 / Math.PI;
+
+    return {
+        lat,
+        lon,
+        heading
+    };
+}
+
+
+// VEHICLE ICON
+
+function vehicleIcon(v, angle) {
+
+    const c = colors[v.risk_level] || colors.Unknown;
+
+    return L.divIcon({
+
+        className: "car",
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+
+        html: `
+        <svg width="28" height="28" viewBox="0 0 28 28">
+
+            <circle cx="14" cy="14" r="13"
+                fill="${c}" opacity=".20"/>
+            ${v.status === "Heading to Pickup" ? '<circle cx="14" cy="14" r="12" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>' : ""}
+
+            <g class="vehicle-heading"
+               transform="rotate(${angle} 14 14)">
+
+                <rect x="8" y="5"
+                    width="12" height="19" rx="4"
+                    fill="${c}" stroke="#172331"
+                    stroke-width="1.5"/>
+
+                <path d="M10 10 L18 10 L17 14 L11 14Z"
+                    fill="#172331"/>
+
+                <path d="M10 4 L14 0 L18 4"
+                    fill="${c}"/>
+
+            </g>
+        </svg>`
+    });
+}
+
+
+function rotateVehicle(m, angle) {
+
+    const element = m.marker.getElement();
+
+    const heading = element?.querySelector(
+        ".vehicle-heading"
+    );
+
+    if (heading) {
+        heading.setAttribute(
+            "transform",
+            `rotate(${angle} 14 14)`
+        );
+    }
+
+    m.angle = angle;
+}
+
+
+// ROUTE DISPLAY
+
+function clearRoute() {
+
+    if (routeLine) routeLine.remove();
+    if (startMarker) startMarker.remove();
+    if (endMarker) endMarker.remove();
+
+    routeLine = null;
+    startMarker = null;
+    endMarker = null;
+    displayedRoute = null;
+}
+
+
+function drawRoute(v) {
+
+    const route = v ? routes[v.route_id] : null;
+
+    if (!showRoute || !route) {
+        clearRoute();
+        return;
+    }
+
+    if (displayedRoute === v.route_id) return;
+
+    clearRoute();
+
+    routeLine = L.polyline(
+        route.coordinates,
+        {
+            color: v.route_id.startsWith("PU-") ? "#f59e0b" : "#2563eb",
+            dashArray: v.route_id.startsWith("PU-") ? "8 6" : null,
+            weight: 5,
+            opacity: 0.85
+        }
+    ).addTo(map);
+
+    startMarker = L.circleMarker(
+        route.start,
+        {
+            radius: 7,
+            color: "#ffffff",
+            fillColor: "#16a34a",
+            fillOpacity: 1,
+            weight: 2
+        }
+    ).addTo(map).bindTooltip("Route start");
+
+    endMarker = L.circleMarker(
+        route.destination,
+        {
+            radius: 7,
+            color: "#ffffff",
+            fillColor: "#dc2626",
+            fillOpacity: 1,
+            weight: 2
+        }
+    ).addTo(map).bindTooltip("Destination");
+
+    displayedRoute = v.route_id;
+}
+
+
+// VEHICLE DETAILS
+
+function showDetails(v) {
+
+    const info = document.getElementById("vehicleInfo");
+    const routeInfo = document.getElementById("routeInfo");
+    const progress = document.getElementById("progress");
+
+    if (!v) {
+
+        info.textContent =
+            "Select a vehicle to inspect its route.";
+
+        routeInfo.textContent = "";
+        progress.style.width = "0%";
+
+        clearRoute();
+        return;
+    }
+
+    info.replaceChildren();
+    const heading = document.createElement("div");
+    heading.className = "detail-heading";
+    heading.textContent = `${v.vehicle_id} · ${v.zone}`;
+    info.appendChild(heading);
+    const grid = document.createElement("div");
+    grid.className = "detail-grid";
+    const fmt = (x, unit) => x == null || !Number.isFinite(Number(x)) ? "Unknown" : `${Number(x).toFixed(1)}${unit}`;
+    for (const [label, value] of [
+        ["Status", v.status], ["Speed", fmt(v.speed_kmh, " km/h")],
+        ["Battery", fmt(v.battery_level, "%")], ["Passengers", v.passenger_count ?? "Unknown"],
+        ["Risk", v.risk_level], ["Partial ODD", v.odd_assessment],
+        ["Geographic ODD", v.geographic_odd || "Unknown"]
+    ]) {
+        const cell = document.createElement("div"); cell.className = "detail-cell";
+        const l = document.createElement("span"); l.className = "detail-label"; l.textContent = label;
+        const val = document.createElement("span"); val.className = "detail-value"; val.textContent = value ?? "Unknown";
+        if (label === "Risk") cell.style.borderLeft = `4px solid ${colors[v.risk_level] || colors.Unknown}`;
+        if (label.includes("ODD") && ["Outside", "Violation"].includes(value)) cell.style.borderLeft = "4px solid #EF4444";
+        cell.append(l, val); grid.appendChild(cell);
+    }
+    info.appendChild(grid);
+    const reasons = document.createElement("div");
+    reasons.style.marginTop = "10px";
+    reasons.textContent = `Risk reasons: ${v.risk_reasons || "None recorded"}`;
+    info.appendChild(reasons);
+
+    if (v.route_id && routes[v.route_id]) {
+
+        const pct = Number(v.route_progress_pct);
+
+        routeInfo.textContent =
+            `${v.route_id.startsWith("PU-") ? "Pickup route" : "Service route"}: ${v.route_id}` +
+            ` | Progress: ${pct.toFixed(1)}%` +
+            ` | Distance: ${Number(v.route_distance_m).toFixed(0)} m` +
+            ` | Road-based simulation`;
+
+        progress.style.width = `${pct}%`;
+
+    } else {
+
+        routeInfo.textContent =
+            "No assigned road route";
+
+        progress.style.width = "0%";
+    }
+
+    drawRoute(v);
+}
+
+
+// FIT MAP
+
+function fit() {
+
+    if (!map) return;
+
+    const points = [...markers.values()]
+        .map(m => m.target);
+
+    if (showODD && oddLayer && oddLayer.getBounds().isValid()) {
+        points.push(oddLayer.getBounds().getSouthWest(), oddLayer.getBounds().getNorthEast());
+    }
+    if (routeLine) {
+        points.push(...routeLine.getLatLngs());
+    }
+
+    if (showEvents && eventLayer && eventLayer.getBounds().isValid()) {
+        points.push(eventLayer.getBounds().getSouthWest(), eventLayer.getBounds().getNorthEast());
+    }
+    if (!points.length) return;
+    map.fitBounds(
+        L.latLngBounds(points),
+        {
+            padding: [45, 45],
+            maxZoom: lastZone === "All zones" ? 13 : 17
+        }
+    );
+}
+
+
+// INITIALIZE MAP
+
+function initializeMap() {
+
+    if (!window.L) {
+
+        document.getElementById("state").textContent =
+            "Leaflet unavailable — check internet connection";
+
+        return false;
+    }
+
+    map = L.map("map").setView(
+        [25.34, 51.51],
+        11
+    );
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors",
+            maxZoom: 19
+        }
+    ).addTo(map);
+
+    document.getElementById("fit").onclick = fit;
+    document.getElementById("toggleEvents").onclick = () => {
+        showEvents = !showEvents;
+        if (eventLayer) { if (showEvents) eventLayer.addTo(map); else eventLayer.remove(); }
+        document.getElementById("toggleEvents").textContent = showEvents ? "Hide events" : "Show events";
+    };
+    document.getElementById("toggleODD").onclick = () => {
+        showODD = !showODD;
+        if (oddLayer) {
+            if (showODD) oddLayer.addTo(map); else oddLayer.remove();
+        }
+        document.getElementById("toggleODD").textContent = showODD ? "Hide ODD" : "Show ODD";
+    };
+
+    document.getElementById("toggleRoute").onclick = () => {
+
+        showRoute = !showRoute;
+
+        document.getElementById("toggleRoute").textContent =
+            showRoute ? "Hide route" : "Show route";
+
+        showDetails(
+            selected && markers.has(selected)
+                ? markers.get(selected).v
+                : null
+        );
+    };
+
+    return true;
+}
+
+
+// RENDER DATA FROM STREAMLIT
+
+function render(a) {
+
+
+
+    if (!map && !initializeMap()) return;
+
+    routes = a.routes || {};
+    drawODD(a);
+    const eventsChanged = drawEvents(a.events || []);
+    document.getElementById("detail").style.display = a.event_only ? "none" : "";
+    document.getElementById("toggleRoute").style.display = a.event_only ? "none" : "";
+
+    const reset =
+        lastTick !== null && a.tick < lastTick;
+
+    const changed = lastZone !== a.zone;
+
+    running = a.running;
+
+    document.getElementById("state").textContent =
+        (running ? "● Running" : "Ⅱ Paused") +
+        ` | ${a.vehicles.length} vehicles` +
+        ` | Tick ${a.tick}` + ` | ${(a.events || []).length} events`;
+    if (a.event_only) document.getElementById("state").textContent = `${(a.events || []).length} recorded events`;
+
+    const ids = new Set(
+        a.vehicles.map(v => v.vehicle_id)
+    );
+
+    for (const [id, m] of markers) {
+
+        if (!ids.has(id)) {
+            m.marker.remove();
+            markers.delete(id);
+        }
+    }
+
+    for (const v of a.vehicles) {
+
+        if (!Number.isFinite(v.latitude) ||
+            !Number.isFinite(v.longitude)) continue;
+
+        const target = L.latLng(
+            v.latitude,
+            v.longitude
+        );
+
+        let m = markers.get(v.vehicle_id);
+
+        if (!m) {
+
+            const angle = Number(v.heading || 0);
+
+            const marker = L.marker(
+                target,
+                {icon: vehicleIcon(v, angle)}
+            ).addTo(map);
+
+            m = {
+                marker,
+                target,
+                from: target,
+                start: 0,
+                duration: 0,
+                angle,
+                v,
+                route: null,
+                displayedDistance:
+                    Number(v.route_distance_m || 0)
+            };
+
+            markers.set(v.vehicle_id, m);
+
+            marker.on("click", () => {
+
+                selected = v.vehicle_id;
+                showDetails(m.v);
+            });
+
+        } else {
+
+            const oldVehicle = m.v;
+            const from = m.marker.getLatLng();
+
+            const moved =
+                !m.target.equals(target, 1e-10);
+
+            if (moved) {
+
+                m.from = from;
+                m.target = target;
+                m.start = performance.now();
+
+                const route = routes[v.route_id];
+
+                const canFollowRoute =
+                    route &&
+                    oldVehicle.route_id === v.route_id &&
+                    !reset;
+
+                m.route = canFollowRoute ? route : null;
+
+                m.fromDistance = m.displayedDistance;
+
+                m.toDistance =
+                    Number(v.route_distance_m || 0);
+
+                const animateMovement =
+                    running &&
+                    !reset &&
+                    canFollowRoute &&
+                    (
+                        isMoving(v) ||
+                        (
+                            canFollowRoute &&
+                            isMoving(oldVehicle) &&
+                            Number(v.route_progress_pct) >= 100
+                        )
+                    );
+
+                m.duration = animateMovement
+                    ? Math.max(100, Number(a.interval) * 1000)
+                    : 0;
+
+                if (!m.route) {
+
+                    const dy = target.lat - from.lat;
+
+                    const dx = (target.lng - from.lng) *
+                        Math.cos(from.lat * Math.PI / 180);
+
+                    m.angle =
+                        Math.atan2(dx, dy) * 180 / Math.PI;
+                }
+            }
+
+            if (!running || reset ||
+                v.status === "Out of Service" ||
+                (!m.duration && !isMoving(v))) {
+
+                m.duration = 0;
+                m.marker.setLatLng(target);
+
+                m.displayedDistance =
+                    Number(v.route_distance_m || 0);
+
+                m.angle = Number(v.heading || 0);
+            }
+
+            if (!m.duration) {
+
+                m.marker.setLatLng(target);
+
+                m.displayedDistance =
+                    Number(v.route_distance_m || 0);
+            }
+
+            if (oldVehicle.risk_level !== v.risk_level || oldVehicle.status !== v.status) {
+                m.marker.setIcon(vehicleIcon(v, m.angle));
+            }
+
+            m.v = v;
+
+            rotateVehicle(m, m.angle);
+        }
+    }
+
+    if (selected && !markers.has(selected)) {
+        selected = null;
+    }
+
+    showDetails(
+        selected ? markers.get(selected).v : null
+    );
+
+    lastZone = a.zone;
+    lastTick = a.tick;
+
+    if (changed || reset || (a.event_only && eventsChanged)) fit();
+
+    map.invalidateSize();
+}
+
+
+// ANIMATION LOOP
+
+function animate(now) {
+
+    for (const m of markers.values()) {
+
+        if (!m.duration) continue;
+
+        const t = Math.min(
+            1,
+            (now - m.start) / m.duration
+        );
+
+        if (m.route) {
+
+            const distance =
+                m.fromDistance +
+                (m.toDistance - m.fromDistance) * t;
+
+            const p = positionOnRoute(
+                m.route,
+                distance
+            );
+
+            m.marker.setLatLng([p.lat, p.lon]);
+
+            m.displayedDistance = distance;
+
+            rotateVehicle(m, p.heading);
+
+        } else {
+
+            m.marker.setLatLng([
+                m.from.lat +
+                    (m.target.lat - m.from.lat) * t,
+
+                m.from.lng +
+                    (m.target.lng - m.from.lng) * t
+            ]);
+        }
+
+        if (t >= 1) {
+
+            m.duration = 0;
+            m.marker.setLatLng(m.target);
+
+            m.displayedDistance =
+                Number(m.v.route_distance_m || 0);
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+
+window.addEventListener("message", e => {
+
+    if (
+        e.source === parent &&
+        e.data?.type === "streamlit:render"
+    ) {
+        render(e.data.args);
+    }
+});
+
+send(
+    "streamlit:componentReady",
+    {apiVersion: 1}
+);
+
+let previousHeight = 0;
+function syncHeight() {
+    const height = Math.ceil(document.body.getBoundingClientRect().height) + 2;
+    if (height !== previousHeight) {
+        previousHeight = height;
+        send("streamlit:setFrameHeight", {height});
+    }
+}
+new ResizeObserver(syncHeight).observe(document.body);
+syncHeight();
+
+requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>

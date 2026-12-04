@@ -1,0 +1,5 @@
+event_id,event_date,date_precision,event_title,description,phase,source_id,data_type
+E001,2025-08,Month,Initial Pilot Launch,Start of supervised autonomous robotaxi trials,Phase 1,MOT_001,Real Public
+E002,2025-12,Month,Commercial Pilot Launch,Pilot commercial service launched through the Karwa application,Phase 1,MOT_001,Real Public
+E003,2026-07-07,Day,Phase 1 Results,2500 pilot trips and 94 percent intervention-free success reported,Phase 1,MOT_001,Real Public
+E004,2026-11-22,Day,Phase 2 Launch,Start of Level 4 trials with two electric robotaxis,Phase 2,MOT_002,Real Public

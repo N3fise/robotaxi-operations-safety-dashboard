@@ -1,0 +1,190 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "Education City",
+        "synthetic": true,
+        "official": false,
+        "buffer_m_approx": 350,
+        "method": "Buffered route bounding rectangle"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.43111491794699,
+              25.306881910887533
+            ],
+            [
+              51.44629008205301,
+              25.306881910887533
+            ],
+            [
+              51.44629008205301,
+              25.322410089112466
+            ],
+            [
+              51.43111491794699,
+              25.322410089112466
+            ],
+            [
+              51.43111491794699,
+              25.306881910887533
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "Lusail",
+        "synthetic": true,
+        "official": false,
+        "buffer_m_approx": 350,
+        "method": "Buffered route bounding rectangle"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.482772923548815,
+              25.403009910887533
+            ],
+            [
+              51.50438107645119,
+              25.403009910887533
+            ],
+            [
+              51.50438107645119,
+              25.431499089112467
+            ],
+            [
+              51.482772923548815,
+              25.431499089112467
+            ],
+            [
+              51.482772923548815,
+              25.403009910887533
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "Msheireb",
+        "synthetic": true,
+        "official": false,
+        "buffer_m_approx": 350,
+        "method": "Buffered route bounding rectangle"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.51638872896623,
+              25.277843910887533
+            ],
+            [
+              51.53472727103377,
+              25.277843910887533
+            ],
+            [
+              51.53472727103377,
+              25.295038089112467
+            ],
+            [
+              51.51638872896623,
+              25.295038089112467
+            ],
+            [
+              51.51638872896623,
+              25.277843910887533
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "The Pearl",
+        "synthetic": true,
+        "official": false,
+        "buffer_m_approx": 350,
+        "method": "Buffered route bounding rectangle"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.536664335429634,
+              25.362434910887533
+            ],
+            [
+              51.55760166457036,
+              25.362434910887533
+            ],
+            [
+              51.55760166457036,
+              25.377573089112467
+            ],
+            [
+              51.536664335429634,
+              25.377573089112467
+            ],
+            [
+              51.536664335429634,
+              25.362434910887533
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "West Bay",
+        "synthetic": true,
+        "official": false,
+        "buffer_m_approx": 350,
+        "method": "Buffered route bounding rectangle"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.51995957680248,
+              25.318465910887532
+            ],
+            [
+              51.54185042319752,
+              25.318465910887532
+            ],
+            [
+              51.54185042319752,
+              25.334656089112467
+            ],
+            [
+              51.51995957680248,
+              25.334656089112467
+            ],
+            [
+              51.51995957680248,
+              25.318465910887532
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

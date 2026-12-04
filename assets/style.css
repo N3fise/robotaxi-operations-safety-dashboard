@@ -1,0 +1,67 @@
+:root{--primary:#0D9488;--heading:#1E3A5F;--background:#F4F7FB;--card:#FFFFFF;--border:#DCE8F0;--muted:#64748B}
+.stApp{background-color:var(--background)}
+.block-container{max-width:1600px;padding-top:2rem;padding-bottom:2rem}
+h1,h2,h3,h4{color:var(--heading)!important;letter-spacing:-.5px}h1{font-weight:750!important}h2,h3{font-weight:650!important}
+[data-testid="stSidebar"]{background:#fff;border-right:1px solid var(--border)}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:8px}
+[data-testid="stSidebar"] [role="radiogroup"] label{padding:10px 12px;border-radius:8px;transition:background-color .2s ease}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover{background:#F0FDFA}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){background:#CCFBF1;color:#0F766E;font-weight:600}
+[data-testid="stMetric"]{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;min-height:108px;box-shadow:0 3px 12px rgba(30,58,95,.04);transition:box-shadow .2s ease}
+[data-testid="stMetric"]:hover{box-shadow:0 6px 18px rgba(30,58,95,.09)}
+[data-testid="stMetricLabel"]{color:var(--muted);font-weight:500}
+[data-testid="stMetricValue"]{color:var(--heading);font-weight:700;font-size:clamp(1.15rem,1.7vw,1.9rem)}
+[data-testid="stPlotlyChart"]{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:0 3px 12px rgba(30,58,95,.03)}
+[data-testid="stDataFrame"]{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.stButton button,.stDownloadButton button{border-radius:8px;font-weight:600;transition:background-color .2s ease}
+.stButton button:hover,.stDownloadButton button:hover{border-color:var(--primary);color:var(--primary)}
+[data-testid="stExpander"]{background:#fff;border-radius:10px}
+.stTabs [data-baseweb="tab-list"]{gap:12px}.stTabs [data-baseweb="tab"]{padding:12px 18px;font-weight:500}.stTabs [aria-selected="true"]{color:var(--primary);font-weight:600}
+[data-testid="stAlert"]{border-radius:10px}hr{border-color:var(--border)!important;margin:16px 0!important}
+.dashboard-header{background:linear-gradient(115deg,#fff 0%,#E6F7F5 60%,#DCEBFA 100%);border:1px solid var(--border);border-radius:18px;padding:24px 28px;margin-bottom:8px}
+.header-eyebrow{color:#0F766E;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+.header-title{color:var(--heading);font-size:clamp(26px,3vw,38px);font-weight:750;line-height:1.2}
+.header-subtitle{color:var(--muted);font-size:15px;margin-top:8px}
+.header-tag{display:inline-block;background:#fff;border:1px solid var(--border);color:#0F766E;font-size:10px;font-weight:600;letter-spacing:.8px;padding:8px 12px;border-radius:6px;margin-top:12px}
+.sidebar-brand{padding:18px 10px 24px;text-align:center}.brand-icon{width:54px;height:54px;line-height:54px;margin:0 auto 12px;background:#CCFBF1;color:#0F766E;font-size:28px;font-weight:800;border-radius:15px}.brand-name{color:var(--heading);font-size:24px;font-weight:800;letter-spacing:3px}.brand-subtitle{color:var(--muted);font-size:12px;margin-top:4px}.sidebar-section{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.6px;margin:16px 0 10px}
+.source-item{display:flex;align-items:center;gap:9px;color:#475569;font-size:12px;margin:12px 0}.source-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.source-dot.local{background:#0D9488}.source-dot.external{background:#3B82F6}.source-dot.synthetic{background:#D97706}.sidebar-footer{border-top:1px solid var(--border);color:var(--muted);font-size:11px;line-height:1.7;margin-top:24px;padding-top:18px}
+.page-intro{border-left:4px solid var(--primary);padding:8px 16px;margin:8px 0 12px}.page-intro h2{font-size:clamp(22px,2.3vw,30px);margin:0;padding:0;line-height:1.25}.page-intro p{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.5}
+@media(max-width:768px){.block-container{padding:1rem}[data-testid="stMetric"]{padding:14px;min-height:100px}[data-testid="stMetricValue"]{font-size:1.5rem}h1{font-size:1.8rem!important}.dashboard-header{padding:20px}.header-subtitle{font-size:13px}}
+
+/* 14.8 — Responsive layout */
+.block-container {width:100%; box-sizing:border-box;}
+[data-testid="stColumn"] {min-width:0;}
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"], [data-testid="stCustomComponentV1"] {max-width:100%; min-width:0; box-sizing:border-box;}
+[data-testid="stMetricLabel"] p {white-space:normal; overflow-wrap:anywhere;}
+[data-testid="stMetricValue"] > div {white-space:normal; overflow-wrap:anywhere; text-overflow:clip;}
+.header-title,.header-subtitle,.header-tag,.page-intro {overflow-wrap:anywhere;}
+.stTabs [data-baseweb="tab-list"] {overflow-x:auto;}
+.stTabs [data-baseweb="tab"] {flex-shrink:0;}
+@media (min-width:769px) and (max-width:1100px) {
+  .block-container {padding-left:1.25rem;padding-right:1.25rem;}
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] {flex-wrap:wrap;}
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {flex:1 1 calc(50% - 1rem)!important;width:calc(50% - 1rem)!important;min-width:0!important;}
+  [data-testid="stMetricValue"] {font-size:1.35rem;}
+}
+@media (max-width:768px) {
+  .block-container {padding:3.5rem .85rem 1.25rem;}
+  .dashboard-header {padding:18px 15px;border-radius:12px;}
+  .header-title {font-size:clamp(22px,6vw,30px);}
+  .header-eyebrow {font-size:10px;letter-spacing:1px;}
+  .header-tag {font-size:9px;letter-spacing:.3px;max-width:100%;box-sizing:border-box;}
+  .page-intro {padding:6px 10px;margin:6px 0 8px;}
+  .page-intro h2 {font-size:23px;}
+  .page-intro p {font-size:13px;}
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] {flex-wrap:wrap;gap:.75rem;}
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {flex:1 1 100%!important;width:100%!important;min-width:0!important;}
+  [data-testid="stMetric"] {padding:12px 14px;min-height:84px;}
+  [data-testid="stMetricValue"] {font-size:1.4rem;}
+  [data-testid="stPlotlyChart"] {padding:4px;}
+  .stButton button,.stDownloadButton button {min-height:44px;white-space:normal;}
+  .stTabs [data-baseweb="tab"] {padding:10px 12px;min-height:44px;}
+  [data-testid="stSidebar"] [role="radiogroup"] label {min-height:44px;}
+  hr {margin:12px 0!important;}
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-testid="stMetric"],.stButton button,.stDownloadButton button {transition:none;}
+}

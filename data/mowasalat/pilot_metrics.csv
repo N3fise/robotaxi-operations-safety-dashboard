@@ -1,0 +1,8 @@
+metric_id,metric_name,value,unit,phase,qualifier,publication_date,source_id,data_type
+M001,Pilot Trips,2500,trips,Phase 1,Reported,2026-07-07,MOT_001,Real Public
+M002,Intervention-Free Success Rate,94,percent,Phase 1,Reported,2026-07-07,MOT_001,Real Public
+M003,Autonomous Driving Distance,1000000,km,Phase 1,Approximate,2026-11-22,MOT_002,Real Public
+M004,Initial Distance Target,500000,km,Phase 1,Target,2026-11-22,MOT_002,Real Public
+M005,Test Fleet Size,2,vehicles,Phase 2,Reported,2026-11-22,MOT_002,Real Public
+M006,Autonomous Driving Level,4,SAE level,Phase 2,Reported,2026-11-22,MOT_002,Real Public
+M007,Test Duration,12,months,Phase 2,Planned,2026-11-22,MOT_002,Real Public

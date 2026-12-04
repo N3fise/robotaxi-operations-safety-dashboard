@@ -1,0 +1,18 @@
+condition_id,category,parameter,value,unit,phase,data_type,verification_status,source_id
+C001,General,Operator,Mowasalat (Karwa),text,Phase 2,Real Public,Verified,MOT_002
+C002,General,Regulatory Authority,Qatar Ministry of Transport,text,Phase 2,Real Public,Verified,MOT_002
+C003,General,Operating City,Doha,text,Phase 2,Real Public,Verified,MOT_002
+C004,Vehicle,Autonomous Driving Level,4,SAE level,Phase 2,Real Public,Verified,MOT_002
+C005,Vehicle,Vehicle Type,Electric Robotaxi,text,Phase 2,Real Public,Verified,MOT_002
+C006,Vehicle,Test Fleet Size,2,vehicles,Phase 2,Real Public,Verified,MOT_002
+C007,Safety,Remote Operations Center,Yes,boolean,Phase 2,Real Public,Verified,MOT_002
+C008,Safety,Onboard Supervisor,Front Passenger Seat,text,Phase 2,Real Public,Verified,MOT_002
+C009,ODD,Route Restriction,Approved Test Routes,text,Phase 2,Real Public,Verified,MOT_002
+C010,ODD,Operating Start Time,06:00,local time,Simulation,Synthetic,Assumption,SIM_001
+C011,ODD,Operating End Time,23:00,local time,Simulation,Synthetic,Assumption,SIM_001
+C012,ODD,Maximum Speed,60,km/h,Simulation,Synthetic,Assumption,SIM_001
+C013,ODD,Allowed Weather,Clear|Cloudy,text,Simulation,Synthetic,Assumption,SIM_001
+C014,ODD,Allowed Road Types,Urban Road,text,Simulation,Synthetic,Assumption,SIM_001
+C015,Energy,Low Battery Threshold,20,percent,Simulation,Synthetic,Assumption,SIM_001
+C016,Energy,Critical Battery Threshold,10,percent,Simulation,Synthetic,Assumption,SIM_001
+C017,Operations,Expansion Fleet Size,50,vehicles,Simulation,Synthetic,Assumption,SIM_001

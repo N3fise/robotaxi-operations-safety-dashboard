@@ -1,0 +1,97 @@
+{
+  "dataset_name": "Mowasalat Robotaxi Public Data",
+  "last_updated": "2026-12-04",
+  "sources": [
+    {
+      "source_id": "MOT_001",
+      "organization": "Qatar Ministry of Transport",
+      "title": "MOT Supervises Successful Electric Robotaxis Pilot",
+      "url": "https://www.mot.gov.qa/en/news/mot-supervises-successful-electric-robotaxis-pilot",
+      "publication_date": "2026-07-07",
+      "access_date": "2026-12-03",
+      "source_type": "Official Government Announcement",
+      "data_type": "Real Public",
+      "used_for": [
+        "Initial pilot launch",
+        "Commercial pilot launch",
+        "Pilot trip count",
+        "Intervention-free success rate",
+        "Reported test routes"
+      ],
+      "limitations": [
+        "Aggregated pilot results only",
+        "No vehicle-level operational records",
+        "No individual trip records",
+        "No exact route geometry",
+        "No confirmed remote assistance rate"
+      ]
+    },
+    {
+      "source_id": "MOT_002",
+      "organization": "Qatar Ministry of Transport",
+      "title": "MOT Kicks Off Phase Two of Electric Robotaxis Test Runs",
+      "url": "https://mot.gov.qa/en/news/mot-kicks-phase-two-electric-robotaxis-test-runs",
+      "publication_date": "2026-11-22",
+      "access_date": "2026-12-03",
+      "source_type": "Official Government Announcement",
+      "data_type": "Real Public",
+      "used_for": [
+        "Phase 2 launch",
+        "Autonomous driving distance",
+        "Initial distance target",
+        "Test fleet size",
+        "Autonomous driving level",
+        "Test duration",
+        "Remote operations center",
+        "Onboard supervision",
+        "Route restrictions"
+      ],
+      "limitations": [
+        "Aggregated operational information",
+        "No live fleet telemetry",
+        "No detailed vehicle-level safety records",
+        "No complete technical ODD specification",
+        "No verified official weather thresholds"
+      ]
+    },
+    {
+      "source_id": "SIM_001",
+      "organization": "Project Author",
+      "title": "Doha Robotaxi Operational Simulation",
+      "url": null,
+      "publication_date": null,
+      "access_date": null,
+      "source_type": "Project-Generated Synthetic Data",
+      "data_type": "Synthetic",
+      "used_for": [
+        "Hypothetical fleet expansion",
+        "Vehicle locations",
+        "Vehicle status",
+        "Battery levels",
+        "Vehicle speed",
+        "Operational KPIs",
+        "Weather scenarios",
+        "ODD simulation rules",
+        "Risk assessment",
+        "Incident simulation"
+      ],
+      "generation_method": {
+        "language": "Python",
+        "fleet_generator": "generate_fleet.py",
+        "risk_engine": "risk_engine.py",
+        "simulation_engine": "simulation_engine.py",
+        "approach": "Rule-based synthetic fleet generation",
+        "local_context": "Publicly reported Doha robotaxi deployment information",
+        "integration_status": "Integrated"
+      },
+      "limitations": [
+        "Not actual Mowasalat operational data",
+        "Not connected to live vehicles",
+        "Synthetic vehicle positions",
+        "Assumed operational thresholds",
+        "Risk scores are not validated crash probabilities",
+        "Not an official regulatory compliance assessment"
+      ]
+    }
+  ]
+}
