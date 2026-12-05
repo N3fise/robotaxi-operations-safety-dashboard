@@ -1146,7 +1146,7 @@ elif page == "Regulator / MOT":
     out_of_service = (
         reg["status"] == "Out of Service"
     ).sum()
-    
+
     # ==============================================
     # RISK ENGINE CALCULATIONS
     # ==============================================
@@ -1218,7 +1218,7 @@ elif page == "Regulator / MOT":
         "ODD compliance currently covers speed, "
         "weather, road type and geographic boundary checks. Operating hours are not evaluated."
     )
-    
+
     # ==============================================
     # REGULATORY RISK OVERVIEW
     # ==============================================
@@ -1649,8 +1649,41 @@ elif page == "Data Sources & Methodology":
 ### Why Doha?
 Public pilot announcements provide local deployment context. International datasets provide external safety evidence where local vehicle-level records are unavailable. The simulated expansion is illustrative, not a forecast or an actual fleet inventory.
 """)
-        st.subheader("Pilot metrics — source register")
-        st.dataframe(pilot.reset_index(), hide_index=True, width="stretch")
+    st.subheader("Pilot metrics — source register")
+    st.dataframe(pilot.reset_index(), hide_index=True, width="stretch")
+
+    st.subheader("Algorithmic Architecture & Analytical Methods")
+
+    st.markdown("""
+The platform combines deterministic safety rules, geospatial
+analysis, operational simulation and statistical benchmarking.
+
+| Algorithm / Method | Application |
+|---|---|
+| Rule-Based Classification | Vehicle risk and partial ODD assessment |
+| Maximum-Severity Aggregation | Highest detected risk classification |
+| Buffered Bounding Rectangle | Synthetic operational geofence generation |
+| Rectangular Geofencing | Geographic compliance assessment |
+| Haversine Formula | Geographic distance and route connection checks |
+| OSRM Road Routing | Road-based service and pickup routes |
+| Cumulative-Distance Positioning | Vehicle movement along cached routes |
+| Discrete-Time Simulation | Five-second operational updates |
+| Rule-Based Dispatch | Vehicle eligibility and trip assignment |
+| Seeded Random Generation | Reproducible synthetic fleet and simulation |
+| Latest-Version Deduplication | NHTSA ADS report preprocessing |
+| Exposure-Normalised Benchmarking | Mileage-based safety rate comparison |
+| Priority-Based Sorting | Regulatory exception prioritisation |
+""")
+
+    st.info(
+        "Deterministic methods were selected for transparency, "
+        "reproducibility and explainability. The risk engine uses "
+        "the highest detected severity rather than averaging risks. "
+        "The platform does not predict crash probabilities or "
+        "claim globally optimal dispatch decisions."
+    )
+    st.subheader("Pilot metrics — source register")
+    st.dataframe(pilot.reset_index(), hide_index=True, width="stretch")
     with sim_tab:
         st.markdown("""
 ### Reproducible fleet generation

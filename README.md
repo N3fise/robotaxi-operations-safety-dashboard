@@ -77,6 +77,34 @@ flowchart TD
 
 Python, Streamlit, pandas, NumPy and Plotly provide the application and analytics. JavaScript and Leaflet provide the interactive live map; OpenStreetMap and OSRM supply map and road geometry. Requests supports route retrieval. CSS provides a light, responsive interface. The development environment reported Python 3.12.3, Streamlit 1.68.0, pandas 3.1.2, NumPy 2.5.5, Plotly 7.2.0 and requests 2.34.2. The supplied requirements file records the environment; a fresh Windows virtual environment successfully installed all 35 pinned packages and started Streamlit on 2026-12-04. Two deprecation warnings were observed; full browser verification in that environment and pip check are not separately documented.
 
+## Algorithmic Architecture & Analytical Methods
+
+The application combines deterministic risk assessment, geospatial analysis, discrete-time simulation and exposure-normalised safety benchmarking.
+
+| Algorithm / Method | Application | Design Rationale |
+|---|---|---|
+| Rule-Based Classification | Vehicle risk and partial ODD assessment | Transparent and explainable safety decisions |
+| Maximum-Severity Aggregation | Selection of the highest detected risk level | Prevents critical risks from being diluted by lower-severity conditions |
+| Buffered Bounding Rectangle | Synthetic operational geofence generation | Lightweight and reproducible geographic demonstration |
+| Rectangular Geofencing | Inside, Outside or Unknown geographic assessment | Interpretable geographic compliance monitoring |
+| Haversine Formula | Geographic distance and route connection checks | Efficient distance estimation from geographic coordinates |
+| OSRM Road Routing | Service routes and pickup connections | Road-based geometry instead of straight-line movement |
+| Cumulative-Distance Positioning | Vehicle positioning along cached routes | Consistent road-based simulated movement |
+| Discrete-Time Simulation | Five-second operational updates | Reproducible and controllable simulation |
+| Rule-Based Dispatch | Vehicle eligibility and trip assignment | Transparent operational constraints and assignment logic |
+| Seeded Random Generation | Synthetic fleet and simulation generation | Reproducibility using a fixed random seed |
+| Latest-Version Deduplication | NHTSA ADS report preprocessing | Avoids counting multiple versions of the same report |
+| Exposure-Normalised Benchmarking | Waymo and human-driver safety rate comparison | Accounts for differences in driving exposure |
+| Priority-Based Sorting | Regulatory exception review | Supports prioritisation of higher-risk vehicles |
+
+### Engineering Rationale
+
+Deterministic rules were selected to make operational and regulatory decisions traceable and explainable. The simulation combines cached road geometry, vehicle state transitions and configurable risk scenarios without requiring access to live fleet telemetry.
+
+The risk engine uses the highest detected severity rather than averaging risk levels. Geographic compliance is assessed separately from assessment coverage, ensuring that unknown location information is not automatically classified as compliant.
+
+External safety benchmarks are kept separate from synthetic Doha fleet metrics. The application does not predict crash probabilities, establish autonomous driving authorisation or claim globally optimal dispatch decisions.
+
 ## Data sources and provenance
 
 | Source | Classification | Use |
