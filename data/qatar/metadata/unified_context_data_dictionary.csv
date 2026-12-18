@@ -1,0 +1,163 @@
+﻿column_name,data_type,missing_values,unique_values,example_value
+timestamp,datetime64[us],0,16776,2025-01-01 00:00:00
+zone_id,str,0,5,education_city
+zone_name,str,0,5,Education City
+date,datetime64[us],0,699,2025-01-01 00:00:00
+year,int32,0,2,2025
+month,int32,0,12,1
+day,int32,0,31,1
+hour,int32,0,24,0
+day_of_week,int32,0,7,2
+day_name,str,0,7,Wednesday
+temperature_c,float64,0,329,19.5
+humidity_pct,int64,0,90,88
+apparent_temperature_c,float64,0,424,18.8
+precipitation_mm,float64,0,27,0.0
+rain_mm,float64,0,27,0.0
+weather_code,int64,0,10,3
+wind_speed_kmh,float64,0,439,22.7
+wind_gusts_kmh,float64,0,189,31.3
+solar_radiation_wm2,float64,0,1023,0.0
+requested_latitude,float64,0,1,25.2854473
+requested_longitude,float64,0,1,51.5310398
+grid_latitude,float64,0,1,25.25
+grid_longitude,float64,0,1,51.5
+grid_elevation_m,float64,0,1,2.0
+grid_distance_km,float64,0,1,5.027728100945701
+timezone,str,0,1,Asia/Qatar
+model,str,0,1,era5
+environmental_source_id,str,0,1,QAT-E001
+environmental_data_type,str,0,1,Historical Weather Reanalysis
+minute_of_day,int32,0,24,0
+weather_spatial_scope,str,0,1,Shared Doha reference grid
+weather_information_type,str,0,1,Retrospective reanalysis
+is_saturday_private_work_exception,bool,0,2,False
+weekly_calendar_source_id,str,0,1,QAT-T004
+exception_source_id,str,0,1,QAT-T005
+school_source_id,str,0,1,QAT-T003
+is_weekend,bool,0,2,False
+is_standard_workday,bool,0,2,True
+is_friday,bool,0,2,False
+is_saturday,bool,0,2,False
+is_morning_traffic_peak,bool,0,2,False
+is_morning_traffic_peak_source_id,str,0,1,QAT-T001
+is_midday_traffic_peak,bool,0,2,False
+is_midday_traffic_peak_source_id,str,0,1,QAT-T001
+is_evening_traffic_peak,bool,0,2,False
+is_evening_traffic_peak_source_id,str,0,1,QAT-T001
+is_workday_evening_congestion,bool,0,2,False
+is_workday_evening_congestion_source_id,str,0,1,QAT-T002
+is_traffic_peak,bool,0,2,False
+typical_public_work_window,bool,0,2,False
+typical_public_work_window_source_id,str,0,1,QAT-T004
+typical_private_work_window,bool,0,2,False
+typical_private_work_window_source_id,str,0,1,QAT-T004
+typical_private_split_morning,bool,0,2,False
+typical_private_split_morning_source_id,str,0,1,QAT-T004
+typical_private_split_evening,bool,0,2,False
+typical_private_split_evening_source_id,str,0,1,QAT-T004
+school_schedule_source_ids,str,0,1,QAT-T003
+school_schedule_scope,str,0,1,Single institution schedule proxy
+is_school_schedule_day,bool,0,2,True
+temporal_context_type,str,0,1,Historical and typical schedule proxies
+fajr,str,0,108,04:58
+sunrise,str,0,99,06:20
+dhuhr,str,0,32,11:37
+asr,str,0,46,14:36
+sunset,str,0,106,16:56
+maghrib,str,0,106,16:56
+isha,str,0,106,18:26
+imsak,str,0,108,04:48
+is_ramadan,bool,0,2,False
+ramadan_day,int64,0,31,0
+prayer_source_id,str,0,1,QAT-C001
+ramadan_calendar_source_id,str,0,2,QAT-C002
+prayer_data_type,str,0,1,Calculated Prayer Times
+calculation_method,int64,0,1,10
+is_listed_holiday,bool,0,2,False
+is_national_holiday,bool,0,2,False
+is_public_sector_holiday,bool,0,2,False
+holiday_name,str,0,5,None
+holiday_source_id,str,0,3,Not applicable
+is_public_sector_day_off,bool,0,2,False
+is_ramadan_public_work_window,bool,0,2,False
+ramadan_public_work_source_id,str,0,3,Not applicable
+ramadan_private_daily_max_hours,int64,0,2,0
+ramadan_private_work_source_id,str,0,2,Not applicable
+is_normal_public_work_window,bool,0,2,False
+is_contextual_public_work_window,bool,0,2,False
+prayer_information_type,str,0,1,Calculated prayer timetable
+cultural_context_type,str,0,1,Calendar and schedule context
+area_km2,float64,0,5,2.628443
+total_unique_osm_objects,int64,0,5,31
+named_objects,int64,0,5,25
+unnamed_objects,int64,0,5,6
+node_count,int64,0,5,13
+way_count,int64,0,5,17
+relation_count,int64,0,4,1
+poi_density_per_km2,float64,0,5,11.794
+office_count,int64,0,5,2
+office_density_per_km2,float64,0,5,0.761
+commercial_building_count,int64,0,4,0
+commercial_building_density_per_km2,float64,0,4,0.0
+residential_building_count,int64,0,5,6
+residential_building_density_per_km2,float64,0,5,2.283
+apartment_building_count,int64,0,5,2
+apartment_building_density_per_km2,float64,0,5,0.761
+restaurant_count,int64,0,5,0
+restaurant_density_per_km2,float64,0,5,0.0
+cafe_count,int64,0,5,0
+cafe_density_per_km2,float64,0,5,0.0
+hotel_count,int64,0,4,0
+hotel_density_per_km2,float64,0,4,0.0
+school_count,int64,0,3,0
+school_density_per_km2,float64,0,4,0.0
+university_count,int64,0,2,7
+university_density_per_km2,float64,0,2,2.663
+shopping_mall_count,int64,0,4,0
+shopping_mall_density_per_km2,float64,0,4,0.0
+retail_shop_count,int64,0,4,0
+retail_shop_density_per_km2,float64,0,4,0.0
+hospital_count,int64,0,2,0
+hospital_density_per_km2,float64,0,2,0.0
+place_of_worship_count,int64,0,5,0
+place_of_worship_density_per_km2,float64,0,5,0.0
+metro_station_count,int64,0,4,1
+metro_station_density_per_km2,float64,0,5,0.38
+bus_stop_count,int64,0,4,0
+bus_stop_density_per_km2,float64,0,4,0.0
+tram_stop_count,int64,0,3,11
+tram_stop_density_per_km2,float64,0,3,4.185
+sports_centre_count,int64,0,2,1
+sports_centre_density_per_km2,float64,0,3,0.38
+tourist_attraction_count,int64,0,5,1
+tourist_attraction_density_per_km2,float64,0,5,0.38
+commercial_object_count,int64,0,5,2
+commercial_density_per_km2,float64,0,5,0.761
+cultural_object_count,int64,0,5,0
+cultural_density_per_km2,float64,0,5,0.0
+education_object_count,int64,0,4,7
+education_density_per_km2,float64,0,5,2.663
+healthcare_object_count,int64,0,2,0
+healthcare_density_per_km2,float64,0,2,0.0
+leisure_object_count,int64,0,5,1
+leisure_density_per_km2,float64,0,5,0.38
+residential_object_count,int64,0,5,8
+residential_density_per_km2,float64,0,5,3.044
+tourism_object_count,int64,0,5,1
+tourism_density_per_km2,float64,0,5,0.38
+transportation_object_count,int64,0,5,12
+transportation_density_per_km2,float64,0,5,4.565
+total_category_assignments,int64,0,5,31
+geographical_source_id,str,0,1,QAT-G001
+geographical_data_type,str,0,1,Derived OSM Zone Profile
+synthetic_boundary,bool,0,1,True
+geography_is_static_context,bool,0,1,True
+geography_is_historical,bool,0,1,False
+geofence_is_official,bool,0,1,False
+geography_information_type,str,0,1,December 2026 OSM snapshot
+is_taxi_demand,bool,0,1,False
+context_dataset_type,str,0,1,Research scenario context
+source_audit_status,str,0,1,PENDING
+is_operational_forecast,bool,0,1,False
+is_validated_demand_model,bool,0,1,False

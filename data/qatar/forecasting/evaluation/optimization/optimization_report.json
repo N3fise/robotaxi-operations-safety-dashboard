@@ -1,0 +1,244 @@
+{
+  "validation_status": "PASS",
+  "source_audit_status": "PENDING",
+  "synthetic_only": true,
+  "test_evaluated": false,
+  "optimized_models": 18,
+  "completed_trials": 270,
+  "artifacts": [
+    {
+      "file": "calendar_static_h1_catboost.joblib",
+      "sha256": "c01b36ff80c8653cd68e51393d02264a23ab96dde530b6d4a85c91b8c4b3a2b5",
+      "params": {
+        "learning_rate": 0.02527474245738396,
+        "depth": 8,
+        "iterations": 400,
+        "l2_leaf_reg": 7.140876100553001
+      },
+      "study": "calendar_static_h1_catboost_9d4f723dbe4e7a0a"
+    },
+    {
+      "file": "calendar_static_h1_lightgbm.joblib",
+      "sha256": "1110306962839845094141651ef0720634bd3587426e2767c5a017c55c86802f",
+      "params": {
+        "learning_rate": 0.020250046210638337,
+        "max_depth": 6,
+        "n_estimators": 450,
+        "num_leaves": 12,
+        "min_child_samples": 13,
+        "reg_lambda": 0.44787768853162563
+      },
+      "study": "calendar_static_h1_lightgbm_9d4f723dbe4e7a0a"
+    },
+    {
+      "file": "calendar_static_h1_xgboost.joblib",
+      "sha256": "7e369fcd7a3d1a96e95cd81e010af68846503070873ae2b620e4bf768726e9ab",
+      "params": {
+        "learning_rate": 0.045321586160193335,
+        "max_depth": 5,
+        "n_estimators": 200,
+        "min_child_weight": 3.0746567695474596,
+        "reg_lambda": 6.756427022156339,
+        "subsample": 0.8248211745996125,
+        "colsample_bytree": 0.876976028736401
+      },
+      "study": "calendar_static_h1_xgboost_9d4f723dbe4e7a0a"
+    },
+    {
+      "file": "weather_scenario_h1_catboost.joblib",
+      "sha256": "dc18bf4f6f5053228a21880687ea7ed944d23212180a8b3f10d3895f7e0aa8e1",
+      "params": {
+        "learning_rate": 0.0299058938693663,
+        "depth": 6,
+        "iterations": 450,
+        "l2_leaf_reg": 1.524996572521356
+      },
+      "study": "weather_scenario_h1_catboost_f28e4321ac1d5f70"
+    },
+    {
+      "file": "weather_scenario_h1_lightgbm.joblib",
+      "sha256": "7da6e14ecc00f0b10793b04e06ece589a0c0ff4bbf0abbaf680cb8c74e2dfbd5",
+      "params": {
+        "learning_rate": 0.02954358411471418,
+        "max_depth": 5,
+        "n_estimators": 400,
+        "num_leaves": 16,
+        "min_child_samples": 24,
+        "reg_lambda": 0.020871301045617276
+      },
+      "study": "weather_scenario_h1_lightgbm_f28e4321ac1d5f70"
+    },
+    {
+      "file": "weather_scenario_h1_xgboost.joblib",
+      "sha256": "1768ad3d3ad8a4e1781d2b5dbb20c9562f0b1d655e9e7df4a60b20eeb00fc617",
+      "params": {
+        "learning_rate": 0.03992727102626759,
+        "max_depth": 4,
+        "n_estimators": 400,
+        "min_child_weight": 1.528546788734335,
+        "reg_lambda": 2.971420376210228,
+        "subsample": 0.7831598468124967,
+        "colsample_bytree": 0.8263149394094609
+      },
+      "study": "weather_scenario_h1_xgboost_f28e4321ac1d5f70"
+    },
+    {
+      "file": "calendar_static_h6_catboost.joblib",
+      "sha256": "44e26526a21f2d09ec849fe2495e8c0ff531567c858c3d653f35fe5737795f94",
+      "params": {
+        "learning_rate": 0.031811072769431355,
+        "depth": 8,
+        "iterations": 350,
+        "l2_leaf_reg": 7.0042958808468825
+      },
+      "study": "calendar_static_h6_catboost_72e43e41cf01b236"
+    },
+    {
+      "file": "calendar_static_h6_lightgbm.joblib",
+      "sha256": "365aa7f1e136304ccc61273d044ac743d2569bab251ee76cf71fe7af2a6c6e1d",
+      "params": {
+        "learning_rate": 0.061636845338944216,
+        "max_depth": 5,
+        "n_estimators": 150,
+        "num_leaves": 16,
+        "min_child_samples": 31,
+        "reg_lambda": 0.18132790093909223
+      },
+      "study": "calendar_static_h6_lightgbm_72e43e41cf01b236"
+    },
+    {
+      "file": "calendar_static_h6_xgboost.joblib",
+      "sha256": "ef27b098a6305d3a6f09dd952666a3cd75ff16f4547cbe8dd49f60a54a3a4d3f",
+      "params": {
+        "learning_rate": 0.0455781136458929,
+        "max_depth": 4,
+        "n_estimators": 200,
+        "min_child_weight": 4.007913935495436,
+        "reg_lambda": 2.458248802745898,
+        "subsample": 0.8542460415111245,
+        "colsample_bytree": 0.8924525350297164
+      },
+      "study": "calendar_static_h6_xgboost_72e43e41cf01b236"
+    },
+    {
+      "file": "weather_scenario_h6_catboost.joblib",
+      "sha256": "2a39836609aad45a90e5e442d7840175ff1a2bfdbefefd597e9ed3542ae5bb1f",
+      "params": {
+        "learning_rate": 0.020846957895078073,
+        "depth": 7,
+        "iterations": 400,
+        "l2_leaf_reg": 17.052641538983092
+      },
+      "study": "weather_scenario_h6_catboost_a545572c59e0902b"
+    },
+    {
+      "file": "weather_scenario_h6_lightgbm.joblib",
+      "sha256": "179071d20da3e9a8554e62c036472a5b673b93eb4ff10a39685a9ddbfc3f9800",
+      "params": {
+        "learning_rate": 0.02390376751759948,
+        "max_depth": 6,
+        "n_estimators": 500,
+        "num_leaves": 19,
+        "min_child_samples": 13,
+        "reg_lambda": 0.09462175356461491
+      },
+      "study": "weather_scenario_h6_lightgbm_a545572c59e0902b"
+    },
+    {
+      "file": "weather_scenario_h6_xgboost.joblib",
+      "sha256": "6b45625bc2c51516503957478ee3eaebabdb46b0db5360c478cc8ca725ef15a9",
+      "params": {
+        "learning_rate": 0.055606561403695604,
+        "max_depth": 4,
+        "n_estimators": 200,
+        "min_child_weight": 2.885365085909096,
+        "reg_lambda": 8.885720314783148,
+        "subsample": 0.7290648914491897,
+        "colsample_bytree": 0.8499419290214228
+      },
+      "study": "weather_scenario_h6_xgboost_a545572c59e0902b"
+    },
+    {
+      "file": "calendar_static_h24_catboost.joblib",
+      "sha256": "7b7222c72bf581e965d93724f6b981f82f1ac151634e2add4fe60e15e7b08832",
+      "params": {
+        "learning_rate": 0.028849479442089675,
+        "depth": 8,
+        "iterations": 200,
+        "l2_leaf_reg": 0.26425260575499165
+      },
+      "study": "calendar_static_h24_catboost_7a5c65d80fdd7a28"
+    },
+    {
+      "file": "calendar_static_h24_lightgbm.joblib",
+      "sha256": "4955bf77a64a6cc0027ef6f99b41e1682c6baf0b5c95de2db7336c075d3dae83",
+      "params": {
+        "learning_rate": 0.02390376751759948,
+        "max_depth": 6,
+        "n_estimators": 500,
+        "num_leaves": 19,
+        "min_child_samples": 13,
+        "reg_lambda": 0.09462175356461491
+      },
+      "study": "calendar_static_h24_lightgbm_7a5c65d80fdd7a28"
+    },
+    {
+      "file": "calendar_static_h24_xgboost.joblib",
+      "sha256": "cb00b9697798419ea67bc17e86c8beb08b57e0a8f0bcff8d1d14695e4ebe3c6c",
+      "params": {
+        "learning_rate": 0.050129752719731815,
+        "max_depth": 4,
+        "n_estimators": 200,
+        "min_child_weight": 3.53764260954935,
+        "reg_lambda": 6.734000568472775,
+        "subsample": 0.740200787973767,
+        "colsample_bytree": 0.8772485076855939
+      },
+      "study": "calendar_static_h24_xgboost_7a5c65d80fdd7a28"
+    },
+    {
+      "file": "weather_scenario_h24_catboost.joblib",
+      "sha256": "29ba0b3fffb6c1056109fb0922a5f087c7eab95b6f66cb19804578ab127fe0c9",
+      "params": {
+        "learning_rate": 0.020846957895078073,
+        "depth": 7,
+        "iterations": 400,
+        "l2_leaf_reg": 17.052641538983092
+      },
+      "study": "weather_scenario_h24_catboost_a156adaf80b955c5"
+    },
+    {
+      "file": "weather_scenario_h24_lightgbm.joblib",
+      "sha256": "a0a7d02bf5de0cbb9b5ec956f98f9bb313ed13ca393711e5783802676e1d0e19",
+      "params": {
+        "learning_rate": 0.028167185789809136,
+        "max_depth": 4,
+        "n_estimators": 450,
+        "num_leaves": 16,
+        "min_child_samples": 28,
+        "reg_lambda": 0.5010357221146912
+      },
+      "study": "weather_scenario_h24_lightgbm_a156adaf80b955c5"
+    },
+    {
+      "file": "weather_scenario_h24_xgboost.joblib",
+      "sha256": "dc5862cf7302d92d14a318d9c85924f204a66e9b66da7843a645531723f40218",
+      "params": {
+        "learning_rate": 0.050129752719731815,
+        "max_depth": 4,
+        "n_estimators": 200,
+        "min_child_weight": 3.53764260954935,
+        "reg_lambda": 6.734000568472775,
+        "subsample": 0.740200787973767,
+        "colsample_bytree": 0.8772485076855939
+      },
+      "study": "weather_scenario_h24_xgboost_a156adaf80b955c5"
+    }
+  ],
+  "limitations": [
+    "Weather scenario uses realized target weather.",
+    "Synthetic demand only.",
+    "Optimized models may not outperform initial models.",
+    "Resumed TPE sampling may differ from uninterrupted runs."
+  ]
+}

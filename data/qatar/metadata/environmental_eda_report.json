@@ -1,0 +1,33 @@
+{
+    "analysis_status": "SUCCESS",
+    "hourly_records": 16776,
+    "unique_days": 699,
+    "temperature": {
+        "minimum_c": 10.8,
+        "maximum_c": 44.7,
+        "mean_c": 28.636,
+        "maximum_timestamp": "2025-07-30 14:00:00",
+        "peak_average_hour": 13,
+        "coolest_average_hour": 5
+    },
+    "apparent_temperature": {
+        "maximum_c": 49.9,
+        "maximum_timestamp": "2026-08-07 13:00:00",
+        "mean_difference_c": 1.15,
+        "maximum_difference_c": 10.5
+    },
+    "precipitation": {
+        "total_mm": 146.0,
+        "hours_with_precipitation": 262,
+        "days_with_precipitation": 59,
+        "maximum_hourly_mm": 13.6
+    },
+    "correlations": {
+        "temperature_humidity": -0.646,
+        "temperature_apparent": 0.953
+    },
+    "threshold_type": "Exploratory",
+    "actual_taxi_demand": false,
+    "operational_safety_thresholds": false,
+    "source_id": "QAT-E001"
+}

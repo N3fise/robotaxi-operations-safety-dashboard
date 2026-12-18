@@ -1,0 +1,166 @@
+{
+    "generated_at_utc": "2026-12-14T11:25:49.208009+00:00",
+    "source": "NYC Taxi and Limousine Commission",
+    "city": "New York City",
+    "data_type": "Real Public Data",
+    "dataset": {
+        "rows": 194928,
+        "total_trips": 3465306,
+        "zones": 262,
+        "days": 31,
+        "start": "2025-01-01 00:00:00",
+        "end": "2025-01-31 23:00:00"
+    },
+    "daily_demand": {
+        "average_daily_trips": 111784.06,
+        "peak_date": "2025-01-16 00:00:00",
+        "peak_daily_trips": 138378
+    },
+    "hourly_demand": {
+        "peak_hour": 18,
+        "peak_average_trips": 8622.06,
+        "lowest_hour": 4,
+        "lowest_average_trips": 643.61
+    },
+    "day_type": {
+        "Weekday": 4689.79,
+        "Weekend": 4565.33
+    },
+    "borough_distribution": [
+        {
+            "borough": "Manhattan",
+            "trip_count": 3089258,
+            "share_pct": 89.1482022078281
+        },
+        {
+            "borough": "Queens",
+            "trip_count": 294981,
+            "share_pct": 8.512408428000299
+        },
+        {
+            "borough": "Brooklyn",
+            "trip_count": 66070,
+            "share_pct": 1.9066137305046076
+        },
+        {
+            "borough": "Bronx",
+            "trip_count": 14741,
+            "share_pct": 0.4253881186827368
+        },
+        {
+            "borough": "Staten Island",
+            "trip_count": 256,
+            "share_pct": 0.007387514984246701
+        }
+    ],
+    "top_10_zones": [
+        {
+            "zone_id": 161,
+            "zone_name": "Midtown Center",
+            "borough": "Manhattan",
+            "trip_count": 169977
+        },
+        {
+            "zone_id": 237,
+            "zone_name": "Upper East Side South",
+            "borough": "Manhattan",
+            "trip_count": 163703
+        },
+        {
+            "zone_id": 236,
+            "zone_name": "Upper East Side North",
+            "borough": "Manhattan",
+            "trip_count": 155647
+        },
+        {
+            "zone_id": 132,
+            "zone_name": "JFK Airport",
+            "borough": "Queens",
+            "trip_count": 146135
+        },
+        {
+            "zone_id": 230,
+            "zone_name": "Times Sq/Theatre District",
+            "borough": "Manhattan",
+            "trip_count": 125829
+        },
+        {
+            "zone_id": 186,
+            "zone_name": "Penn Station/Madison Sq West",
+            "borough": "Manhattan",
+            "trip_count": 119130
+        },
+        {
+            "zone_id": 162,
+            "zone_name": "Midtown East",
+            "borough": "Manhattan",
+            "trip_count": 117930
+        },
+        {
+            "zone_id": 142,
+            "zone_name": "Lincoln Square East",
+            "borough": "Manhattan",
+            "trip_count": 110584
+        },
+        {
+            "zone_id": 239,
+            "zone_name": "Upper West Side South",
+            "borough": "Manhattan",
+            "trip_count": 96614
+        },
+        {
+            "zone_id": 163,
+            "zone_name": "Midtown North",
+            "borough": "Manhattan",
+            "trip_count": 95905
+        }
+    ],
+    "autocorrelation": {
+        "1": 0.922,
+        "2": 0.7621,
+        "3": 0.5874,
+        "24": 0.8537,
+        "48": 0.7072,
+        "168": 0.9028
+    },
+    "zero_demand": {
+        "zero_rows": 99404,
+        "zero_percentage": 50.9952,
+        "completely_inactive_zones": 4,
+        "borough_statistics": [
+            {
+                "borough": "Bronx",
+                "zero_demand": 0.7178357089272318,
+                "zero_demand_pct": 71.78357089272318
+            },
+            {
+                "borough": "Brooklyn",
+                "zero_demand": 0.5089899524061343,
+                "zero_demand_pct": 50.89899524061343
+            },
+            {
+                "borough": "Manhattan",
+                "zero_demand": 0.16376422004051738,
+                "zero_demand_pct": 16.37642200405174
+            },
+            {
+                "borough": "Queens",
+                "zero_demand": 0.5899953249181861,
+                "zero_demand_pct": 58.999532491818606
+            },
+            {
+                "borough": "Staten Island",
+                "zero_demand": 0.9841397849462366,
+                "zero_demand_pct": 98.41397849462365
+            }
+        ]
+    },
+    "methodology": {
+        "target": "Observed taxi trip records",
+        "scope": "Descriptive analysis only",
+        "autocorrelation_level": "City-wide",
+        "causal_claims": false,
+        "doha_transferability_validated": false
+    },
+    "charts_generated": 9
+}

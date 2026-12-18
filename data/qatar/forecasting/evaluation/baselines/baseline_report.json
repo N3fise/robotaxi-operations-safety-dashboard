@@ -1,0 +1,57 @@
+{
+  "validation_status": "PASS",
+  "source_audit_status": "PENDING",
+  "synthetic_only": true,
+  "test_evaluated": false,
+  "comparison_count": 9,
+  "selection_metric": "mae",
+  "best_baselines": [
+    {
+      "horizon": 1,
+      "model": "weekly_naive",
+      "split": "validation",
+      "rows": 12575,
+      "mae": 4.312127236580517,
+      "rmse": 6.085651083110812,
+      "wape_pct": 57.29364777481932,
+      "r2": 0.009801714435558662,
+      "mean_bias": -0.12302186878727635,
+      "peak_mae": 10.679723502304148,
+      "peak_rows": 868,
+      "peak_threshold": 18.0
+    },
+    {
+      "horizon": 6,
+      "model": "weekly_naive",
+      "split": "validation",
+      "rows": 12550,
+      "mae": 4.3120318725099605,
+      "rmse": 6.085696115577525,
+      "wape_pct": 57.2789432460467,
+      "r2": 0.010389193134490493,
+      "mean_bias": -0.12637450199203187,
+      "peak_mae": 10.688581314878892,
+      "peak_rows": 867,
+      "peak_threshold": 18.0
+    },
+    {
+      "horizon": 24,
+      "model": "weekly_naive",
+      "split": "validation",
+      "rows": 12460,
+      "mae": 4.317576243980739,
+      "rmse": 6.094408404773457,
+      "wape_pct": 57.26618551872432,
+      "r2": 0.009843164391340586,
+      "mean_bias": -0.12817014446227928,
+      "peak_mae": 10.697916666666666,
+      "peak_rows": 864,
+      "peak_threshold": 18.0
+    }
+  ],
+  "limitations": [
+    "Rolling-origin completed synthetic demand assumed available.",
+    "Peak thresholds estimated from training only.",
+    "No actual Qatar demand validation."
+  ]
+}

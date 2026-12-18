@@ -1,0 +1,277 @@
+{
+  "validation_status": "PASS",
+  "source_audit_status": "PENDING",
+  "synthetic_only": true,
+  "test_evaluated": false,
+  "trained_models": 30,
+  "comparison_count": 36,
+  "selection_metric": "mae",
+  "best_initial_models": [
+    {
+      "mode": "calendar_static",
+      "horizon": 1,
+      "model": "catboost",
+      "split": "validation",
+      "rows": 12575,
+      "mae": 3.0471964257592905,
+      "rmse": 4.269258115374689,
+      "wape_pct": 40.48697757271785,
+      "r2": 0.5126815010116936,
+      "mean_bias": -0.09424779545720566,
+      "peak_mae": 9.10423263985263,
+      "peak_rows": 868,
+      "peak_threshold": 18.0,
+      "training_seconds": 11.2512304999982,
+      "weekly_reference_mae": 4.312127236580517,
+      "improvement_pct": 29.334264538638866
+    },
+    {
+      "mode": "calendar_static",
+      "horizon": 6,
+      "model": "catboost",
+      "split": "validation",
+      "rows": 12550,
+      "mae": 3.066631770873336,
+      "rmse": 4.301755499800494,
+      "wape_pct": 40.735651394462586,
+      "r2": 0.5055352349968385,
+      "mean_bias": -0.11974510562162305,
+      "peak_mae": 9.29296015960387,
+      "peak_rows": 867,
+      "peak_threshold": 18.0,
+      "training_seconds": 9.637295000022277,
+      "weekly_reference_mae": 4.3120318725099605,
+      "improvement_pct": 28.881978112831025
+    },
+    {
+      "mode": "calendar_static",
+      "horizon": 24,
+      "model": "catboost",
+      "split": "validation",
+      "rows": 12460,
+      "mae": 3.0901740842536887,
+      "rmse": 4.3480930137816065,
+      "wape_pct": 40.98653327563918,
+      "r2": 0.4959907195975941,
+      "mean_bias": -0.11694854984445509,
+      "peak_mae": 9.398179485165933,
+      "peak_rows": 864,
+      "peak_threshold": 18.0,
+      "training_seconds": 10.19685340000433,
+      "weekly_reference_mae": 4.317576243980739,
+      "improvement_pct": 28.4280367124543
+    },
+    {
+      "mode": "weather_scenario",
+      "horizon": 1,
+      "model": "catboost",
+      "split": "validation",
+      "rows": 12575,
+      "mae": 3.0422306018864016,
+      "rmse": 4.257335192531589,
+      "wape_pct": 40.420998498289904,
+      "r2": 0.5153996067978222,
+      "mean_bias": -0.03785093683833183,
+      "peak_mae": 8.995259314610031,
+      "peak_rows": 868,
+      "peak_threshold": 18.0,
+      "training_seconds": 13.98218469999847,
+      "weekly_reference_mae": 4.312127236580517,
+      "improvement_pct": 29.44942403186446
+    },
+    {
+      "mode": "weather_scenario",
+      "horizon": 6,
+      "model": "catboost",
+      "split": "validation",
+      "rows": 12550,
+      "mae": 3.048639318786266,
+      "rmse": 4.269000431826849,
+      "wape_pct": 40.49664837397874,
+      "r2": 0.5130366214080728,
+      "mean_bias": -0.03322231636151921,
+      "peak_mae": 9.072271350334079,
+      "peak_rows": 867,
+      "peak_threshold": 18.0,
+      "training_seconds": 19.05182659998536,
+      "weekly_reference_mae": 4.3120318725099605,
+      "improvement_pct": 29.299239687398117
+    },
+    {
+      "mode": "weather_scenario",
+      "horizon": 24,
+      "model": "catboost",
+      "split": "validation",
+      "rows": 12460,
+      "mae": 3.074505196995422,
+      "rmse": 4.319398146620519,
+      "wape_pct": 40.778708942286684,
+      "r2": 0.5026211009426964,
+      "mean_bias": -0.06716487523441761,
+      "peak_mae": 9.241027531287687,
+      "peak_rows": 864,
+      "peak_threshold": 18.0,
+      "training_seconds": 10.622490500012645,
+      "weekly_reference_mae": 4.317576243980739,
+      "improvement_pct": 28.790946047989745
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "calendar_static_h1_poisson.joblib",
+      "sha256": "50f29692358f6dedc37690c8342527c296a0827e543a5e85a2f2206535eb189b",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h1_random_forest.joblib",
+      "sha256": "17319d8b23fea2735544790e8685dca15c6d9203f3b4d0d9f1ca5130c5e24738",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h1_xgboost.joblib",
+      "sha256": "1d64aebe7a028f06e8aecdde7d537fd2fbd26532f4f49920da308056f36a7cc6",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h1_lightgbm.joblib",
+      "sha256": "4f0465d171225ada4182221a4399314114b96ac4336871cfd43b9128298f18ab",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h1_catboost.joblib",
+      "sha256": "cf900fb37255b4b4f82203609dbbf8592d433eb7217db28da33d40b29d830b53",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h1_poisson.joblib",
+      "sha256": "933e3f98a1ae9fddde4c35a8e60a7586bc102af48d1ebd2f49e4beaefca0451b",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h1_random_forest.joblib",
+      "sha256": "19d10097d7ea25ef6605034d7014f0d11c12970e5c7e6eff10ad115ed577210e",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h1_xgboost.joblib",
+      "sha256": "5f5d09698cddb34195aa6a6bd8a3b4ac8a26c9a2a63c2f0afb9a7687295b13a4",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h1_lightgbm.joblib",
+      "sha256": "540e85aff829053e63442ff5be3345986090fdd970befaa941fb98e834fe17ec",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h1_catboost.joblib",
+      "sha256": "e4a7c71d66edaf4e03c263ff905fae287517662ce3869ff1b96a200bca4786a8",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h6_poisson.joblib",
+      "sha256": "d3c4fd7b2e75b46bb2a96e62deb2b2191fddd929a33d6b941ede02ecc9694072",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h6_random_forest.joblib",
+      "sha256": "269e92454297c87f9a1e3b5a52cd01e8b3af9af0325db64e8ec1ea0c60d57676",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h6_xgboost.joblib",
+      "sha256": "f6e580f2b64e15035fc5dec3736ae94fd5c1924aecb73fc56d1bf7484cc7b60d",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h6_lightgbm.joblib",
+      "sha256": "43e17cede34f98bd288cf2a3271361f6810e49657ce57ddd59307f028acd7dbb",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h6_catboost.joblib",
+      "sha256": "ec409a35cdda6792b768f9894cd8ce27be823b7df590d7b259f585c2e2bd7ee0",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h6_poisson.joblib",
+      "sha256": "db01342c3811d06b5c5dccb17f6cb7ccf2c7d3765f70fb7618cec46eec79db24",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h6_random_forest.joblib",
+      "sha256": "e2b89583fe04705a5d672e88562b68b23cc426c622a43ecad46b94567f5729d8",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h6_xgboost.joblib",
+      "sha256": "b6b71934ea7d77f4dd32ee7f9e30c3ddcb2aa7e95868adcede0dd28579375fca",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h6_lightgbm.joblib",
+      "sha256": "7070dd771b86fe652ee611ace702da4e423b8b0494d78ef7b027be1825d314a7",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h6_catboost.joblib",
+      "sha256": "6a64e65fc9d6b75d10b064c27cc540c76aa4880ab908b04c05debcc1d7bc2312",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h24_poisson.joblib",
+      "sha256": "eca474f236ef657838cf1984505404394651292e8a549a4d7a77c29d726f46eb",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h24_random_forest.joblib",
+      "sha256": "383d96e0a6795140e347eef59d479e5cdfaf332b9d3cf3cb61f5601b631c04bb",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h24_xgboost.joblib",
+      "sha256": "52c39e97da06e9fc4eb84d1aeeca202b8eaa85b872f0a9fb1d3fc473509a6f67",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h24_lightgbm.joblib",
+      "sha256": "904f01e4cdc4f791ff6039b3d69d7fec065bb8f719e5e280bd3b91c95540a058",
+      "warnings": []
+    },
+    {
+      "file": "calendar_static_h24_catboost.joblib",
+      "sha256": "90a050b5114847ad9f16ecc4ee04ff52a0911366e446c4145b2fdb2dacf36748",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h24_poisson.joblib",
+      "sha256": "e76c0a2921e1c47a842caf414f227c82a8ac2256ba49fd161e1eea85a55841be",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h24_random_forest.joblib",
+      "sha256": "e1b2c8d3a24f59420e4d71cc5f5e0e9f89a81c2d9648973ebcf3bacf74cbb386",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h24_xgboost.joblib",
+      "sha256": "41a5c566796423941d0e5f8ae667b297dca696e46f5ff3460df666b658811b91",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h24_lightgbm.joblib",
+      "sha256": "b9bc5fc10b8f5de5a5fa9764413d3a1e1ff4d8bb4f03c0cf739b4eb1659071b2",
+      "warnings": []
+    },
+    {
+      "file": "weather_scenario_h24_catboost.joblib",
+      "sha256": "3f929cfcbc94d22a77d79a450cf7ae7a4b69100ffb9133cb3ea23684e9c1c491",
+      "warnings": []
+    }
+  ],
+  "limitations": [
+    "Initial parameters, not tuned.",
+    "Historical mean fitted on train only; duplicated across feature modes for comparison.",
+    "Weather scenario uses realized target weather.",
+    "No actual Qatar demand validation."
+  ]
+}

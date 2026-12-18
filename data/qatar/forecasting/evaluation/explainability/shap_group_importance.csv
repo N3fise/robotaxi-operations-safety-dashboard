@@ -1,0 +1,22 @@
+﻿group,feature_count,mean_abs_shap_sum,importance_share_pct,mode,horizon,model,version,task,loss_function,shap_scale
+Demand history,12,0.14739145355999173,13.211769655129752,calendar_static,1,catboost,initial,calendar_static_h1,Poisson,log expected demand
+Fixed context (calendar / cultural / geography),91,0.9541057416754062,85.52344780643267,calendar_static,1,catboost,initial,calendar_static_h1,Poisson,log expected demand
+Zone identity,1,0.014110005066976745,1.2647825384375757,calendar_static,1,catboost,initial,calendar_static_h1,Poisson,log expected demand
+Demand history,12,0.07507864112474621,7.091604869618755,calendar_static,6,catboost,optimized,calendar_static_h6,Poisson,log expected demand
+Fixed context (calendar / cultural / geography),91,0.9689221902901793,91.52021427141582,calendar_static,6,catboost,optimized,calendar_static_h6,Poisson,log expected demand
+Zone identity,1,0.014696635591332543,1.388180858965413,calendar_static,6,catboost,optimized,calendar_static_h6,Poisson,log expected demand
+Demand history,12,0.07832341488083007,7.79588261926276,calendar_static,24,catboost,optimized,calendar_static_h24,Poisson,log expected demand
+Fixed context (calendar / cultural / geography),91,0.9159065010184684,91.16430358691193,calendar_static,24,catboost,optimized,calendar_static_h24,Poisson,log expected demand
+Zone identity,1,0.010446766729318723,1.039813793825293,calendar_static,24,catboost,optimized,calendar_static_h24,Poisson,log expected demand
+Demand history,12,0.11743885959474526,10.673693842957315,weather_scenario,1,catboost,optimized,weather_scenario_h1,Poisson,log expected demand
+Environmental context,30,0.08941122839531278,8.126339793383025,weather_scenario,1,catboost,optimized,weather_scenario_h1,Poisson,log expected demand
+Fixed context (calendar / cultural / geography),91,0.8858551313776198,80.51292812418045,weather_scenario,1,catboost,optimized,weather_scenario_h1,Poisson,log expected demand
+Zone identity,1,0.0075592375544530094,0.6870382394791835,weather_scenario,1,catboost,optimized,weather_scenario_h1,Poisson,log expected demand
+Demand history,12,0.0664005699224079,5.973221708997546,weather_scenario,6,catboost,initial,weather_scenario_h6,Poisson,log expected demand
+Environmental context,30,0.11238972070637682,10.110285504717494,weather_scenario,6,catboost,initial,weather_scenario_h6,Poisson,log expected demand
+Fixed context (calendar / cultural / geography),91,0.9260240959687098,83.3027071839708,weather_scenario,6,catboost,initial,weather_scenario_h6,Poisson,log expected demand
+Zone identity,1,0.006823070662593769,0.6137856023141711,weather_scenario,6,catboost,initial,weather_scenario_h6,Poisson,log expected demand
+Demand history,12,0.05835223944280181,5.669754534032709,weather_scenario,24,catboost,optimized,weather_scenario_h24,Poisson,log expected demand
+Environmental context,30,0.09698987359702942,9.423953233552416,weather_scenario,24,catboost,optimized,weather_scenario_h24,Poisson,log expected demand
+Fixed context (calendar / cultural / geography),91,0.8636720502977654,83.91809071686177,weather_scenario,24,catboost,optimized,weather_scenario_h24,Poisson,log expected demand
+Zone identity,1,0.010170417626930455,0.9882015155531172,weather_scenario,24,catboost,optimized,weather_scenario_h24,Poisson,log expected demand

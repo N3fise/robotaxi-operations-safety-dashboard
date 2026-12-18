@@ -1,0 +1,114 @@
+{
+    "generated_at_utc": "2026-12-14T11:20:09.613478+00:00",
+    "source": "NYC Taxi and Limousine Commission",
+    "source_url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "city": "New York City",
+    "data_type": "Real Public Data",
+    "source_timezone": "America/New_York",
+    "year": 2025,
+    "months": [
+        1
+    ],
+    "batch_size": 250000,
+    "zone_lookup": {
+        "total_zones": 265,
+        "eligible_zones": 262,
+        "excluded_zone_ids": [
+            264,
+            265
+        ],
+        "excluded_boroughs": [
+            "Unknown",
+            "EWR"
+        ],
+        "borough_distribution": {
+            "Queens": 69,
+            "Manhattan": 69,
+            "Brooklyn": 61,
+            "Bronx": 43,
+            "Staten Island": 20
+        }
+    },
+    "total_rows": 3475226,
+    "monthly_reports": [
+        {
+            "file_name": "yellow_tripdata_2025-01.parquet",
+            "year": 2025,
+            "month": 1,
+            "file_size_bytes": 59158238,
+            "row_groups": 4,
+            "schema_columns": [
+                "VendorID",
+                "tpep_pickup_datetime",
+                "tpep_dropoff_datetime",
+                "passenger_count",
+                "trip_distance",
+                "RatecodeID",
+                "store_and_fwd_flag",
+                "PULocationID",
+                "DOLocationID",
+                "payment_type",
+                "fare_amount",
+                "extra",
+                "mta_tax",
+                "tip_amount",
+                "tolls_amount",
+                "improvement_surcharge",
+                "total_amount",
+                "congestion_surcharge",
+                "Airport_fee",
+                "cbd_congestion_fee"
+            ],
+            "total_rows": 3475226,
+            "earliest_pickup": "2024-12-31 20:47:55",
+            "latest_pickup": "2025-02-01 00:00:44",
+            "missing_values": {
+                "tpep_pickup_datetime": 0,
+                "tpep_dropoff_datetime": 0,
+                "PULocationID": 0,
+                "DOLocationID": 0,
+                "passenger_count": 540149,
+                "trip_distance": 0,
+                "total_amount": 0
+            },
+            "missing_percentages": {
+                "tpep_pickup_datetime": 0.0,
+                "tpep_dropoff_datetime": 0.0,
+                "PULocationID": 0.0,
+                "DOLocationID": 0.0,
+                "passenger_count": 15.5428,
+                "trip_distance": 0.0,
+                "total_amount": 0.0
+            },
+            "quality_counts": {
+                "total_rows": 3475226,
+                "invalid_pickup_datetime": 0,
+                "invalid_dropoff_datetime": 0,
+                "pickup_outside_month": 22,
+                "unknown_pickup_zone": 0,
+                "unknown_dropoff_zone": 0,
+                "excluded_pickup_zone": 9898,
+                "non_positive_duration": 2051,
+                "duration_over_180_minutes": 1377,
+                "negative_distance": 0,
+                "zero_distance": 90893,
+                "distance_over_100_miles": 162,
+                "non_positive_passenger_count": 24656,
+                "passenger_count_over_6": 18,
+                "negative_total_amount": 63037,
+                "zero_total_amount": 559,
+                "forecast_eligible_rows": 3465306,
+                "forecast_ineligible_rows": 9920
+            },
+            "forecast_eligible_percentage": 99.7146,
+            "row_reconciliation": "PASS"
+        }
+    ],
+    "methodology": {
+        "records_removed": false,
+        "quality_flags_may_overlap": true,
+        "forecast_eligibility": "Valid pickup timestamp within source month and eligible pickup zone.",
+        "quality_thresholds_are_diagnostic": true,
+        "target_definition": "Observed taxi trip records by pickup hour and zone, not total passenger requests."
+    }
+}

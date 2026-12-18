@@ -1,0 +1,16 @@
+{
+    "generated_at": "2026-12-14T14:30:34.133795+00:00",
+    "validation_status": "PASS",
+    "prayer_time_records": 730,
+    "ramadan_calendar_records": 2,
+    "ramadan_days": 59,
+    "years": [
+        2025,
+        2026
+    ],
+    "latitude": 25.2854473,
+    "longitude": 51.5310398,
+    "timezone": "Asia/Qatar",
+    "calculation_method": 10,
+    "actual_taxi_demand": false
+}

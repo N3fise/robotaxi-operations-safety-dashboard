@@ -1,0 +1,61 @@
+{
+    "generated_at_utc": "2026-12-14T11:22:08.286011+00:00",
+    "source": "NYC Taxi and Limousine Commission",
+    "city": "New York City",
+    "data_type": "Real Public Data",
+    "source_timezone": "America/New_York",
+    "timestamp_representation": "Naive NYC local-clock timestamps",
+    "year": 2025,
+    "months": [
+        1
+    ],
+    "raw_rows": 3475226,
+    "retained_rows": 3465306,
+    "removed_rows": 9920,
+    "hourly_dataset_rows": 194928,
+    "aggregated_trip_count": 3465306,
+    "total_zones": 262,
+    "zero_demand_rows": 99404,
+    "columns": [
+        "timestamp",
+        "zone_id",
+        "trip_count",
+        "borough",
+        "zone_name"
+    ],
+    "start_timestamp": "2025-01-01 00:00:00",
+    "end_timestamp": "2025-01-31 23:00:00",
+    "quality_report_reconciliation": "PASS",
+    "monthly_reports": [
+        {
+            "year": 2025,
+            "month": 1,
+            "raw_rows": 3475226,
+            "invalid_timestamp": 0,
+            "outside_month": 22,
+            "invalid_or_excluded_zone": 9898,
+            "retained_rows": 3465306,
+            "removed_rows": 9920,
+            "total_hours": 744,
+            "total_zones": 262,
+            "expected_hourly_rows": 194928,
+            "actual_hourly_rows": 194928,
+            "aggregated_trip_count": 3465306,
+            "zero_demand_rows": 99404,
+            "nonzero_demand_rows": 95524,
+            "mean_hourly_zone_demand": 17.7774,
+            "maximum_hourly_zone_demand": 950,
+            "validation": "PASS"
+        }
+    ],
+    "methodology": {
+        "aggregation": "Hourly pickup counts by zone",
+        "zero_filled_hours": true,
+        "raw_data_modified": false,
+        "target_definition": "Eligible observed taxi trip records, not total passenger requests.",
+        "secondary_quality_flags_removed": false,
+        "deduplication_applied": false,
+        "dst_handling": "Local-clock aggregation; DST-aware handling required before full-year use."
+    },
+    "validation": "PASS"
+}

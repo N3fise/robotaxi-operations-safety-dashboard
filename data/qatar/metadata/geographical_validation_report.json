@@ -1,0 +1,116 @@
+{
+    "generated_at": "2026-12-15T16:00:24.726652+00:00",
+    "validation_status": "PASS",
+    "zone_count": 5,
+    "category_count": 18,
+    "raw_osm_objects": 1267,
+    "accepted_unique_objects": 1244,
+    "duplicate_objects_removed": 0,
+    "missing_coordinate_objects": 0,
+    "outside_boundary_objects": 23,
+    "unclassified_objects": 0,
+    "total_category_assignments": 1255,
+    "total_area_km2": 20.494,
+    "named_objects": 909,
+    "unnamed_objects": 335,
+    "objects_by_type": {
+        "node": 657,
+        "way": 567,
+        "relation": 20
+    },
+    "objects_by_zone": {
+        "Msheireb": 563,
+        "The Pearl": 407,
+        "West Bay": 199,
+        "Lusail": 44,
+        "Education City": 31
+    },
+    "objects_by_category": {
+        "office": 64,
+        "commercial_building": 45,
+        "residential_building": 170,
+        "apartment_building": 203,
+        "restaurant": 157,
+        "cafe": 80,
+        "hotel": 60,
+        "school": 5,
+        "university": 7,
+        "shopping_mall": 7,
+        "retail_shop": 373,
+        "hospital": 1,
+        "place_of_worship": 19,
+        "metro_station": 7,
+        "bus_stop": 23,
+        "tram_stop": 20,
+        "sports_centre": 2,
+        "tourist_attraction": 12
+    },
+    "zone_processing_statistics": [
+        {
+            "zone_name": "Education City",
+            "raw_objects": 36,
+            "duplicate_objects": 0,
+            "missing_coordinates": 0,
+            "outside_boundary": 5,
+            "unclassified_objects": 0,
+            "accepted_objects": 31,
+            "osm_snapshot": "2026-12-15T15:55:06Z"
+        },
+        {
+            "zone_name": "Lusail",
+            "raw_objects": 45,
+            "duplicate_objects": 0,
+            "missing_coordinates": 0,
+            "outside_boundary": 1,
+            "unclassified_objects": 0,
+            "accepted_objects": 44,
+            "osm_snapshot": "2026-12-15T15:55:06Z"
+        },
+        {
+            "zone_name": "Msheireb",
+            "raw_objects": 567,
+            "duplicate_objects": 0,
+            "missing_coordinates": 0,
+            "outside_boundary": 4,
+            "unclassified_objects": 0,
+            "accepted_objects": 563,
+            "osm_snapshot": "2026-12-15T15:56:08Z"
+        },
+        {
+            "zone_name": "The Pearl",
+            "raw_objects": 418,
+            "duplicate_objects": 0,
+            "missing_coordinates": 0,
+            "outside_boundary": 11,
+            "unclassified_objects": 0,
+            "accepted_objects": 407,
+            "osm_snapshot": "2026-12-15T15:57:10Z"
+        },
+        {
+            "zone_name": "West Bay",
+            "raw_objects": 201,
+            "duplicate_objects": 0,
+            "missing_coordinates": 0,
+            "outside_boundary": 2,
+            "unclassified_objects": 0,
+            "accepted_objects": 199,
+            "osm_snapshot": "2026-12-15T15:59:09Z"
+        }
+    ],
+    "osm_snapshots": [
+        "2026-12-15T15:55:06Z",
+        "2026-12-15T15:56:08Z",
+        "2026-12-15T15:57:10Z",
+        "2026-12-15T15:59:09Z"
+    ],
+    "duplicate_ids_remaining": 0,
+    "missing_values": 0,
+    "zone_profile_records": 5,
+    "registered_sources": 15,
+    "synthetic_boundaries": true,
+    "official_boundaries": false,
+    "historical_geography": false,
+    "actual_taxi_demand": false,
+    "source_id": "QAT-G001",
+    "license": "ODbL"
+}

@@ -1,0 +1,203 @@
+﻿check,status,detail
+Registry unique IDs,PASS,
+Independent source review QAT-T001,WARNING,Verified; external evidence not checked by this script
+Independent source review QAT-T002,WARNING,Verified; external evidence not checked by this script
+Independent source review QAT-T003,WARNING,Verified; external evidence not checked by this script
+Independent source review QAT-T004,WARNING,Verified; external evidence not checked by this script
+Independent source review QAT-T005,WARNING,Verified; external evidence not checked by this script
+Independent source review QAT-C001,WARNING,Not recorded; external evidence not checked by this script
+Independent source review QAT-C002,WARNING,Not recorded; external evidence not checked by this script
+Independent source review QAT-C003,WARNING,Not recorded; external evidence not checked by this script
+Independent source review QAT-C004,WARNING,Exact source URL pending; external evidence not checked by this script
+Independent source review QAT-C005,WARNING,Exact source URL pending; external evidence not checked by this script
+Independent source review QAT-C006,WARNING,Exact source URL pending; external evidence not checked by this script
+Independent source review QAT-C007,WARNING,Exact source URL pending; external evidence not checked by this script
+Independent source review QAT-C008,WARNING,Exact source URL pending; external evidence not checked by this script
+Independent source review QAT-E001,WARNING,API connectivity and response validated; external evidence not checked by this script
+Independent source review QAT-G001,WARNING,API response and structural validation; external evidence not checked by this script
+CSV inventory,PASS,
+cultural/prayer_times shape,PASS,"(730, 24)"
+cultural/prayer_times primary key,PASS,
+cultural/prayer_times duplicate rows,PASS,
+cultural/prayer_times required nulls,PASS,0
+cultural/prayer_times no actual demand,PASS,
+cultural/prayer_times provenance,PASS,
+cultural/prayer_times source_id,PASS,
+cultural/prayer_times calendar_source_id,PASS,
+cultural/prayer_times timezone,PASS,
+cultural/prayer_times finite numeric,PASS,
+cultural/public_holidays shape,PASS,"(8, 13)"
+cultural/public_holidays primary key,PASS,
+cultural/public_holidays duplicate rows,PASS,
+cultural/public_holidays required nulls,PASS,0
+cultural/public_holidays no actual demand,PASS,
+cultural/public_holidays provenance,PASS,
+cultural/public_holidays source_id,PASS,
+cultural/public_holidays timezone,PASS,
+cultural/public_holidays finite numeric,PASS,
+cultural/ramadan_calendar shape,PASS,"(2, 9)"
+cultural/ramadan_calendar primary key,PASS,
+cultural/ramadan_calendar duplicate rows,PASS,
+cultural/ramadan_calendar required nulls,PASS,0
+cultural/ramadan_calendar no actual demand,PASS,
+cultural/ramadan_calendar provenance,PASS,
+cultural/ramadan_calendar source_id,PASS,
+cultural/ramadan_calendar finite numeric,PASS,
+cultural/ramadan_working_hours shape,PASS,"(4, 17)"
+cultural/ramadan_working_hours primary key,PASS,
+cultural/ramadan_working_hours duplicate rows,PASS,
+cultural/ramadan_working_hours required nulls,PASS,0
+cultural/ramadan_working_hours no actual demand,PASS,
+cultural/ramadan_working_hours provenance,PASS,
+cultural/ramadan_working_hours source_id,PASS,
+cultural/ramadan_working_hours timezone,PASS,
+cultural/ramadan_working_hours finite numeric,PASS,
+environmental/hourly_weather shape,PASS,"(16776, 26)"
+environmental/hourly_weather primary key,PASS,
+environmental/hourly_weather duplicate rows,PASS,
+environmental/hourly_weather required nulls,PASS,0
+environmental/hourly_weather no actual demand,PASS,
+environmental/hourly_weather provenance,PASS,
+environmental/hourly_weather source_id,PASS,
+environmental/hourly_weather timezone,PASS,
+environmental/hourly_weather finite numeric,PASS,
+environmental/monthly_weather_summary shape,PASS,"(23, 17)"
+environmental/monthly_weather_summary primary key,PASS,
+environmental/monthly_weather_summary duplicate rows,PASS,
+environmental/monthly_weather_summary required nulls,PASS,0
+environmental/monthly_weather_summary no actual demand,PASS,
+environmental/monthly_weather_summary provenance,PASS,
+environmental/monthly_weather_summary source_id,PASS,
+environmental/monthly_weather_summary finite numeric,PASS,
+geographical/points_of_interest shape,PASS,"(1244, 40)"
+geographical/points_of_interest primary key,PASS,
+geographical/points_of_interest duplicate rows,PASS,
+geographical/points_of_interest required nulls,PASS,0
+geographical/points_of_interest no actual demand,PASS,
+geographical/points_of_interest provenance,PASS,
+geographical/points_of_interest source_id,PASS,
+geographical/points_of_interest finite numeric,PASS,
+geographical/zone_metadata shape,PASS,"(5, 18)"
+geographical/zone_metadata primary key,PASS,
+geographical/zone_metadata duplicate rows,PASS,
+geographical/zone_metadata required nulls,PASS,0
+geographical/zone_metadata no actual demand,PASS,
+geographical/zone_metadata provenance,PASS,
+geographical/zone_metadata timezone,PASS,
+geographical/zone_metadata finite numeric,PASS,
+geographical/zone_poi_profiles shape,PASS,"(5, 67)"
+geographical/zone_poi_profiles primary key,PASS,
+geographical/zone_poi_profiles duplicate rows,PASS,
+geographical/zone_poi_profiles required nulls,PASS,0
+geographical/zone_poi_profiles no actual demand,PASS,
+geographical/zone_poi_profiles provenance,PASS,
+geographical/zone_poi_profiles source_id,PASS,
+geographical/zone_poi_profiles finite numeric,PASS,
+temporal/school_hours shape,PASS,"(12, 13)"
+temporal/school_hours primary key,PASS,
+temporal/school_hours duplicate rows,PASS,
+temporal/school_hours required nulls,PASS,0
+temporal/school_hours no actual demand,PASS,
+temporal/school_hours provenance,PASS,
+temporal/school_hours source_id,PASS,
+temporal/school_hours timezone,PASS,
+temporal/school_hours finite numeric,PASS,
+temporal/traffic_peak_hours shape,PASS,"(4, 9)"
+temporal/traffic_peak_hours primary key,PASS,
+temporal/traffic_peak_hours duplicate rows,PASS,
+temporal/traffic_peak_hours required nulls,PASS,0
+temporal/traffic_peak_hours no actual demand,PASS,
+temporal/traffic_peak_hours provenance,PASS,
+temporal/traffic_peak_hours source_id,PASS,
+temporal/traffic_peak_hours timezone,PASS,
+temporal/traffic_peak_hours finite numeric,PASS,
+temporal/traffic_statistics shape,PASS,"(7, 9)"
+temporal/traffic_statistics primary key,PASS,
+temporal/traffic_statistics duplicate rows,PASS,
+temporal/traffic_statistics required nulls,PASS,0
+temporal/traffic_statistics no actual demand,PASS,
+temporal/traffic_statistics provenance,PASS,
+temporal/traffic_statistics source_id,PASS,
+temporal/traffic_statistics finite numeric,PASS,
+temporal/weekly_calendar shape,PASS,"(7, 12)"
+temporal/weekly_calendar primary key,PASS,
+temporal/weekly_calendar duplicate rows,PASS,
+temporal/weekly_calendar required nulls,PASS,0
+temporal/weekly_calendar no actual demand,PASS,
+temporal/weekly_calendar provenance,PASS,
+temporal/weekly_calendar source_id,PASS,
+temporal/weekly_calendar exception_source_id,PASS,
+temporal/weekly_calendar school_source_id,PASS,
+temporal/weekly_calendar timezone,PASS,
+temporal/weekly_calendar finite numeric,PASS,
+temporal/working_hours shape,PASS,"(4, 12)"
+temporal/working_hours primary key,PASS,
+temporal/working_hours duplicate rows,PASS,
+temporal/working_hours required nulls,PASS,0
+temporal/working_hours no actual demand,PASS,
+temporal/working_hours provenance,PASS,
+temporal/working_hours source_id,PASS,
+temporal/working_hours timezone,PASS,
+temporal/working_hours finite numeric,PASS,
+Hourly exact coverage,PASS,
+Prayer exact coverage,PASS,
+Weather date components,PASS,
+Prayer date components,PASS,
+Weather physical ranges,PASS,
+Monthly count reconciliation,PASS,
+Monthly mean_temperature_c,PASS,
+Monthly total_precipitation_mm,PASS,
+Monthly total_rain_mm,PASS,
+Ramadan interval 2025,PASS,
+Ramadan interval 2026,PASS,
+Ramadan flags and day numbers,PASS,
+Prayer time format,PASS,
+Prayer ordering,PASS,
+Holiday duration,PASS,
+Ramadan schedule conditional nulls,PASS,
+Weekly calendar,PASS,
+temporal/school_hours time intervals,PASS,
+temporal/working_hours time intervals,PASS,
+temporal/traffic_peak_hours time intervals,PASS,
+Weather-prayer join,PASS,
+Weekday join,PASS,
+Temporal audit execution,PASS,
+Zone keys,PASS,
+Zone names,PASS,
+Zone area,PASS,
+POI identity,PASS,
+POI counts,PASS,
+POI density,PASS,
+POI names,PASS,
+Category flags,PASS,
+Category reconciliation is_office,PASS,
+Category reconciliation is_commercial_building,PASS,
+Category reconciliation is_residential_building,PASS,
+Category reconciliation is_apartment_building,PASS,
+Category reconciliation is_restaurant,PASS,
+Category reconciliation is_cafe,PASS,
+Category reconciliation is_hotel,PASS,
+Category reconciliation is_school,PASS,
+Category reconciliation is_university,PASS,
+Category reconciliation is_shopping_mall,PASS,
+Category reconciliation is_retail_shop,PASS,
+Category reconciliation is_hospital,PASS,
+Category reconciliation is_place_of_worship,PASS,
+Category reconciliation is_metro_station,PASS,
+Category reconciliation is_bus_stop,PASS,
+Category reconciliation is_tram_stop,PASS,
+Category reconciliation is_sports_centre,PASS,
+Category reconciliation is_tourist_attraction,PASS,
+Geofence geometry,PASS,
+POI within geofence,PASS,
+Synthetic boundary flags,PASS,
+Planned hourly-zone grid,PASS,
+Spatial audit execution,PASS,
+Methodological limitation,WARNING,"Current OSM snapshot used only as static scenario context, not historical geography"
+Methodological limitation,WARNING,Single Doha weather grid shared across five zones
+Methodological limitation,WARNING,"Historical traffic and typical schedules are scenario proxies, not measured demand"
+Methodological limitation,WARNING,"School schedule is one institution, not all schools"
+Methodological limitation,WARNING,Private workday flag requires semantic clarification
+Methodological limitation,WARNING,OSM coverage and real-world entity deduplication not verified
+Methodological limitation,WARNING,Source licenses and redistribution permissions require independent review
+Methodological limitation,WARNING,Reanalysis is retrospective; operational forecasts must use information available at prediction time

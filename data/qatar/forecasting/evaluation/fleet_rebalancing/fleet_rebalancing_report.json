@@ -1,0 +1,159 @@
+{
+  "generated_at_utc": "2026-12-15T21:04:14.663089+00:00",
+  "validation_status": "PASS",
+  "source_audit_status": "PENDING",
+  "synthetic_only": true,
+  "actual_dispatch_performed": false,
+  "operational_forecast_ready": false,
+  "route_feasibility_validated": false,
+  "test_models_refitted": false,
+  "policies_tuned_on_test": false,
+  "forecast_mode": "calendar_static",
+  "horizon": 1,
+  "comparison_strategies": [
+    "static",
+    "historical",
+    "predictive",
+    "constrained_predictive"
+  ],
+  "fleet_total": 50,
+  "eligible_vehicles": 12,
+  "excluded_vehicles": 38,
+  "assumptions": {
+    "request_capacity_per_vehicle_hour": 2,
+    "constrained_max_virtual_reassignments_per_hour": 2,
+    "same_eligible_pool_all_hours": true,
+    "virtual_transfers_instantaneous": true,
+    "zone_floor_policy": "one vehicle where eligible supply initially exists; otherwise zero"
+  },
+  "start_target_hour": "2026-08-18 04:00:00",
+  "end_target_hour": "2026-11-30 23:00:00",
+  "test_hours": 2516,
+  "selection_manifest_sha256": "0c719640811e14d11f796d03859740d0d1f72155263114a45ef8fea6de70525c",
+  "final_test_report_sha256": "15312d33a32fe4de5f94bc328943e0290df6a1eaf400015974d639762e65ddba",
+  "forecast_sha256": "82934d0715ca4ecd6d57057b8e8a1dab65bb9b029da9b725b3eb7be086d5c730",
+  "fleet_source_sha256": "0f31dbb87c4fbe05d65844748d5c7c8a999cc39364342143df9455cdec3b44b4",
+  "artifacts": [
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/eligible_fleet_snapshot.csv",
+      "sha256": "da3110f83681885023cdba09fe92f8417b6df35496d5d54a363ad4739a9c5850"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/fleet_zone_inventory.csv",
+      "sha256": "def0de780b8fcee5f8dd993cbf10642f85f2f41f83f1032690765ca57a8ffc56"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/rebalancing_hourly.csv",
+      "sha256": "64dfc297357f50389777e9d51232a8858792d6252e9d6990caf02bfcee58b191"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/rebalancing_zone_hour.csv",
+      "sha256": "bece9034465b8ac36ff4f4a3e78bac52ed90cfc0bf1e746e7fed6fd7054a6aed"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/rebalancing_summary.csv",
+      "sha256": "c7bbe87e15f779ef11f715301e17f83ef351861718b0db05c684e9dc5607efca"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/rebalancing_zone_summary.csv",
+      "sha256": "4dbb5517dfe36a97c52de869a9a6f769284640212304edd555e24ee5f6f0a7f1"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/01_strategy_coverage.html",
+      "sha256": "2e7e36d779e88d153a081649b5997b6568084c0bca83466c32f7fe186d15768e"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/02_reassignment_tradeoff.html",
+      "sha256": "976fa5710a8e5c1f7cc384009c143e349ffb3b95ba1bb9d37e3719f3b1d7b219"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/03_zone_coverage.html",
+      "sha256": "c609d33c23231da09cd93453f11e1781b354eb9c46fff3b2f3c9c3412ca82265"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/04_first_24_hours.html",
+      "sha256": "6f44ad0ee89c0b25f473209cb0b24550acfd9aed83da4233e1356e39835126c5"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/fleet_rebalancing/plotly.min.js",
+      "sha256": "d1b35fcc41b2eb43a7804f6317e5c73761c26d1724810ae695690dd92a73fa1e"
+    }
+  ],
+  "strategy_summaries": [
+    {
+      "strategy": "static",
+      "hours": 2516,
+      "total_synthetic_demand": 89143,
+      "total_potential_capacity": 60384,
+      "total_potential_covered": 46452,
+      "total_uncovered_requests": 42691,
+      "total_unused_capacity": 13932,
+      "potential_coverage_pct": 52.1095318758,
+      "capacity_utilization_proxy_pct": 76.9276629571,
+      "total_virtual_reassignments": 0,
+      "mean_virtual_reassignments_per_hour": 0.0,
+      "additional_potential_covered_vs_static": 0,
+      "additional_potential_covered_vs_historical": -1185,
+      "uncovered_reduction_vs_static_pct": 0.0
+    },
+    {
+      "strategy": "historical",
+      "hours": 2516,
+      "total_synthetic_demand": 89143,
+      "total_potential_capacity": 60384,
+      "total_potential_covered": 47637,
+      "total_uncovered_requests": 41506,
+      "total_unused_capacity": 12747,
+      "potential_coverage_pct": 53.4388566685,
+      "capacity_utilization_proxy_pct": 78.8901033386,
+      "total_virtual_reassignments": 62,
+      "mean_virtual_reassignments_per_hour": 0.0246422893,
+      "additional_potential_covered_vs_static": 1185,
+      "additional_potential_covered_vs_historical": 0,
+      "uncovered_reduction_vs_static_pct": 2.775760699
+    },
+    {
+      "strategy": "predictive",
+      "hours": 2516,
+      "total_synthetic_demand": 89143,
+      "total_potential_capacity": 60384,
+      "total_potential_covered": 47656,
+      "total_uncovered_requests": 41487,
+      "total_unused_capacity": 12728,
+      "potential_coverage_pct": 53.4601707369,
+      "capacity_utilization_proxy_pct": 78.9215686275,
+      "total_virtual_reassignments": 14,
+      "mean_virtual_reassignments_per_hour": 0.0055643879,
+      "additional_potential_covered_vs_static": 1204,
+      "additional_potential_covered_vs_historical": 19,
+      "uncovered_reduction_vs_static_pct": 2.8202665667
+    },
+    {
+      "strategy": "constrained_predictive",
+      "hours": 2516,
+      "total_synthetic_demand": 89143,
+      "total_potential_capacity": 60384,
+      "total_potential_covered": 47656,
+      "total_uncovered_requests": 41487,
+      "total_unused_capacity": 12728,
+      "potential_coverage_pct": 53.4601707369,
+      "capacity_utilization_proxy_pct": 78.9215686275,
+      "total_virtual_reassignments": 14,
+      "mean_virtual_reassignments_per_hour": 0.0055643879,
+      "additional_potential_covered_vs_static": 1204,
+      "additional_potential_covered_vs_historical": 19,
+      "uncovered_reduction_vs_static_pct": 2.8202665667
+    }
+  ],
+  "limitations": [
+    "Planning replay, not a trip-level or queue simulation. Coverage is min(realized synthetic demand, assigned hourly capacity).",
+    "Fleet eligibility is reassessed once from the existing synthetic snapshot; statuses and risk do not evolve hourly.",
+    "Capacity assumptions are illustrative, not measured Mowasalat vehicle productivity.",
+    "Historical and predictive allocations have no hourly move limit. Constrained predictive limits count transfers, not routes.",
+    "All virtual capacity transfers are assumed instantaneous; no travel, charging, queue, trip duration or reposition time.",
+    "Zone floor is only an allocation assumption; it does not validate geographic ODD or permit inter-zone driving.",
+    "Realized synthetic demand is used for scoring only, never for allocation decisions.",
+    "Results do not measure actual trip completion, wait times, empty kilometers, costs, or real-world operational performance.",
+    "No model or policy parameters are selected using held-out scores. Treat alternative assumptions as sensitivity scenarios."
+  ]
+}

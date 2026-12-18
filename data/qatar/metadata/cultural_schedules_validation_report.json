@@ -1,0 +1,27 @@
+{
+    "generated_at": "2026-12-15T15:08:18.965563+00:00",
+    "validation_status": "PASS",
+    "source_verification_status": "Pending exact announcement URL review",
+    "public_holiday_records": 8,
+    "ramadan_working_hours_records": 4,
+    "holiday_days_by_year": {
+        "2025": 16,
+        "2026": 14
+    },
+    "registered_sources": 13,
+    "years": [
+        2025,
+        2026
+    ],
+    "timezone": "Asia/Qatar",
+    "actual_taxi_demand": false,
+    "limitations": [
+        "Public sector holidays are not universal",
+        "National Day uses fixed annual dates",
+        "Additional holidays are not included",
+        "Private sector start and end times vary",
+        "Exact government source URLs require review",
+        "Structural validation does not verify source facts",
+        "No observed taxi demand"
+    ]
+}

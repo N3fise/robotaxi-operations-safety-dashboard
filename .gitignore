@@ -21,3 +21,67 @@ manual_checks/
 .DS_Store
 Thumbs.db
 desktop.ini
+# ==============================================
+# V2 - Demand Forecasting
+# ==============================================
+
+# Raw datasets
+data/demand/raw/*
+
+# Generated datasets
+data/demand/processed/*
+data/demand/features/*
+data/demand/forecasts/*
+
+# Trained model artifacts
+models/demand/*
+
+# Notebook cache
+.ipynb_checkpoints/
+
+# Preserve directory placeholders
+!data/demand/raw/.gitkeep
+!data/demand/processed/.gitkeep
+!data/demand/features/.gitkeep
+!data/demand/forecasts/.gitkeep
+!models/demand/.gitkeep
+# Generated exploratory analysis charts
+data/demand/eda/
+@'
+
+# ==============================================
+# V3 - Qatar Research & Final Packaging
+# ==============================================
+
+# Generated exploratory research visualizations
+data/qatar/research/
+
+# Intermediate processed datasets
+data/qatar/processed/
+
+# Candidate training model artifacts
+models/qatar_demand/initial/
+models/qatar_demand/optimized/
+
+# Temporary audit inventory
+source_audit_inventory.txt
+
+# Route backups
+data/routes_backup/
+
+'@ | Add-Content -Path .gitignore -Encoding ascii
+
+@'
+
+# Raw Qatar datasets - redistribution review pending
+data/qatar/raw/
+
+'@ | Add-Content -Path .gitignore -Encoding ascii
+
+# Local research datasets - redistribution review pending
+data/qatar/forecasting/features/*.parquet
+data/qatar/synthetic/*.parquet
+
+# Local SHAP artifacts - redistribution review pending
+data/qatar/forecasting/evaluation/explainability/*_local_explanation.html
+data/qatar/forecasting/evaluation/explainability/shap_local_explanations.csv

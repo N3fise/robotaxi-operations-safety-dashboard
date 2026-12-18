@@ -1,0 +1,27 @@
+{
+  "validation_status": "PASS",
+  "synthetic_only": true,
+  "strategies_validated": 4,
+  "metrics_validated": 11,
+  "validated_metrics": [
+    "hours",
+    "total_synthetic_demand",
+    "total_potential_capacity",
+    "total_potential_covered",
+    "total_uncovered_requests",
+    "total_unused_capacity",
+    "total_virtual_reassignments",
+    "potential_coverage_pct",
+    "capacity_utilization_proxy_pct",
+    "mean_virtual_reassignments_per_hour",
+    "uncovered_reduction_vs_static_pct"
+  ],
+  "test_hours": 2516,
+  "eligible_vehicles": 12,
+  "original_report_sha256": "52b4fb32e4544d35bffc5c6245a898ca0938e704c67e37a917f9b9db554613d1",
+  "original_summary_sha256": "c7bbe87e15f779ef11f715301e17f83ef351861718b0db05c684e9dc5607efca",
+  "comparison_sha256": "17f4ed78997fddfc32521e349915aa7db8cccb8abdeeeb0e37cf537e81838733",
+  "test_models_refitted": false,
+  "policies_tuned_on_test": false,
+  "actual_dispatch_performed": false
+}

@@ -65,3 +65,47 @@ h1,h2,h3,h4{color:var(--heading)!important;letter-spacing:-.5px}h1{font-weight:7
 @media (prefers-reduced-motion:reduce) {
   [data-testid="stMetric"],.stButton button,.stDownloadButton button {transition:none;}
 }
+/* ==========================================
+   6.3 - Sidebar & Navigation Standardization
+   ========================================== */
+
+/* Contextual data source color */
+
+.source-dot.contextual {
+    background: #8B5CF6;
+}
+
+/* Consistent navigation spacing */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 5px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 9px 12px;
+    border-radius: 8px;
+}
+
+/* Navigation group separators */
+
+[data-testid="stSidebar"] [role="radiogroup"] > label:nth-child(7),
+[data-testid="stSidebar"] [role="radiogroup"] > label:nth-child(10) {
+    border-top: 1px solid #DCE5EC;
+    margin-top: 10px;
+    padding-top: 14px;
+}
+
+/* Data environment legend */
+
+.source-item {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.sidebar-footer {
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 20px;
+    padding-top: 16px;
+}

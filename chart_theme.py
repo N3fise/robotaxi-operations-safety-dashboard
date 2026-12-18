@@ -104,10 +104,11 @@ def initialize_chart_theme():
         ),
 
         margin=dict(
-            l=45,
-            r=25,
-            t=65,
-            b=45
+            l=65,
+            r=30,
+            t=75,
+            b=75,
+            autoexpand=True
         ),
 
         xaxis=dict(
@@ -116,7 +117,10 @@ def initialize_chart_theme():
             automargin=True,
             linecolor=GRID,
             tickfont=dict(size=12),
-            title=dict(font=dict(size=12))
+            title=dict(
+                font=dict(size=12),
+            standoff=15
+            )
         ),
 
         yaxis=dict(
@@ -125,7 +129,10 @@ def initialize_chart_theme():
             zeroline=False,
             automargin=True,
             tickfont=dict(size=12),
-            title=dict(font=dict(size=12))
+            title=dict(
+                font=dict(size=12),
+                standoff=15
+            )
         ),
 
         legend=dict(

@@ -1,0 +1,652 @@
+{
+    "generated_at": "2026-12-15T17:09:59.256769+00:00",
+    "validation_status": "PASS",
+    "source_audit_status": "PENDING",
+    "total_rows": 83880,
+    "original_columns": 162,
+    "engineered_features": 98,
+    "total_columns": 260,
+    "feature_counts_by_group": {
+        "temporal": 24,
+        "cultural": 23,
+        "environmental": 17,
+        "geographical": 14,
+        "interactions": 20
+    },
+    "scenario_model_candidate_count": 121,
+    "calendar_forecast_candidate_count": 58,
+    "fixed_context_candidate_count": 91,
+    "constant_features_excluded": [],
+    "missing_values": 0,
+    "duplicate_primary_keys": 0,
+    "zone_count": 5,
+    "unique_timestamps": 16776,
+    "thresholds": {
+        "hot_temperature_c": 35,
+        "extreme_temperature_c": 40,
+        "high_thermal_load_c": 40,
+        "very_high_thermal_load_c": 45,
+        "high_humidity_pct": 70,
+        "strong_wind_kmh": 30,
+        "strong_gust_kmh": 50,
+        "pre_iftar_minutes": 90,
+        "post_iftar_minutes": 120,
+        "school_arrival_before_minutes": 45,
+        "school_departure_after_minutes": 60
+    },
+    "environmental_exposure": {
+        "is_hot": {
+            "hours": 3865,
+            "percentage": 23.039
+        },
+        "is_extreme_heat": {
+            "hours": 832,
+            "percentage": 4.959
+        },
+        "is_high_thermal_load": {
+            "hours": 2822,
+            "percentage": 16.822
+        },
+        "is_very_high_thermal_load": {
+            "hours": 367,
+            "percentage": 2.188
+        },
+        "is_high_humidity": {
+            "hours": 4436,
+            "percentage": 26.443
+        },
+        "is_raining": {
+            "hours": 262,
+            "percentage": 1.562
+        },
+        "is_strong_wind": {
+            "hours": 995,
+            "percentage": 5.931
+        },
+        "is_strong_gust": {
+            "hours": 421,
+            "percentage": 2.51
+        }
+    },
+    "cultural_hour_counts": {
+        "is_pre_iftar_window": 119,
+        "is_post_iftar_window": 177,
+        "is_ramadan_night": 649,
+        "is_ramadan_commute_window": 156,
+        "is_eid_al_fitr_holiday": 384,
+        "is_eid_al_adha_holiday": 240
+    },
+    "zone_feature_summary": [
+        {
+            "zone_id": "education_city",
+            "zone_name": "Education City",
+            "commercial_share": 0.0645,
+            "residential_share": 0.2581,
+            "education_share": 0.2258,
+            "leisure_share": 0.0323,
+            "relative_poi_density": 0.0737
+        },
+        {
+            "zone_id": "lusail",
+            "zone_name": "Lusail",
+            "commercial_share": 0.0227,
+            "residential_share": 0.8182,
+            "education_share": 0.0227,
+            "leisure_share": 0.0455,
+            "relative_poi_density": 0.0401
+        },
+        {
+            "zone_id": "msheireb",
+            "zone_name": "Msheireb",
+            "commercial_share": 0.5275,
+            "residential_share": 0.1794,
+            "education_share": 0.0018,
+            "leisure_share": 0.1865,
+            "relative_poi_density": 1.0
+        },
+        {
+            "zone_id": "the_pearl",
+            "zone_name": "The Pearl",
+            "commercial_share": 0.2285,
+            "residential_share": 0.5111,
+            "education_share": 0.0,
+            "leisure_share": 0.2138,
+            "relative_poi_density": 0.7197
+        },
+        {
+            "zone_id": "west_bay",
+            "zone_name": "West Bay",
+            "commercial_share": 0.4573,
+            "residential_share": 0.1005,
+            "education_share": 0.0151,
+            "leisure_share": 0.2211,
+            "relative_poi_density": 0.3146
+        }
+    ],
+    "actual_taxi_demand": false,
+    "synthetic_demand_generated": false,
+    "operational_forecast_ready": false,
+    "parquet_size_mb": 1.308,
+    "validation_checks": [
+        {
+            "check": "Previous unified dataset validation",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Expected input rows",
+            "status": "PASS",
+            "detail": "83880"
+        },
+        {
+            "check": "Expected input zones",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Expected input hours",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Unique input primary keys",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Input timezone consistency",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Input contains no actual taxi demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Input contains no missing values",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Temporal required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Traffic window TP001",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Traffic window TP002",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Traffic window TP003",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Traffic window TP004",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Normal work window WH001",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Normal work window WH002",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Normal work window WH003",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Normal work window WH004",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "School gate opening records",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "temporal new feature names",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Cultural required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Ramadan duration mapping",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan commute schedule 2025",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan commute schedule 2026",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "cultural new feature names",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Environmental required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "environmental new feature names",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Geographical required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Positive geographical object counts",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Positive zone areas",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Geographical commercial required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Geographical residential required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Geographical education required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Geographical leisure required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Geographical tourism required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Geographical transportation required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Geographical healthcare required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Geographical cultural required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Positive maximum POI density",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "geographical new feature names",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "interactions new feature names",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Scenario model candidates required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Model candidates are numeric or boolean",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Final feature row count",
+            "status": "PASS",
+            "detail": "83880"
+        },
+        {
+            "check": "Original columns preserved",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Unique feature column names",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Unique feature primary keys",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Complete coverage for every zone",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No missing feature values",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "All numeric features are finite",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "hour cyclical encoding",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "weekday cyclical encoding",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "month cyclical encoding",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: morning_peak_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: midday_peak_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: evening_peak_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: workday_congestion_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: traffic_peak_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: normal_public_work_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: normal_private_work_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: private_split_morning_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: private_split_evening_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: school_arrival_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: school_departure_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: pre_iftar_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: post_iftar_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: ramadan_progress",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: ramadan_commute_arrival_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: ramadan_commute_departure_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: friday_prayer_overlap_ratio",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: humidity_fraction",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: commercial_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: residential_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: education_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: leisure_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: tourism_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: transportation_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: healthcare_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: cultural_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: named_object_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: unnamed_object_share",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid ratio range: relative_poi_density",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Named and unnamed object shares",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan-only feature: is_pre_iftar_window",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan-only feature: is_post_iftar_window",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan-only feature: is_ramadan_night",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan-only feature: is_ramadan_fasting_window",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan-only feature: is_ramadan_commute_window",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan-only feature: is_ramadan_first_ten_days",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan-only feature: is_ramadan_last_ten_days",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan progress outside Ramadan",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Positive Ramadan progress",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan commute holiday consistency",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Extreme heat implies hot conditions",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Thermal threshold consistency",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Rain feature consistency",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Geographical features static per zone",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Weather features shared across zones",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No actual demand claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No demand target generated",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Calendar candidates exclude realised weather",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No operational forecast claims",
+            "status": "PASS",
+            "detail": ""
+        }
+    ],
+    "limitations": [
+        "All engineered relationships are scenario hypotheses.",
+        "Environmental thresholds are exploratory, not safety limits.",
+        "Historical traffic windows do not measure taxi demand.",
+        "School windows represent one institution and do not include actual attendance or term calendars.",
+        "Ramadan commute windows are assumed around public-sector schedules.",
+        "Iftar windows are scenario assumptions, not measured behaviour.",
+        "Zero iftar distance outside Ramadan means not applicable.",
+        "Holiday leave periods differ from exact festival dates.",
+        "OSM group shares may overlap.",
+        "Current OSM geography is not historical geography.",
+        "One weather grid is shared across all zones.",
+        "Realised weather cannot be treated as future forecast information.",
+        "Source verification and redistribution review remain pending."
+    ]
+}

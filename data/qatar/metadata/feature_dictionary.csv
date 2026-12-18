@@ -1,0 +1,261 @@
+﻿column_name,feature_group,description,dtype,is_engineered,is_model_candidate,is_constant_candidate,availability,missing_values,unique_values,example_value
+timestamp,original_context,Preserved unified context column.,datetime64[us],False,False,False,Metadata or unused context,0,16776,2025-01-01 00:00:00
+zone_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,5,education_city
+zone_name,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,5,Education City
+date,original_context,Preserved unified context column.,datetime64[us],False,False,False,Metadata or unused context,0,699,2025-01-01 00:00:00
+year,original_context,Preserved unified context column.,int32,False,False,False,Metadata or unused context,0,2,2025
+month,original_context,Preserved unified context column.,int32,False,True,False,Calendar or scenario context; availability review required,0,12,1
+day,original_context,Preserved unified context column.,int32,False,False,False,Metadata or unused context,0,31,1
+hour,original_context,Preserved unified context column.,int32,False,True,False,Calendar or scenario context; availability review required,0,24,0
+day_of_week,original_context,Preserved unified context column.,int32,False,True,False,Calendar or scenario context; availability review required,0,7,2
+day_name,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,7,Wednesday
+temperature_c,original_context,Preserved unified context column.,float64,False,True,False,Retrospective weather dependent,0,329,19.5
+humidity_pct,original_context,Preserved unified context column.,int64,False,True,False,Retrospective weather dependent,0,90,88
+apparent_temperature_c,original_context,Preserved unified context column.,float64,False,True,False,Retrospective weather dependent,0,424,18.8
+precipitation_mm,original_context,Preserved unified context column.,float64,False,True,False,Retrospective weather dependent,0,27,0.0
+rain_mm,original_context,Preserved unified context column.,float64,False,True,False,Retrospective weather dependent,0,27,0.0
+weather_code,original_context,Preserved unified context column.,int64,False,True,False,Retrospective weather dependent,0,10,3
+wind_speed_kmh,original_context,Preserved unified context column.,float64,False,True,False,Retrospective weather dependent,0,439,22.7
+wind_gusts_kmh,original_context,Preserved unified context column.,float64,False,True,False,Retrospective weather dependent,0,189,31.3
+solar_radiation_wm2,original_context,Preserved unified context column.,float64,False,True,False,Retrospective weather dependent,0,1023,0.0
+requested_latitude,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,1,25.2854473
+requested_longitude,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,1,51.5310398
+grid_latitude,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,1,25.25
+grid_longitude,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,1,51.5
+grid_elevation_m,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,1,2.0
+grid_distance_km,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,1,5.027728100945701
+timezone,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Asia/Qatar
+model,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,era5
+environmental_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-E001
+environmental_data_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Historical Weather Reanalysis
+minute_of_day,original_context,Preserved unified context column.,int32,False,False,False,Metadata or unused context,0,24,0
+weather_spatial_scope,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Shared Doha reference grid
+weather_information_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Retrospective reanalysis
+is_saturday_private_work_exception,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+weekly_calendar_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T004
+exception_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T005
+school_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T003
+is_weekend,original_context,Preserved unified context column.,bool,False,True,False,Calendar or scenario context; availability review required,0,2,False
+is_standard_workday,original_context,Preserved unified context column.,bool,False,True,False,Calendar or scenario context; availability review required,0,2,True
+is_friday,original_context,Preserved unified context column.,bool,False,True,False,Calendar or scenario context; availability review required,0,2,False
+is_saturday,original_context,Preserved unified context column.,bool,False,True,False,Calendar or scenario context; availability review required,0,2,False
+is_morning_traffic_peak,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+is_morning_traffic_peak_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T001
+is_midday_traffic_peak,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+is_midday_traffic_peak_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T001
+is_evening_traffic_peak,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+is_evening_traffic_peak_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T001
+is_workday_evening_congestion,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+is_workday_evening_congestion_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T002
+is_traffic_peak,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+typical_public_work_window,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+typical_public_work_window_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T004
+typical_private_work_window,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+typical_private_work_window_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T004
+typical_private_split_morning,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+typical_private_split_morning_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T004
+typical_private_split_evening,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+typical_private_split_evening_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T004
+school_schedule_source_ids,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-T003
+school_schedule_scope,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Single institution schedule proxy
+is_school_schedule_day,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,True
+temporal_context_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Historical and typical schedule proxies
+fajr,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,108,04:58
+sunrise,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,99,06:20
+dhuhr,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,32,11:37
+asr,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,46,14:36
+sunset,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,106,16:56
+maghrib,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,106,16:56
+isha,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,106,18:26
+imsak,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,108,04:48
+is_ramadan,original_context,Preserved unified context column.,bool,False,True,False,Calendar or scenario context; availability review required,0,2,False
+ramadan_day,original_context,Preserved unified context column.,int64,False,True,False,Calendar or scenario context; availability review required,0,31,0
+prayer_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-C001
+ramadan_calendar_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,2,QAT-C002
+prayer_data_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Calculated Prayer Times
+calculation_method,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,1,10
+is_listed_holiday,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+is_national_holiday,original_context,Preserved unified context column.,bool,False,True,False,Calendar or scenario context; availability review required,0,2,False
+is_public_sector_holiday,original_context,Preserved unified context column.,bool,False,True,False,Calendar or scenario context; availability review required,0,2,False
+holiday_name,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,5,None
+holiday_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,3,Not applicable
+is_public_sector_day_off,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+is_ramadan_public_work_window,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+ramadan_public_work_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,3,Not applicable
+ramadan_private_daily_max_hours,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,2,0
+ramadan_private_work_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,2,Not applicable
+is_normal_public_work_window,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+is_contextual_public_work_window,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,2,False
+prayer_information_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Calculated prayer timetable
+cultural_context_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Calendar and schedule context
+area_km2,original_context,Preserved unified context column.,float64,False,True,False,Fixed December 2026 geography,0,5,2.628443
+total_unique_osm_objects,original_context,Preserved unified context column.,int64,False,True,False,Fixed December 2026 geography,0,5,31
+named_objects,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,25
+unnamed_objects,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,6
+node_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,13
+way_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,17
+relation_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,4,1
+poi_density_per_km2,original_context,Preserved unified context column.,float64,False,True,False,Fixed December 2026 geography,0,5,11.794
+office_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,2
+office_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.761
+commercial_building_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,4,0
+commercial_building_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,4,0.0
+residential_building_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,6
+residential_building_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,2.283
+apartment_building_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,2
+apartment_building_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.761
+restaurant_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,0
+restaurant_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.0
+cafe_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,0
+cafe_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.0
+hotel_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,4,0
+hotel_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,4,0.0
+school_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,3,0
+school_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,4,0.0
+university_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,2,7
+university_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,2,2.663
+shopping_mall_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,4,0
+shopping_mall_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,4,0.0
+retail_shop_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,4,0
+retail_shop_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,4,0.0
+hospital_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,2,0
+hospital_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,2,0.0
+place_of_worship_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,0
+place_of_worship_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.0
+metro_station_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,4,1
+metro_station_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.38
+bus_stop_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,4,0
+bus_stop_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,4,0.0
+tram_stop_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,3,11
+tram_stop_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,3,4.185
+sports_centre_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,2,1
+sports_centre_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,3,0.38
+tourist_attraction_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,1
+tourist_attraction_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.38
+commercial_object_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,2
+commercial_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.761
+cultural_object_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,0
+cultural_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.0
+education_object_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,4,7
+education_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,2.663
+healthcare_object_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,2,0
+healthcare_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,2,0.0
+leisure_object_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,1
+leisure_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.38
+residential_object_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,8
+residential_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,3.044
+tourism_object_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,1
+tourism_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,0.38
+transportation_object_count,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,12
+transportation_density_per_km2,original_context,Preserved unified context column.,float64,False,False,False,Metadata or unused context,0,5,4.565
+total_category_assignments,original_context,Preserved unified context column.,int64,False,False,False,Metadata or unused context,0,5,31
+geographical_source_id,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,QAT-G001
+geographical_data_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Derived OSM Zone Profile
+synthetic_boundary,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,1,True
+geography_is_static_context,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,1,True
+geography_is_historical,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,1,False
+geofence_is_official,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,1,False
+geography_information_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,December 2026 OSM snapshot
+is_taxi_demand,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,1,False
+context_dataset_type,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,Research scenario context
+source_audit_status,original_context,Preserved unified context column.,str,False,False,False,Metadata or unused context,0,1,PENDING
+is_operational_forecast,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,1,False
+is_validated_demand_model,original_context,Preserved unified context column.,bool,False,False,False,Metadata or unused context,0,1,False
+hour_sin,temporal,hour sin,float64,True,True,False,Calendar or scenario context; availability review required,0,21,0.0
+hour_cos,temporal,hour cos,float64,True,True,False,Calendar or scenario context; availability review required,0,22,1.0
+weekday_sin,temporal,weekday sin,float64,True,True,False,Calendar or scenario context; availability review required,0,7,0.9749279121818236
+weekday_cos,temporal,weekday cos,float64,True,True,False,Calendar or scenario context; availability review required,0,7,-0.22252093395631434
+month_sin,temporal,month sin,float64,True,True,False,Calendar or scenario context; availability review required,0,11,0.0
+month_cos,temporal,month cos,float64,True,True,False,Calendar or scenario context; availability review required,0,11,1.0
+morning_peak_overlap_ratio,temporal,morning peak overlap ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,3,0.0
+midday_peak_overlap_ratio,temporal,midday peak overlap ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,3,0.0
+evening_peak_overlap_ratio,temporal,evening peak overlap ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,4,0.0
+workday_congestion_overlap_ratio,temporal,workday congestion overlap ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,2,0.0
+traffic_peak_overlap_ratio,temporal,Maximum hourly overlap with historical traffic windows.,float64,True,True,False,Calendar or scenario context; availability review required,0,5,0.0
+is_morning_commute_window,temporal,Normal-period morning commute scenario proxy.,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_evening_commute_window,temporal,Normal-period evening commute scenario proxy.,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+normal_public_work_overlap_ratio,temporal,normal public work overlap ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,2,0.0
+normal_private_work_overlap_ratio,temporal,normal private work overlap ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,2,0.0
+private_split_morning_overlap_ratio,temporal,private split morning overlap ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,2,0.0
+private_split_evening_overlap_ratio,temporal,private split evening overlap ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,2,0.0
+school_arrival_overlap_ratio,temporal,Single-school arrival scenario overlap; not actual attendance.,float64,True,True,False,Calendar or scenario context; availability review required,0,2,0.0
+school_departure_overlap_ratio,temporal,Single-school departure scenario overlap; not actual attendance.,float64,True,True,False,Calendar or scenario context; availability review required,0,3,0.0
+is_school_arrival_window,temporal,is school arrival window,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_school_departure_window,temporal,is school departure window,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_night_time,temporal,is night time,bool,True,True,False,Calendar or scenario context; availability review required,0,2,True
+is_daytime,temporal,is daytime,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_evening_time,temporal,is evening time,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+maghrib_minute_of_day,cultural,maghrib minute of day,int64,True,True,False,Calendar or scenario context; availability review required,0,106,1016
+fajr_minute_of_day,cultural,fajr minute of day,int64,True,True,False,Calendar or scenario context; availability review required,0,108,298
+isha_minute_of_day,cultural,isha minute of day,int64,True,True,False,Calendar or scenario context; availability review required,0,106,1106
+minutes_to_maghrib,cultural,minutes to maghrib,int64,True,True,False,Calendar or scenario context; availability review required,0,1486,1016
+minutes_to_iftar,cultural,Signed minutes to Maghrib during Ramadan; zero outside Ramadan.,int64,True,True,False,Calendar or scenario context; availability review required,0,505,0
+is_iftar_context_applicable,cultural,Indicates whether iftar-specific variables apply.,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+pre_iftar_overlap_ratio,cultural,Hourly overlap with the assumed 90-minute pre-iftar window.,float64,True,True,False,Calendar or scenario context; availability review required,0,34,0.0
+post_iftar_overlap_ratio,cultural,Hourly overlap with the assumed 120-minute post-iftar window.,float64,True,True,False,Calendar or scenario context; availability review required,0,41,0.0
+is_pre_iftar_window,cultural,is pre iftar window,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_post_iftar_window,cultural,is post iftar window,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_ramadan_night,cultural,is ramadan night,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_ramadan_fasting_window,cultural,is ramadan fasting window,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+ramadan_progress,cultural,Ramadan day divided by calendar duration; zero outside Ramadan.,float64,True,True,False,Calendar or scenario context; availability review required,0,59,0.0
+is_ramadan_first_ten_days,cultural,is ramadan first ten days,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_ramadan_last_ten_days,cultural,is ramadan last ten days,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_eid_al_fitr_holiday,cultural,"Listed Eid al-Fitr leave period, not only the festival date.",bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_eid_al_adha_holiday,cultural,"Listed Eid al-Adha leave period, not only the festival date.",bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_eid_holiday,cultural,is eid holiday,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+is_eid_al_fitr_date,cultural,is eid al fitr date,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+ramadan_commute_arrival_ratio,cultural,ramadan commute arrival ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,3,0.0
+ramadan_commute_departure_ratio,cultural,ramadan commute departure ratio,float64,True,True,False,Calendar or scenario context; availability review required,0,3,0.0
+is_ramadan_commute_window,cultural,is ramadan commute window,bool,True,True,False,Calendar or scenario context; availability review required,0,2,False
+friday_prayer_overlap_ratio,cultural,Friday prayer proximity scenario based on calculated Dhuhr.,float64,True,True,False,Calendar or scenario context; availability review required,0,52,0.0
+is_hot,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+is_extreme_heat,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+is_high_thermal_load,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+is_very_high_thermal_load,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+is_high_humidity,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,True
+is_raining,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+has_precipitation,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+is_strong_wind,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+is_strong_gust,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+thermal_difference_c,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,float64,True,True,False,Retrospective weather dependent,0,556,-0.6999999999999993
+temperature_excess_35c,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,float64,True,True,False,Retrospective weather dependent,0,92,0.0
+apparent_temperature_excess_40c,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,float64,True,True,False,Retrospective weather dependent,0,95,0.0
+humidity_fraction,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,float64,True,True,False,Retrospective weather dependent,0,90,0.88
+wind_gust_difference_kmh,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,float64,True,True,False,Retrospective weather dependent,0,902,8.600000000000001
+heat_humidity_interaction,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,float64,True,True,False,Retrospective weather dependent,0,1766,0.0
+is_hot_and_humid,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+is_hot_daytime,environmental,Retrospective weather-derived scenario feature; not an official ODD or safety limit.,bool,True,True,False,Retrospective weather dependent,0,2,False
+commercial_share,geographical,Share of mapped objects in the commercial group; groups may overlap and do not represent passenger shares.,float64,True,True,False,Fixed December 2026 geography,0,5,0.06451612903225806
+residential_share,geographical,Share of mapped objects in the residential group; groups may overlap and do not represent passenger shares.,float64,True,True,False,Fixed December 2026 geography,0,5,0.25806451612903225
+education_share,geographical,Share of mapped objects in the education group; groups may overlap and do not represent passenger shares.,float64,True,True,False,Fixed December 2026 geography,0,5,0.22580645161290322
+leisure_share,geographical,Share of mapped objects in the leisure group; groups may overlap and do not represent passenger shares.,float64,True,True,False,Fixed December 2026 geography,0,5,0.03225806451612903
+tourism_share,geographical,Share of mapped objects in the tourism group; groups may overlap and do not represent passenger shares.,float64,True,True,False,Fixed December 2026 geography,0,5,0.03225806451612903
+transportation_share,geographical,Share of mapped objects in the transportation group; groups may overlap and do not represent passenger shares.,float64,True,True,False,Fixed December 2026 geography,0,5,0.3870967741935484
+healthcare_share,geographical,Share of mapped objects in the healthcare group; groups may overlap and do not represent passenger shares.,float64,True,True,False,Fixed December 2026 geography,0,2,0.0
+cultural_share,geographical,Share of mapped objects in the cultural group; groups may overlap and do not represent passenger shares.,float64,True,True,False,Fixed December 2026 geography,0,5,0.0
+named_object_share,geographical,Share of mapped objects with names; not a completeness estimate.,float64,True,True,False,Fixed December 2026 geography,0,5,0.8064516129032258
+unnamed_object_share,geographical,unnamed object share,float64,True,True,False,Fixed December 2026 geography,0,5,0.1935483870967742
+log_poi_density,geographical,log poi density,float64,True,True,False,Fixed December 2026 geography,0,5,2.5489763110279458
+log_total_osm_objects,geographical,log total osm objects,float64,True,True,False,Fixed December 2026 geography,0,5,3.4657359027997265
+relative_poi_density,geographical,Zone density relative to the highest density among five zones.,float64,True,True,False,Fixed December 2026 geography,0,5,0.07369591841835588
+is_low_osm_object_count,geographical,Exploratory flag for zones with fewer than 50 mapped objects.,bool,True,True,False,Fixed December 2026 geography,0,2,True
+commercial_commute_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,6,0.0
+residential_commute_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,6,0.0
+commercial_morning_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,6,0.0
+residential_evening_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,6,0.0
+education_arrival_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,5,0.0
+education_departure_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,9,0.0
+leisure_weekend_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,6,0.0
+leisure_evening_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,6,0.0
+leisure_post_iftar_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,200,0.0
+commercial_pre_iftar_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,166,0.0
+residential_pre_iftar_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,166,0.0
+commercial_ramadan_commute_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,11,0.0
+residential_ramadan_commute_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,11,0.0
+tourism_weekend_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,6,0.0
+tourism_eid_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,6,0.0
+cultural_friday_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Fixed December 2026 geography,0,204,0.0
+commercial_heat_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Retrospective weather dependent,0,456,0.0
+leisure_heat_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Retrospective weather dependent,0,456,0.0
+transportation_rain_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Retrospective weather dependent,0,6,0.0
+residential_heat_interaction,interactions,Hypothesised contextual interaction; not an empirically estimated demand effect.,float64,True,True,False,Retrospective weather dependent,0,456,0.0

@@ -1,0 +1,381 @@
+{
+    "generated_at": "2026-12-15T17:03:06.320057+00:00",
+    "validation_status": "PASS",
+    "source_audit_status": "PENDING",
+    "dataset_name": "Unified Qatar Context Dataset",
+    "total_rows": 83880,
+    "total_columns": 162,
+    "unique_timestamps": 16776,
+    "unique_days": 699,
+    "zone_count": 5,
+    "start_timestamp": "2025-01-01 00:00:00",
+    "end_timestamp": "2026-11-30 23:00:00",
+    "timezone": "Asia/Qatar",
+    "primary_key": [
+        "timestamp",
+        "zone_id"
+    ],
+    "duplicate_primary_keys": 0,
+    "missing_values": 0,
+    "records_by_zone": {
+        "Education City": 16776,
+        "Lusail": 16776,
+        "Msheireb": 16776,
+        "The Pearl": 16776,
+        "West Bay": 16776
+    },
+    "records_by_year": {
+        "2025": 43800,
+        "2026": 40080
+    },
+    "ramadan_records": 7080,
+    "weekend_records": 24000,
+    "national_holiday_records": 360,
+    "public_sector_holiday_records": 3120,
+    "actual_taxi_demand": false,
+    "synthetic_demand_generated": false,
+    "operational_forecast": false,
+    "historical_geography": false,
+    "official_geofences": false,
+    "csv_size_mb": 94.053,
+    "parquet_size_mb": 0.808,
+    "validation_checks": [
+        {
+            "check": "Previous technical audit",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No unresolved technical failures",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Environmental required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Expected hourly weather records",
+            "status": "PASS",
+            "detail": "16776"
+        },
+        {
+            "check": "Unique weather timestamps",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Complete hourly timeline",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Weather timezone consistency",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Weather is not taxi demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Weekly calendar required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Unique weekly calendar keys",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Complete weekly calendar",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Saturday exception flag semantics",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Traffic peak hours required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Traffic period TP001",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Traffic period TP002",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Traffic period TP003",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Traffic period TP004",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Working schedule WH001",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Working schedule WH002",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Working schedule WH003",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Working schedule WH004",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "School schedule inventory",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Prayer calendar required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Unique prayer calendar dates",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Complete prayer calendar merge",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan calendar reconciliation",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Non-overlapping holiday National Sports Day",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Non-overlapping holiday Eid Al-Fitr",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Non-overlapping holiday Eid Al-Adha",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Non-overlapping holiday National Day",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Non-overlapping holiday National Sports Day",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Non-overlapping holiday Eid Al-Fitr",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Non-overlapping holiday Eid Al-Adha",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Non-overlapping holiday National Day",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan public schedule 2025",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan private legal limit 2025",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan public schedule 2026",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ramadan private legal limit 2026",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Geographical profiles required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Expected geographical zones",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Unique zone names",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Expected research zone names",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Unique zone identifiers",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Expected unified row count",
+            "status": "PASS",
+            "detail": "83880"
+        },
+        {
+            "check": "Expected unique timestamps",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Expected unique zone IDs",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Unique timestamp-zone primary key",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No duplicate complete rows",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Five zones per timestamp",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Complete hourly coverage per zone",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Expected daily coverage",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Consistent timezone",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No missing unified values",
+            "status": "PASS",
+            "detail": "{}"
+        },
+        {
+            "check": "Finite numeric values",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No actual taxi demand claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Demand target not generated",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Static geography provenance",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No historical geography claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No official geofence claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Qatar weekend consistency",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Expected Ramadan zone-hour records",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Shared weather reference across zones",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Normal and Ramadan work windows separated",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Public work and holiday consistency",
+            "status": "PASS",
+            "detail": ""
+        }
+    ],
+    "limitations": [
+        "Independent source audit is not fully closed.",
+        "Current OSM geography is static scenario context.",
+        "OSM coverage completeness is not verified.",
+        "OSM object counts are not passenger counts.",
+        "One Doha weather reference is shared across zones.",
+        "Weather reanalysis is retrospective.",
+        "Historical traffic windows are scenario proxies.",
+        "Typical working hours are not actual attendance.",
+        "School schedule represents one institution.",
+        "Private-sector legal hours are not shift times.",
+        "Holiday scope does not represent all employers.",
+        "Hourly flags use the start of each hour.",
+        "Zero Ramadan legal hours outside Ramadan means not applicable.",
+        "No actual taxi demand observations are included.",
+        "Redistribution permissions require source-specific review."
+    ]
+}

@@ -1,0 +1,211 @@
+{
+  "generated_at_utc": "2026-12-15T20:45:57.439794+00:00",
+  "validation_status": "PASS",
+  "source_audit_status": "PENDING",
+  "synthetic_only": true,
+  "operational_forecast_ready": false,
+  "explanation_split": "validation",
+  "test_re_evaluated": false,
+  "refit": false,
+  "model_selection_changed": false,
+  "selection_manifest_sha256": "0c719640811e14d11f796d03859740d0d1f72155263114a45ef8fea6de70525c",
+  "final_test_report_sha256": "15312d33a32fe4de5f94bc328943e0290df6a1eaf400015974d639762e65ddba",
+  "sample_seed": 42,
+  "requested_sample_hours_per_task": 120,
+  "explained_models": 6,
+  "explained_rows_total": 3600,
+  "models": [
+    {
+      "mode": "calendar_static",
+      "horizon": 1,
+      "model": "catboost",
+      "version": "initial",
+      "task": "calendar_static_h1",
+      "loss_function": "Poisson",
+      "shap_scale": "log expected demand",
+      "sample_rows": 600,
+      "sample_hours": 120,
+      "feature_count": 104,
+      "max_additivity_error": 4.440892098500626e-15,
+      "negative_raw_predictions": 0,
+      "negative_demand_predictions": 0,
+      "top_feature": "target_hour",
+      "top_feature_mean_abs_shap": 0.18380227549464265,
+      "unclassified_features": 0
+    },
+    {
+      "mode": "calendar_static",
+      "horizon": 6,
+      "model": "catboost",
+      "version": "optimized",
+      "task": "calendar_static_h6",
+      "loss_function": "Poisson",
+      "shap_scale": "log expected demand",
+      "sample_rows": 600,
+      "sample_hours": 120,
+      "feature_count": 104,
+      "max_additivity_error": 7.549516567451064e-15,
+      "negative_raw_predictions": 0,
+      "negative_demand_predictions": 0,
+      "top_feature": "target_hour",
+      "top_feature_mean_abs_shap": 0.18411857948698543,
+      "unclassified_features": 0
+    },
+    {
+      "mode": "calendar_static",
+      "horizon": 24,
+      "model": "catboost",
+      "version": "optimized",
+      "task": "calendar_static_h24",
+      "loss_function": "Poisson",
+      "shap_scale": "log expected demand",
+      "sample_rows": 600,
+      "sample_hours": 120,
+      "feature_count": 104,
+      "max_additivity_error": 5.329070518200751e-15,
+      "negative_raw_predictions": 0,
+      "negative_demand_predictions": 0,
+      "top_feature": "target_is_night_time",
+      "top_feature_mean_abs_shap": 0.1615875270690791,
+      "unclassified_features": 0
+    },
+    {
+      "mode": "weather_scenario",
+      "horizon": 1,
+      "model": "catboost",
+      "version": "optimized",
+      "task": "weather_scenario_h1",
+      "loss_function": "Poisson",
+      "shap_scale": "log expected demand",
+      "sample_rows": 600,
+      "sample_hours": 120,
+      "feature_count": 134,
+      "max_additivity_error": 7.993605777301127e-15,
+      "negative_raw_predictions": 0,
+      "negative_demand_predictions": 0,
+      "top_feature": "target_hour",
+      "top_feature_mean_abs_shap": 0.2184764970409095,
+      "unclassified_features": 0
+    },
+    {
+      "mode": "weather_scenario",
+      "horizon": 6,
+      "model": "catboost",
+      "version": "initial",
+      "task": "weather_scenario_h6",
+      "loss_function": "Poisson",
+      "shap_scale": "log expected demand",
+      "sample_rows": 600,
+      "sample_hours": 120,
+      "feature_count": 134,
+      "max_additivity_error": 6.217248937900877e-15,
+      "negative_raw_predictions": 0,
+      "negative_demand_predictions": 0,
+      "top_feature": "target_hour",
+      "top_feature_mean_abs_shap": 0.1857086461938943,
+      "unclassified_features": 0
+    },
+    {
+      "mode": "weather_scenario",
+      "horizon": 24,
+      "model": "catboost",
+      "version": "optimized",
+      "task": "weather_scenario_h24",
+      "loss_function": "Poisson",
+      "shap_scale": "log expected demand",
+      "sample_rows": 600,
+      "sample_hours": 120,
+      "feature_count": 134,
+      "max_additivity_error": 8.43769498715119e-15,
+      "negative_raw_predictions": 0,
+      "negative_demand_predictions": 0,
+      "top_feature": "target_is_night_time",
+      "top_feature_mean_abs_shap": 0.1845527382823902,
+      "unclassified_features": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/calendar_static_h1_global_importance.html",
+      "sha256": "678ad8a707c6187a6dd12eb7bad20d975bf55a7f0433693aab2dfca27cee2be3"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/calendar_static_h6_global_importance.html",
+      "sha256": "a6c14f8d3591025191c02b8fe59609859872a14c6aa90131e427a32009c934ee"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/calendar_static_h24_global_importance.html",
+      "sha256": "9bac5e3ca42aa344ac4e95d9c3679a1729653e21e5adb5d0975b259db7736912"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/weather_scenario_h1_global_importance.html",
+      "sha256": "92801e8146dc7b8a7bfe1f354240d1f4a0dc252f06e6f5efe0dfd64383a4f00f"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/weather_scenario_h6_global_importance.html",
+      "sha256": "2eda27ace8593acc9e94f430d8b323d84eb8d3854a8c6b4d9a80cf8b9aee7c6e"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/weather_scenario_h24_global_importance.html",
+      "sha256": "6676eeadcaac7a51045c170896eafe1328f625461ba6840b66add459cfd3364b"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/shap_feature_importance.csv",
+      "sha256": "65362fccdcd362fed7d22c68e53ac9692d7350e82b07df047e4fd474cde346fc"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/shap_group_importance.csv",
+      "sha256": "c0d075732fe2402690a9b77cb58f1daa2e61bde79bca0b46ab81a27519ed8a8a"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/shap_zone_importance.csv",
+      "sha256": "d0ef1c7240e7e0ff5d1b15c8d5de94b34825c6c3de7721f8a758a553887c09a4"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/shap_sample_predictions.csv",
+      "sha256": "8e8c87721d97e6b9572f9980ddce2f39192bc06dfc35c8755dd33f7a959fa2d8"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/shap_model_summary.csv",
+      "sha256": "cb6e7f1b175ea6b834a36efffc32129f3da4d9c1235dd57059a57f0775c7b9d2"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/group_importance_comparison.html",
+      "sha256": "910e09c75d74acc8a52e1c16f7f24d658f2d729e56ce80727ae94611db792c48"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/explainability/plotly.min.js",
+      "sha256": "d1b35fcc41b2eb43a7804f6317e5c73761c26d1724810ae695690dd92a73fa1e"
+    }
+  ],
+  "limitations": [
+    "SHAP describes fitted model predictions, not causal effects or actual Doha passenger demand.",
+    "Validation sample uses complete randomly selected hour panels; not an exhaustive explanation.",
+    "Weather-scenario explanations use realized target weather, not operational forecasts.",
+    "SHAP explains the raw model formula. For Poisson/Tweedie, contributions are additive in log expected demand, and demand = exp(base + sum(SHAP)).",
+    "For identity-link models, raw formula equals demand forecast. Zero clipping applies to demand forecasts only.",
+    "Absolute SHAP values on different scales must not be directly compared across tasks; grouped percentages are descriptive.",
+    "Grouped shares sum absolute feature attributions; not independent group SHAP values.",
+    "Correlated features can share attribution.",
+    "Fixed context combines temporal, cultural and geographic inputs; domain subgroups are not inferred.",
+    "Local examples are highest predicted samples, not observed demand peaks.",
+    "The public distribution excludes local explanation artifacts. Global SHAP results and model predictions remain unchanged."
+  ],
+  "distribution_scope": {
+    "type": "public_research_artifacts",
+    "original_artifact_count": 20,
+    "public_artifact_count": 13,
+    "excluded_artifact_count": 7,
+    "excluded_files": [
+      "data/qatar/forecasting/evaluation/explainability/calendar_static_h1_local_explanation.html",
+      "data/qatar/forecasting/evaluation/explainability/calendar_static_h6_local_explanation.html",
+      "data/qatar/forecasting/evaluation/explainability/calendar_static_h24_local_explanation.html",
+      "data/qatar/forecasting/evaluation/explainability/weather_scenario_h1_local_explanation.html",
+      "data/qatar/forecasting/evaluation/explainability/weather_scenario_h6_local_explanation.html",
+      "data/qatar/forecasting/evaluation/explainability/weather_scenario_h24_local_explanation.html",
+      "data/qatar/forecasting/evaluation/explainability/shap_local_explanations.csv"
+    ],
+    "reason": "Local explanations contain contextual feature values for which redistribution permissions are not fully confirmed.",
+    "model_results_modified": false
+  }
+}

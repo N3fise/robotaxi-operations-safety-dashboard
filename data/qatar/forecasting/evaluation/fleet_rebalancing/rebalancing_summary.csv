@@ -1,0 +1,5 @@
+﻿strategy,hours,total_synthetic_demand,total_potential_capacity,total_potential_covered,total_uncovered_requests,total_unused_capacity,potential_coverage_pct,capacity_utilization_proxy_pct,total_virtual_reassignments,mean_virtual_reassignments_per_hour,additional_potential_covered_vs_static,additional_potential_covered_vs_historical,uncovered_reduction_vs_static_pct
+static,2516,89143,60384,46452,42691,13932,52.1095318757502,76.92766295707472,0,0.0,0,-1185,0.0
+historical,2516,89143,60384,47637,41506,12747,53.43885666849893,78.89010333863276,62,0.0246422893481717,1185,0,2.7757606989763652
+predictive,2516,89143,60384,47656,41487,12728,53.46017073690587,78.92156862745098,14,0.005564387917329093,1204,19,2.8202665667236655
+constrained_predictive,2516,89143,60384,47656,41487,12728,53.46017073690587,78.92156862745098,14,0.005564387917329093,1204,19,2.8202665667236655

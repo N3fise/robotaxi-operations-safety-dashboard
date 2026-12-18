@@ -1,0 +1,786 @@
+{
+  "project": "Mowasalat Robotaxi Research",
+  "analysis": "Fleet Sensitivity Analysis",
+  "validation_status": "PASS",
+  "synthetic_only": true,
+  "actual_dispatch_performed": false,
+  "operational_forecast_ready": false,
+  "route_feasibility_validated": false,
+  "test_models_refitted": false,
+  "policies_tuned_on_test": false,
+  "scenario_count": 93,
+  "strategy_evaluations": 372,
+  "baseline": {
+    "hours": 2516,
+    "eligible_vehicles": 12,
+    "coverage_by_strategy": {
+      "static": 52.1095318757502,
+      "historical": 53.43885666849893,
+      "predictive": 53.46017073690587,
+      "constrained_predictive": 53.46017073690587
+    },
+    "constrained_gain_vs_static_pp": 1.350638861155673,
+    "additional_potential_covered": 1204,
+    "historical_virtual_moves": 62,
+    "constrained_virtual_moves": 14,
+    "virtual_move_reduction_vs_historical_pct": 77.41935483870968
+  },
+  "fleet_size": [
+    {
+      "fleet_size": 6,
+      "constrained_predictive": 30.074150522194675,
+      "historical": 30.106682521342112,
+      "predictive": 30.074150522194675,
+      "static": 29.47623481372626,
+      "gain_vs_static_pp": 0.5979157084684132
+    },
+    {
+      "fleet_size": 9,
+      "constrained_predictive": 42.38582950988861,
+      "historical": 42.32413089081588,
+      "predictive": 42.38134233759241,
+      "static": 41.85858676508531,
+      "gain_vs_static_pp": 0.5272427448032957
+    },
+    {
+      "fleet_size": 12,
+      "constrained_predictive": 53.46017073690587,
+      "historical": 53.43885666849893,
+      "predictive": 53.46017073690587,
+      "static": 52.1095318757502,
+      "gain_vs_static_pp": 1.350638861155673
+    },
+    {
+      "fleet_size": 15,
+      "constrained_predictive": 62.34589367645244,
+      "historical": 62.26063740282468,
+      "predictive": 62.35150264182269,
+      "static": 59.07698865867202,
+      "gain_vs_static_pp": 3.268905017780419
+    },
+    {
+      "fleet_size": 18,
+      "constrained_predictive": 70.14235554109689,
+      "historical": 70.10084919735705,
+      "predictive": 70.14347733417094,
+      "static": 67.53082126470952,
+      "gain_vs_static_pp": 2.611534276387374
+    },
+    {
+      "fleet_size": 24,
+      "constrained_predictive": 81.44554255522026,
+      "historical": 81.34570297162985,
+      "predictive": 81.42983745218358,
+      "static": 78.5243933903952,
+      "gain_vs_static_pp": 2.921149164825053
+    }
+  ],
+  "demand_pressure": [
+    {
+      "demand_multiplier": 0.8,
+      "constrained_predictive": 62.58918329089841,
+      "historical": 62.54581572983408,
+      "predictive": 62.590582244481126,
+      "static": 60.82510282308833,
+      "gain_vs_static_pp": 1.764080467810082
+    },
+    {
+      "demand_multiplier": 1.0,
+      "constrained_predictive": 53.46017073690587,
+      "historical": 53.43885666849893,
+      "predictive": 53.46017073690587,
+      "static": 52.1095318757502,
+      "gain_vs_static_pp": 1.350638861155673
+    },
+    {
+      "demand_multiplier": 1.2,
+      "constrained_predictive": 46.31474476611363,
+      "historical": 46.301636642822366,
+      "predictive": 46.31474476611363,
+      "static": 45.37564136174675,
+      "gain_vs_static_pp": 0.9391034043668753
+    },
+    {
+      "demand_multiplier": 1.5,
+      "constrained_predictive": 38.263907669592804,
+      "historical": 38.29022095853464,
+      "predictive": 38.263907669592804,
+      "static": 37.68940086102929,
+      "gain_vs_static_pp": 0.5745068085635125
+    },
+    {
+      "demand_multiplier": 2.0,
+      "constrained_predictive": 30.249150241746406,
+      "historical": 30.205400311858476,
+      "predictive": 30.249150241746406,
+      "static": 29.837452183570218,
+      "gain_vs_static_pp": 0.41169805817618865
+    }
+  ],
+  "vehicle_capacity": [
+    {
+      "capacity": 1,
+      "constrained_predictive": 30.249150241746406,
+      "historical": 30.205400311858476,
+      "predictive": 30.249150241746406,
+      "static": 29.837452183570218,
+      "gain_vs_static_pp": 0.41169805817618865
+    },
+    {
+      "capacity": 2,
+      "constrained_predictive": 53.46017073690587,
+      "historical": 53.43885666849893,
+      "predictive": 53.46017073690587,
+      "static": 52.1095318757502,
+      "gain_vs_static_pp": 1.350638861155673
+    },
+    {
+      "capacity": 3,
+      "constrained_predictive": 70.099727404283,
+      "historical": 70.07280437050582,
+      "predictive": 70.099727404283,
+      "static": 67.87633353151678,
+      "gain_vs_static_pp": 2.2233938727662235
+    },
+    {
+      "capacity": 4,
+      "constrained_predictive": 81.39281828073993,
+      "historical": 81.37486959155514,
+      "predictive": 81.39281828073993,
+      "static": 78.5243933903952,
+      "gain_vs_static_pp": 2.868424890344727
+    }
+  ],
+  "move_constraints": {
+    "maximum_observed_coverage_pct": 53.46017073690587,
+    "minimum_tested_limit_matching_maximum": 1,
+    "interpretation": "Descriptive held-out sensitivity finding. Not an operational parameter recommendation.",
+    "results": [
+      {
+        "max_moves": 0,
+        "potential_coverage_pct": 52.1095318757502,
+        "total_virtual_reassignments": 0
+      },
+      {
+        "max_moves": 1,
+        "potential_coverage_pct": 53.46017073690587,
+        "total_virtual_reassignments": 14
+      },
+      {
+        "max_moves": 2,
+        "potential_coverage_pct": 53.46017073690587,
+        "total_virtual_reassignments": 14
+      },
+      {
+        "max_moves": 3,
+        "potential_coverage_pct": 53.46017073690587,
+        "total_virtual_reassignments": 14
+      },
+      {
+        "max_moves": 4,
+        "potential_coverage_pct": 53.46017073690587,
+        "total_virtual_reassignments": 14
+      },
+      {
+        "max_moves": 6,
+        "potential_coverage_pct": 53.46017073690587,
+        "total_virtual_reassignments": 14
+      }
+    ]
+  },
+  "forecast_robustness": {
+    "noise_type": "Independent Gaussian multiplicative perturbations applied to CatBoost forecasts",
+    "repetitions_per_positive_noise_level": 10,
+    "first_tested_noise_level_historical_exceeds_both": 0.1,
+    "interpretation": "Observed crossover under synthetic noise. Not a validated forecast confidence threshold.",
+    "statistics": [
+      {
+        "forecast_noise": 0.0,
+        "strategy": "constrained_predictive",
+        "count": 1,
+        "mean": 53.46017073690587,
+        "std": null,
+        "min": 53.46017073690587,
+        "max": 53.46017073690587
+      },
+      {
+        "forecast_noise": 0.0,
+        "strategy": "historical",
+        "count": 1,
+        "mean": 53.43885666849893,
+        "std": null,
+        "min": 53.43885666849893,
+        "max": 53.43885666849893
+      },
+      {
+        "forecast_noise": 0.0,
+        "strategy": "predictive",
+        "count": 1,
+        "mean": 53.46017073690587,
+        "std": null,
+        "min": 53.46017073690587,
+        "max": 53.46017073690587
+      },
+      {
+        "forecast_noise": 0.0,
+        "strategy": "static",
+        "count": 1,
+        "mean": 52.1095318757502,
+        "std": null,
+        "min": 52.1095318757502,
+        "max": 52.1095318757502
+      },
+      {
+        "forecast_noise": 0.05,
+        "strategy": "constrained_predictive",
+        "count": 10,
+        "mean": 53.44031499949519,
+        "std": 0.010991918564826241,
+        "min": 53.422029772388186,
+        "max": 53.45792715075777
+      },
+      {
+        "forecast_noise": 0.05,
+        "strategy": "historical",
+        "count": 10,
+        "mean": 53.43885666849893,
+        "std": 0.0,
+        "min": 53.43885666849893,
+        "max": 53.43885666849893
+      },
+      {
+        "forecast_noise": 0.05,
+        "strategy": "predictive",
+        "count": 10,
+        "mean": 53.44727011655429,
+        "std": 0.007060269300823929,
+        "min": 53.43436949620273,
+        "max": 53.45792715075777
+      },
+      {
+        "forecast_noise": 0.05,
+        "strategy": "static",
+        "count": 10,
+        "mean": 52.1095318757502,
+        "std": 0.0,
+        "min": 52.1095318757502,
+        "max": 52.1095318757502
+      },
+      {
+        "forecast_noise": 0.1,
+        "strategy": "constrained_predictive",
+        "count": 10,
+        "mean": 53.339690160752944,
+        "std": 0.02209802646724027,
+        "min": 53.29526715502058,
+        "max": 53.36930549790785
+      },
+      {
+        "forecast_noise": 0.1,
+        "strategy": "historical",
+        "count": 10,
+        "mean": 53.43885666849893,
+        "std": 0.0,
+        "min": 53.43885666849893,
+        "max": 53.43885666849893
+      },
+      {
+        "forecast_noise": 0.1,
+        "strategy": "predictive",
+        "count": 10,
+        "mean": 53.382879194103865,
+        "std": 0.02534717315831473,
+        "min": 53.33452991261232,
+        "max": 53.42651694468439
+      },
+      {
+        "forecast_noise": 0.1,
+        "strategy": "static",
+        "count": 10,
+        "mean": 52.1095318757502,
+        "std": 0.0,
+        "min": 52.1095318757502,
+        "max": 52.1095318757502
+      },
+      {
+        "forecast_noise": 0.2,
+        "strategy": "constrained_predictive",
+        "count": 10,
+        "mean": 52.872463345411305,
+        "std": 0.031585331906091106,
+        "min": 52.79943461629068,
+        "max": 52.914979302917786
+      },
+      {
+        "forecast_noise": 0.2,
+        "strategy": "historical",
+        "count": 10,
+        "mean": 53.43885666849893,
+        "std": 0.0,
+        "min": 53.43885666849893,
+        "max": 53.43885666849893
+      },
+      {
+        "forecast_noise": 0.2,
+        "strategy": "predictive",
+        "count": 10,
+        "mean": 52.990251618186505,
+        "std": 0.03859087743845379,
+        "min": 52.93180619902853,
+        "max": 53.06193419561828
+      },
+      {
+        "forecast_noise": 0.2,
+        "strategy": "static",
+        "count": 10,
+        "mean": 52.1095318757502,
+        "std": 0.0,
+        "min": 52.1095318757502,
+        "max": 52.1095318757502
+      },
+      {
+        "forecast_noise": 0.3,
+        "strategy": "constrained_predictive",
+        "count": 10,
+        "mean": 52.26748034057638,
+        "std": 0.08332002212757211,
+        "min": 52.143185667971686,
+        "max": 52.3653006966335
+      },
+      {
+        "forecast_noise": 0.3,
+        "strategy": "historical",
+        "count": 10,
+        "mean": 53.43885666849893,
+        "std": 0.0,
+        "min": 53.43885666849893,
+        "max": 53.43885666849893
+      },
+      {
+        "forecast_noise": 0.3,
+        "strategy": "predictive",
+        "count": 10,
+        "mean": 52.403553840458585,
+        "std": 0.059386674782956006,
+        "min": 52.25648676845069,
+        "max": 52.46850565944606
+      },
+      {
+        "forecast_noise": 0.3,
+        "strategy": "static",
+        "count": 10,
+        "mean": 52.1095318757502,
+        "std": 0.0,
+        "min": 52.1095318757502,
+        "max": 52.1095318757502
+      }
+    ]
+  },
+  "interaction": {
+    "scenario_count": 30,
+    "positive_gain_scenarios": 30,
+    "negative_gain_scenarios": 0,
+    "equal_coverage_scenarios": 0,
+    "maximum_gain": {
+      "fleet_size": 15,
+      "demand_multiplier": 0.8,
+      "gain_pp": 4.557790772502173
+    },
+    "minimum_gain": {
+      "fleet_size": 6,
+      "demand_multiplier": 2.0,
+      "gain_pp": 0.15256385807074047
+    },
+    "results": [
+      {
+        "fleet_size": 6,
+        "demand_multiplier": 0.8,
+        "constrained_predictive": 36.98553481995467,
+        "historical": 37.06107831342156,
+        "predictive": 36.98553481995467,
+        "static": 36.04963487311491,
+        "gain_vs_static_pp": 0.9358999468397613
+      },
+      {
+        "fleet_size": 6,
+        "demand_multiplier": 1.0,
+        "constrained_predictive": 30.074150522194675,
+        "historical": 30.106682521342112,
+        "predictive": 30.074150522194675,
+        "static": 29.47623481372626,
+        "gain_vs_static_pp": 0.5979157084684132
+      },
+      {
+        "fleet_size": 6,
+        "demand_multiplier": 1.2,
+        "constrained_predictive": 25.27714317815812,
+        "historical": 25.27714317815812,
+        "predictive": 25.27714317815812,
+        "static": 24.838957342421633,
+        "gain_vs_static_pp": 0.43818583573648695
+      },
+      {
+        "fleet_size": 6,
+        "demand_multiplier": 1.5,
+        "constrained_predictive": 20.589417672297223,
+        "historical": 20.57845380190479,
+        "predictive": 20.589417672297223,
+        "static": 20.3182446112577,
+        "gain_vs_static_pp": 0.2711730610395229
+      },
+      {
+        "fleet_size": 6,
+        "demand_multiplier": 2.0,
+        "constrained_predictive": 15.900295031578475,
+        "historical": 15.892442480060128,
+        "predictive": 15.900295031578475,
+        "static": 15.747731173507734,
+        "gain_vs_static_pp": 0.15256385807074047
+      },
+      {
+        "fleet_size": 9,
+        "demand_multiplier": 0.8,
+        "constrained_predictive": 50.395903863909794,
+        "historical": 50.45745782154948,
+        "predictive": 50.4378724713914,
+        "static": 49.64746369715453,
+        "gain_vs_static_pp": 0.748440166755266
+      },
+      {
+        "fleet_size": 9,
+        "demand_multiplier": 1.0,
+        "constrained_predictive": 42.38582950988861,
+        "historical": 42.32413089081588,
+        "predictive": 42.38134233759241,
+        "static": 41.85858676508531,
+        "gain_vs_static_pp": 0.5272427448032957
+      },
+      {
+        "fleet_size": 9,
+        "demand_multiplier": 1.2,
+        "constrained_predictive": 36.19808246882139,
+        "historical": 36.1784202838845,
+        "predictive": 36.194337290738176,
+        "static": 35.8010935920003,
+        "gain_vs_static_pp": 0.39698887682109074
+      },
+      {
+        "fleet_size": 9,
+        "demand_multiplier": 1.5,
+        "constrained_predictive": 29.660924034996675,
+        "historical": 29.633148896669177,
+        "predictive": 29.660924034996675,
+        "static": 29.372939706022088,
+        "gain_vs_static_pp": 0.2879843289745878
+      },
+      {
+        "fleet_size": 9,
+        "demand_multiplier": 2.0,
+        "constrained_predictive": 23.278328079602435,
+        "historical": 23.22336021897401,
+        "predictive": 23.278328079602435,
+        "static": 23.077527119347565,
+        "gain_vs_static_pp": 0.20080096025487038
+      },
+      {
+        "fleet_size": 12,
+        "demand_multiplier": 0.8,
+        "constrained_predictive": 62.58918329089841,
+        "historical": 62.54581572983408,
+        "predictive": 62.590582244481126,
+        "static": 60.82510282308833,
+        "gain_vs_static_pp": 1.764080467810082
+      },
+      {
+        "fleet_size": 12,
+        "demand_multiplier": 1.0,
+        "constrained_predictive": 53.46017073690587,
+        "historical": 53.43885666849893,
+        "predictive": 53.46017073690587,
+        "static": 52.1095318757502,
+        "gain_vs_static_pp": 1.350638861155673
+      },
+      {
+        "fleet_size": 12,
+        "demand_multiplier": 1.2,
+        "constrained_predictive": 46.31474476611363,
+        "historical": 46.301636642822366,
+        "predictive": 46.31474476611363,
+        "static": 45.37564136174675,
+        "gain_vs_static_pp": 0.9391034043668753
+      },
+      {
+        "fleet_size": 12,
+        "demand_multiplier": 1.5,
+        "constrained_predictive": 38.263907669592804,
+        "historical": 38.29022095853464,
+        "predictive": 38.263907669592804,
+        "static": 37.68940086102929,
+        "gain_vs_static_pp": 0.5745068085635125
+      },
+      {
+        "fleet_size": 12,
+        "demand_multiplier": 2.0,
+        "constrained_predictive": 30.249150241746406,
+        "historical": 30.205400311858476,
+        "predictive": 30.249150241746406,
+        "static": 29.837452183570218,
+        "gain_vs_static_pp": 0.41169805817618865
+      },
+      {
+        "fleet_size": 15,
+        "demand_multiplier": 0.8,
+        "constrained_predictive": 71.65160459975938,
+        "historical": 71.57885901345793,
+        "predictive": 71.64460983184578,
+        "static": 67.09381382725721,
+        "gain_vs_static_pp": 4.557790772502173
+      },
+      {
+        "fleet_size": 15,
+        "demand_multiplier": 1.0,
+        "constrained_predictive": 62.34589367645244,
+        "historical": 62.26063740282468,
+        "predictive": 62.35150264182269,
+        "static": 59.07698865867202,
+        "gain_vs_static_pp": 3.268905017780419
+      },
+      {
+        "fleet_size": 15,
+        "demand_multiplier": 1.2,
+        "constrained_predictive": 54.732032508145764,
+        "historical": 54.812553836934946,
+        "predictive": 54.743268042395414,
+        "static": 52.310774877345416,
+        "gain_vs_static_pp": 2.4212576308003477
+      },
+      {
+        "fleet_size": 15,
+        "demand_multiplier": 1.5,
+        "constrained_predictive": 45.912303655354386,
+        "historical": 45.92472937513248,
+        "predictive": 45.92838399859662,
+        "static": 44.31304042744476,
+        "gain_vs_static_pp": 1.5992632279096242
+      },
+      {
+        "fleet_size": 15,
+        "demand_multiplier": 2.0,
+        "constrained_predictive": 36.59064648934857,
+        "historical": 36.59513366164477,
+        "predictive": 36.59176828242263,
+        "static": 35.60459037725901,
+        "gain_vs_static_pp": 0.9860561120895639
+      },
+      {
+        "fleet_size": 18,
+        "demand_multiplier": 0.8,
+        "constrained_predictive": 79.15279371030469,
+        "historical": 79.05766486667973,
+        "predictive": 79.16538429254918,
+        "static": 76.15343722895274,
+        "gain_vs_static_pp": 2.9993564813519527
+      },
+      {
+        "fleet_size": 18,
+        "demand_multiplier": 1.0,
+        "constrained_predictive": 70.14235554109689,
+        "historical": 70.10084919735705,
+        "predictive": 70.14347733417094,
+        "static": 67.53082126470952,
+        "gain_vs_static_pp": 2.611534276387374
+      },
+      {
+        "fleet_size": 18,
+        "demand_multiplier": 1.2,
+        "constrained_predictive": 62.52481180480132,
+        "historical": 62.46957042807386,
+        "predictive": 62.52387551028051,
+        "static": 60.44998314669863,
+        "gain_vs_static_pp": 2.074828658102689
+      },
+      {
+        "fleet_size": 18,
+        "demand_multiplier": 1.5,
+        "constrained_predictive": 53.05928530183535,
+        "historical": 53.043204958593115,
+        "predictive": 53.071711021613446,
+        "static": 51.61497810880545,
+        "gain_vs_static_pp": 1.4443071930298998
+      },
+      {
+        "fleet_size": 18,
+        "demand_multiplier": 2.0,
+        "constrained_predictive": 42.67525212299339,
+        "historical": 42.6550598476605,
+        "predictive": 42.67413032991934,
+        "static": 41.76211256071705,
+        "gain_vs_static_pp": 0.9131395622763421
+      },
+      {
+        "fleet_size": 24,
+        "demand_multiplier": 0.8,
+        "constrained_predictive": 88.70344981953498,
+        "historical": 88.5789429506729,
+        "predictive": 88.70624772670043,
+        "static": 85.53342100109118,
+        "gain_vs_static_pp": 3.1700288184437966
+      },
+      {
+        "fleet_size": 24,
+        "demand_multiplier": 1.0,
+        "constrained_predictive": 81.44554255522026,
+        "historical": 81.34570297162985,
+        "predictive": 81.42983745218358,
+        "static": 78.5243933903952,
+        "gain_vs_static_pp": 2.921149164825053
+      },
+      {
+        "fleet_size": 24,
+        "demand_multiplier": 1.2,
+        "constrained_predictive": 74.3932811505187,
+        "historical": 74.36051084229055,
+        "predictive": 74.38298191078985,
+        "static": 71.82128010186885,
+        "gain_vs_static_pp": 2.5720010486498524
+      },
+      {
+        "fleet_size": 24,
+        "demand_multiplier": 1.5,
+        "constrained_predictive": 64.88491590711409,
+        "historical": 64.89222515404238,
+        "predictive": 64.87979943426429,
+        "static": 63.03640735894981,
+        "gain_vs_static_pp": 1.8485085481642827
+      },
+      {
+        "fleet_size": 24,
+        "demand_multiplier": 2.0,
+        "constrained_predictive": 53.43773487542488,
+        "historical": 53.483728391460915,
+        "predictive": 53.43773487542488,
+        "static": 52.1095318757502,
+        "gain_vs_static_pp": 1.32820299967468
+      }
+    ]
+  },
+  "business_implications": [
+    "Fleet capacity planning should be evaluated alongside allocation intelligence.",
+    "Constrained predictive allocation may reduce virtual reassignment activity under some synthetic conditions.",
+    "Forecast confidence monitoring and fallback policies warrant further research.",
+    "Operational parameter selection requires independent validation and cost analysis."
+  ],
+  "limitations": [
+    "Synthetic demand and hypothetical fleet sizes.",
+    "Potential coverage is not completed trip count.",
+    "Virtual moves do not represent actual vehicle journeys.",
+    "No travel time, traffic or route feasibility constraints are modeled.",
+    "No passenger waiting time or queue dynamics.",
+    "No operational cost or profitability model.",
+    "Forecast noise is simulated and not empirically calibrated.",
+    "Held-out sensitivity findings are descriptive and must not be used for test-set policy tuning.",
+    "No claims about actual Mowasalat operational performance."
+  ],
+  "artifacts": [
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/sensitivity_results.csv",
+      "bytes": 77377,
+      "sha256": "9065f64abb81872d91cbc293e36340f3739f1ef56d491861157af76106d1afce"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/scenario_manifest.csv",
+      "bytes": 5493,
+      "sha256": "11a808bcefb0359d445eea5c76ccb80300b15053627c22d9888403cdbf8b6e92"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/baseline_validation_report.json",
+      "bytes": 963,
+      "sha256": "95c8a50bcdd0e13c7faebcb9eb966c6e6e043a8521594625445fe4bc885f9d56"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/baseline_comparison.csv",
+      "bytes": 287,
+      "sha256": "17f4ed78997fddfc32521e349915aa7db8cccb8abdeeeb0e37cf537e81838733"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/01_fleet_size_sensitivity.html",
+      "bytes": 4828919,
+      "sha256": "7d7eefb4bcc30bc983996957cc2cd403bdf19c4b5ee4a243fc5153788806db5c"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/02_demand_pressure.html",
+      "bytes": 4829100,
+      "sha256": "1fac619fe435fb9289466b1a3952a91f59bfc8c6a0a36b4e1629173cb952faa3"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/03_vehicle_capacity.html",
+      "bytes": 4828480,
+      "sha256": "150361cfb7b9c40b90e606e2cfc07b071f53fa406f23825a8d0fa6c434aa3506"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/04_move_constraints.html",
+      "bytes": 4828688,
+      "sha256": "2db5a7e5b6a39e0560ffa179b0e4ab7745b2d4aeb783b08bb50548557111f3a2"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/05_forecast_robustness.html",
+      "bytes": 4831374,
+      "sha256": "b47ccb833e29a35f3cfce4940396e4ffd3acd3d0a0567297211448561d993f8a"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/06_interaction_constrained_predictive.html",
+      "bytes": 4828975,
+      "sha256": "64bd4cc5337ebcf29909d50be907fd3fff19d31b2f8fb7f49ce0232155f30cc4"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/06_interaction_historical.html",
+      "bytes": 4828973,
+      "sha256": "606b57d2093b594813df963acc5c1aefa2d91eb261046ea592447552538e3d99"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/06_interaction_predictive.html",
+      "bytes": 4828968,
+      "sha256": "4908fb45c11c5de05bc15a34949125e346307efc1147a169444c988587a47d21"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/06_interaction_static.html",
+      "bytes": 4828959,
+      "sha256": "d01da7f0e87e8656dfe577908e8452d53b648323022b3cda925859f21f679d46"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/07_interaction_coverage_gain.html",
+      "bytes": 4829035,
+      "sha256": "fb0cb101f1460a1e83a5f70aba060ecac1bba652065a6b9f98a09d686a734ca5"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/forecast_robustness_statistics.csv",
+      "bytes": 1743,
+      "sha256": "7a7fcaf98d692149640ad6c915bcf0ee7d18c72f4f15176c370c67391e6c8511"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/interaction_constrained_predictive.csv",
+      "bytes": 606,
+      "sha256": "67bdb0f1ee14392c90cfb26874d212250469aeae638ad701c45ad1df09b5fe99"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/interaction_coverage_gain.csv",
+      "bytes": 622,
+      "sha256": "45eb17c2ad2b6c6082113f9f7c7e8492f3819448eec1f29ab2645975a541018f"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/interaction_historical.csv",
+      "bytes": 602,
+      "sha256": "62b7257dbe305368bf51a5fd57c138d4ea19cdba089aa48ddcf566fb9f1e2ba3"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/interaction_predictive.csv",
+      "bytes": 607,
+      "sha256": "6b55657d52609e497780ce86bda6c21942c433013bf898a4569b290a9f2b90ac"
+    },
+    {
+      "file": "data/qatar/forecasting/evaluation/sensitivity_analysis/visualizations/interaction_static.csv",
+      "bytes": 598,
+      "sha256": "2b15cfc632560e271c8bc939541f3906de281a7ac4e51dcb98e584b43211fa48"
+    }
+  ]
+}

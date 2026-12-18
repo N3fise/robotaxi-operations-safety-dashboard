@@ -1,0 +1,4 @@
+﻿scenario,rows,total_synthetic_trips,total_expected_trips,mean_trips_per_zone_hour,median_trips_per_zone_hour,variance,variance_to_mean_ratio,zero_demand_percentage,maximum_zone_hour_demand,p95_zone_hour_demand,mean_network_hourly_demand,maximum_network_hourly_demand,p95_network_hourly_demand,mean_daily_demand,mean_hourly_requests_per_reference_vehicle,expected_vs_sampled_difference_pct,clipped_expected_rate_records,peak_network_hour
+low,83880,385991,385083.636,4.6017,4.0,16.0252,3.4824,9.6459,51,12.0,23.0085,124,50.0,552.2046,0.4602,0.2356,0,18
+base,83880,593701,592436.363,7.078,6.0,33.9503,4.7966,4.9452,67,18.0,35.3899,190,76.0,849.3577,0.7078,0.2135,0,18
+high,83880,890551,888654.545,10.617,9.0,70.9993,6.6873,2.2568,103,27.0,53.0848,304,113.0,1274.0358,1.0617,0.2134,0,18

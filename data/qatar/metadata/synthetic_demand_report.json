@@ -1,0 +1,665 @@
+{
+    "generated_at": "2026-12-15T17:42:05.937304+00:00",
+    "validation_status": "PASS",
+    "source_audit_status": "PENDING",
+    "model_name": "Context-Aware Synthetic Taxi Demand Generator",
+    "config_version": "1.0.0",
+    "config_sha256": "87e4e6a73b5b12691d257d233eb32eccadd7dfe5e622c03f843a7267802baf0a",
+    "input_sha256": "00c123e8bd7a720da1e3cd9edfe1e2efc2015a43ee58583bc9b2923a630ea393",
+    "random_seed": 42,
+    "distribution": {
+        "type": "negative_binomial",
+        "dispersion": 8.0
+    },
+    "sampling_method": "Shared Gamma-Poisson mixture with nested Poisson increments",
+    "scenario_count": 3,
+    "records_per_scenario": 83880,
+    "total_scenario_records": 251640,
+    "zone_count": 5,
+    "unique_timestamps": 16776,
+    "fleet_reference_size": 50,
+    "actual_taxi_demand": false,
+    "synthetic_demand_generated": true,
+    "empirically_calibrated": false,
+    "operational_forecast_ready": false,
+    "scenario_summaries": [
+        {
+            "scenario": "low",
+            "rows": 83880,
+            "total_synthetic_trips": 385991,
+            "total_expected_trips": 385083.636,
+            "mean_trips_per_zone_hour": 4.6017,
+            "median_trips_per_zone_hour": 4.0,
+            "variance": 16.0252,
+            "variance_to_mean_ratio": 3.4824,
+            "zero_demand_percentage": 9.6459,
+            "maximum_zone_hour_demand": 51,
+            "p95_zone_hour_demand": 12.0,
+            "mean_network_hourly_demand": 23.0085,
+            "maximum_network_hourly_demand": 124,
+            "p95_network_hourly_demand": 50.0,
+            "mean_daily_demand": 552.2046,
+            "mean_hourly_requests_per_reference_vehicle": 0.4602,
+            "expected_vs_sampled_difference_pct": 0.2356,
+            "clipped_expected_rate_records": 0,
+            "peak_network_hour": 18
+        },
+        {
+            "scenario": "base",
+            "rows": 83880,
+            "total_synthetic_trips": 593701,
+            "total_expected_trips": 592436.363,
+            "mean_trips_per_zone_hour": 7.078,
+            "median_trips_per_zone_hour": 6.0,
+            "variance": 33.9503,
+            "variance_to_mean_ratio": 4.7966,
+            "zero_demand_percentage": 4.9452,
+            "maximum_zone_hour_demand": 67,
+            "p95_zone_hour_demand": 18.0,
+            "mean_network_hourly_demand": 35.3899,
+            "maximum_network_hourly_demand": 190,
+            "p95_network_hourly_demand": 76.0,
+            "mean_daily_demand": 849.3577,
+            "mean_hourly_requests_per_reference_vehicle": 0.7078,
+            "expected_vs_sampled_difference_pct": 0.2135,
+            "clipped_expected_rate_records": 0,
+            "peak_network_hour": 18
+        },
+        {
+            "scenario": "high",
+            "rows": 83880,
+            "total_synthetic_trips": 890551,
+            "total_expected_trips": 888654.545,
+            "mean_trips_per_zone_hour": 10.617,
+            "median_trips_per_zone_hour": 9.0,
+            "variance": 70.9993,
+            "variance_to_mean_ratio": 6.6873,
+            "zero_demand_percentage": 2.2568,
+            "maximum_zone_hour_demand": 103,
+            "p95_zone_hour_demand": 27.0,
+            "mean_network_hourly_demand": 53.0848,
+            "maximum_network_hourly_demand": 304,
+            "p95_network_hourly_demand": 113.0,
+            "mean_daily_demand": 1274.0358,
+            "mean_hourly_requests_per_reference_vehicle": 1.0617,
+            "expected_vs_sampled_difference_pct": 0.2134,
+            "clipped_expected_rate_records": 0,
+            "peak_network_hour": 18
+        }
+    ],
+    "output_files": {
+        "low": {
+            "path": "data\\qatar\\synthetic\\qatar_demand_low.parquet",
+            "rows": 83880,
+            "columns": 282,
+            "size_mb": 3.953,
+            "sha256": "5c9fe3feab1ae39bac39a91807624d2a33e375e709ec32deb504a20287c111a6"
+        },
+        "base": {
+            "path": "data\\qatar\\synthetic\\qatar_demand_base.parquet",
+            "rows": 83880,
+            "columns": 282,
+            "size_mb": 3.953,
+            "sha256": "4db917196a6883e1bee71d8692d8ae3800f159b79bb99137ed16c667c1b81bc0"
+        },
+        "high": {
+            "path": "data\\qatar\\synthetic\\qatar_demand_high.parquet",
+            "rows": 83880,
+            "columns": 282,
+            "size_mb": 3.963,
+            "sha256": "80dc97ba38c18787546e3bb7a51449b94d7e0e37be35849392874b111c55864e"
+        }
+    },
+    "prohibited_model_inputs": [
+        "base_demand_rate",
+        "zone_scale_factor",
+        "temporal_factor",
+        "cultural_factor",
+        "environmental_factor",
+        "geographical_factor",
+        "contextual_demand_rate",
+        "shared_daily_shock",
+        "zone_daily_shock",
+        "hourly_random_shock",
+        "stochastic_factor",
+        "scenario",
+        "scenario_multiplier",
+        "expected_demand_rate",
+        "expected_rate_was_clipped",
+        "negative_binomial_dispersion",
+        "is_synthetic_demand",
+        "demand_is_empirically_calibrated",
+        "demand_data_type",
+        "demand_generation_seed",
+        "demand_model_version"
+    ],
+    "configuration": {
+        "config_version": "1.0.0",
+        "model_name": "Context-Aware Synthetic Taxi Demand Generator",
+        "random_seed": 42,
+        "timezone": "Asia/Qatar",
+        "fleet_reference_size": 50,
+        "calibration_status": "Uncalibrated scenario assumptions",
+        "distribution": {
+            "type": "negative_binomial",
+            "dispersion": 8.0
+        },
+        "scenarios": {
+            "low": {
+                "demand_multiplier": 0.65,
+                "description": "Low demand operating scenario"
+            },
+            "base": {
+                "demand_multiplier": 1.0,
+                "description": "Reference operating scenario"
+            },
+            "high": {
+                "demand_multiplier": 1.5,
+                "description": "High demand capacity stress scenario"
+            }
+        },
+        "base_demand": {
+            "reference_trips_per_zone_hour": 6.0,
+            "zone_scale_min": 0.8,
+            "zone_scale_max": 1.2
+        },
+        "temporal": {
+            "hourly_profile": [
+                0.55,
+                0.4,
+                0.3,
+                0.25,
+                0.25,
+                0.4,
+                0.75,
+                1.3,
+                1.45,
+                1.15,
+                1.0,
+                1.05,
+                1.2,
+                1.3,
+                1.25,
+                1.1,
+                1.2,
+                1.45,
+                1.6,
+                1.5,
+                1.3,
+                1.15,
+                0.95,
+                0.75
+            ],
+            "weekend_day_multiplier": 0.85,
+            "weekend_evening_multiplier": 1.2,
+            "morning_peak_effect": 0.15,
+            "midday_peak_effect": 0.1,
+            "evening_peak_effect": 0.15,
+            "normal_commute_effect": 0.1,
+            "school_arrival_effect": 0.08,
+            "school_departure_effect": 0.08
+        },
+        "cultural": {
+            "ramadan_fasting_multiplier": 0.75,
+            "ramadan_night_multiplier": 1.25,
+            "pre_iftar_effect": 0.2,
+            "post_iftar_effect": 0.35,
+            "ramadan_commute_effect": 0.15,
+            "eid_al_fitr_multiplier": 1.2,
+            "eid_al_adha_multiplier": 1.15,
+            "national_holiday_multiplier": 1.1,
+            "friday_prayer_effect": 0.08
+        },
+        "environmental": {
+            "hot_effect": 0.1,
+            "extreme_heat_additional_effect": 0.1,
+            "high_thermal_load_effect": 0.08,
+            "high_humidity_effect": 0.04,
+            "rain_effect": 0.2,
+            "strong_wind_effect": 0.03,
+            "strong_gust_effect": 0.03
+        },
+        "geographical": {
+            "commercial_morning_effect": 0.35,
+            "commercial_commute_effect": 0.15,
+            "residential_morning_effect": 0.3,
+            "residential_evening_effect": 0.2,
+            "education_arrival_effect": 0.3,
+            "education_departure_effect": 0.3,
+            "leisure_weekend_effect": 0.35,
+            "leisure_evening_effect": 0.3,
+            "leisure_post_iftar_effect": 0.4,
+            "tourism_weekend_effect": 0.2,
+            "tourism_eid_effect": 0.25,
+            "commercial_ramadan_commute_effect": 0.25,
+            "residential_ramadan_commute_effect": 0.2,
+            "cultural_friday_effect": 0.15,
+            "transportation_rain_effect": 0.15
+        },
+        "stochastic": {
+            "daily_shared_log_sigma": 0.1,
+            "zone_daily_log_sigma": 0.08,
+            "hourly_log_sigma": 0.05
+        },
+        "bounds": {
+            "minimum_expected_demand": 0.05,
+            "maximum_expected_demand": 100.0,
+            "minimum_factor": 0.2,
+            "maximum_factor": 3.0
+        },
+        "provenance": {
+            "actual_taxi_demand": false,
+            "empirically_calibrated": false,
+            "uses_real_contextual_data": true,
+            "uses_assumed_demand_coefficients": true,
+            "operational_forecast": false,
+            "source_audit_status": "PENDING",
+            "purpose": "Research simulation and controlled fleet optimisation experiments"
+        }
+    },
+    "validation_checks": [
+        {
+            "check": "Configuration sections",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Negative Binomial distribution",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Positive dispersion parameter",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Three demand scenarios",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ordered positive scenario multipliers",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Base scenario multiplier",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "24-hour demand profile",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Positive finite hourly profile",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Positive reference demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid zone scaling bounds",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid expected demand bounds",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid contextual factor bounds",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid stochastic parameter: daily_shared_log_sigma",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid stochastic parameter: zone_daily_log_sigma",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid stochastic parameter: hourly_log_sigma",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Configuration synthetic provenance",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No empirical calibration claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Previous feature engineering validation",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Demand generation input required columns",
+            "status": "PASS",
+            "detail": "[]"
+        },
+        {
+            "check": "Expected feature records",
+            "status": "PASS",
+            "detail": "83880"
+        },
+        {
+            "check": "Expected zone count",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Expected hourly coverage",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Unique input primary keys",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No missing input values",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Timezone consistency",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No actual taxi demand input",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "No existing demand target",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid hour values",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Valid base demand rates",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Finite contextual factors",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Positive contextual factors",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Finite stochastic factors",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Positive stochastic factors",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW expected rows",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW unique columns",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW unique primary keys",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW no missing values",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW integer demand counts",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW non-negative demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW finite expected demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW expected demand bounds",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW synthetic provenance",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW no actual demand claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW no calibration claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW complete zone coverage",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "LOW scenario labels",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE expected rows",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE unique columns",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE unique primary keys",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE no missing values",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE integer demand counts",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE non-negative demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE finite expected demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE expected demand bounds",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE synthetic provenance",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE no actual demand claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE no calibration claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE complete zone coverage",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "BASE scenario labels",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH expected rows",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH unique columns",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH unique primary keys",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH no missing values",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH integer demand counts",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH non-negative demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH finite expected demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH expected demand bounds",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH synthetic provenance",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH no actual demand claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH no calibration claims",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH complete zone coverage",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "HIGH scenario labels",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Identical scenario primary keys",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ordered scenario expected rates",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Nested scenario demand counts",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Ordered total scenario demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "check": "Original model candidates exclude generator internals",
+            "status": "PASS",
+            "detail": ""
+        }
+    ],
+    "limitations": [
+        "Demand levels are assumed rather than calibrated to Qatar taxi observations.",
+        "All demand coefficients and hourly profiles are scenario assumptions.",
+        "OSM density is not a measured taxi demand proxy.",
+        "Geography represents a fixed December 2026 snapshot.",
+        "Weather is retrospective reanalysis.",
+        "Weather effects represent hypothetical requested demand, not operational safety.",
+        "Cultural effects are not measured passenger behaviour.",
+        "School features represent one institution.",
+        "Related contextual factors may have overlapping effects.",
+        "Nested scenarios are correlated and are not independent datasets.",
+        "Negative Binomial dispersion is assumed, not statistically fitted.",
+        "Expected-rate clipping does not impose a hard maximum on sampled trip counts.",
+        "Requested trips are not completed trips.",
+        "Vehicle capacity and trip durations are not enforced by the demand generator.",
+        "Forecast accuracy on synthetic demand does not establish real-world forecasting accuracy.",
+        "Source verification and redistribution review remain pending."
+    ]
+}

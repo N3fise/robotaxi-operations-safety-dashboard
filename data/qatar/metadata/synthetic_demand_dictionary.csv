@@ -1,0 +1,23 @@
+﻿column_name,description,dtype,model_role,allowed_as_model_input,missing_values
+base_demand_rate,Assumed baseline trips per zone-hour.,float64,Generator audit only,False,0
+zone_scale_factor,Bounded spatial scaling based on relative OSM density.,float64,Generator audit only,False,0
+temporal_factor,Assumed temporal demand multiplier.,float64,Generator audit only,False,0
+cultural_factor,Assumed cultural demand multiplier.,float64,Generator audit only,False,0
+environmental_factor,Assumed environmental demand multiplier.,float64,Generator audit only,False,0
+geographical_factor,Assumed geographical interaction multiplier.,float64,Generator audit only,False,0
+contextual_demand_rate,Expected rate before scenario and stochastic effects.,float64,Generator audit only,False,0
+shared_daily_shock,Random daily effect shared by all zones.,float64,Generator audit only,False,0
+zone_daily_shock,Random daily effect specific to each zone.,float64,Generator audit only,False,0
+hourly_random_shock,Independent zone-hour random multiplier.,float64,Generator audit only,False,0
+stochastic_factor,Combined random contextual multiplier.,float64,Generator audit only,False,0
+scenario,"Low, base or high synthetic demand scenario.",str,Generator audit only,False,0
+scenario_multiplier,Configured scenario demand scale.,float64,Generator audit only,False,0
+expected_demand_rate,Conditional expected demand after scenario and random effects.,float64,Generator audit only,False,0
+expected_rate_was_clipped,Whether the expected rate reached configured bounds.,bool,Generator audit only,False,0
+demand_count,Sampled synthetic requested trips per zone-hour.,int64,Target,False,0
+negative_binomial_dispersion,Configured Negative Binomial dispersion parameter.,float64,Generator audit only,False,0
+is_synthetic_demand,Identifies generated rather than observed demand.,bool,Generator audit only,False,0
+demand_is_empirically_calibrated,Whether demand parameters were fitted to real observations.,bool,Generator audit only,False,0
+demand_data_type,Synthetic Simulation Data.,str,Generator audit only,False,0
+demand_generation_seed,Random seed used for reproducibility.,int64,Generator audit only,False,0
+demand_model_version,Demand configuration version.,str,Generator audit only,False,0

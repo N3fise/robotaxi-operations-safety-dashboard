@@ -17,6 +17,22 @@ from chart_theme import (
     SEVERITY_COLORS,
     BENCHMARK_COLORS
 )
+from dashboard_modules.demand_forecasting_page import (
+    render_demand_forecasting_page,
+)
+
+from dashboard_modules.fleet_rebalancing_page import (
+    render_fleet_rebalancing_page,
+)
+from dashboard_modules.scenario_analysis_page import (
+    render_scenario_analysis_page,
+)
+from dashboard_modules.research_methodology import (
+    render_data_provenance,
+    render_research_validation,
+    render_research_transparency,
+    render_research_kpis,
+)
 
 st.set_page_config(
     page_title="Robotaxi Operations & Safety",
@@ -209,6 +225,10 @@ st.info(
     "SYNTHETIC: hypothetical Doha fleet, not actual Mowasalat telemetry or performance."
 )
 
+# ==========================================
+# SIDEBAR & NAVIGATION
+# ==========================================
+
 st.sidebar.markdown("""
 <div class="sidebar-brand">
     <div class="brand-icon">K</div>
@@ -216,49 +236,62 @@ st.sidebar.markdown("""
     <div class="brand-subtitle">Robotaxi Intelligence</div>
 </div>
 
-<div class="sidebar-section">
-    WORKSPACE
-</div>
+<div class="sidebar-section">WORKSPACE</div>
 """, unsafe_allow_html=True)
+
+
+NAVIGATION_PAGES = [
+    "Overview",
+    "Safety & Incidents",
+    "Fleet Operations",
+    "Operational Performance",
+    "Regulator / MOT",
+    "Live Simulation",
+    "Demand Forecasting",
+    "Fleet Rebalancing",
+    "Scenario Analysis",
+    "Data Sources & Methodology",
+]
+
 
 page = st.sidebar.radio(
     "Navigation",
-    [
-        "Overview",
-        "Safety & Incidents",
-        "Fleet Operations",
-        "Operational Performance",
-        "Regulator / MOT",
-        "Live Simulation",
-        "Data Sources & Methodology"
-    ],
-    label_visibility="collapsed"
+    NAVIGATION_PAGES,
+    label_visibility="collapsed",
+    key="main_navigation"
 )
 
+
 st.sidebar.divider()
+
 
 st.sidebar.markdown("""
 <div class="sidebar-section">DATA ENVIRONMENT</div>
 
 <div class="source-item">
     <span class="source-dot local"></span>
-    Real Local Data
+    Public Local Evidence
 </div>
 
 <div class="source-item">
     <span class="source-dot external"></span>
-    Real External Data
+    External Reference Data
+</div>
+
+<div class="source-item">
+    <span class="source-dot contextual"></span>
+    Qatar Contextual Data
 </div>
 
 <div class="source-item">
     <span class="source-dot synthetic"></span>
-    Synthetic Simulation
+    Synthetic Research Data
 </div>
 
 <div class="sidebar-footer">
-    Technical Affairs & Innovation<br>
-    Robotaxi Dashboard · v1.0<br><br>
-    Independent demonstration project
+    Research &amp; Demonstration Platform<br>
+    Robotaxi Dashboard &middot; v1.0<br><br>
+    Not a live operational system
 </div>
 """, unsafe_allow_html=True)
 
@@ -1626,128 +1659,712 @@ elif page == "Regulator / MOT":
         st.caption("REAL LOCAL PUBLIC DATA | Reported conditions, not a complete regulatory ODD specification")
         st.dataframe(conditions.loc[conditions["data_type"].eq("Real Public"), ["category", "parameter", "value", "unit", "phase", "source_id"]], hide_index=True, use_container_width=True)
         routes_panel()
+# ============================================================
+# DEMAND FORECASTING
+# ============================================================
+
+elif page == "Demand Forecasting":
+
+    render_demand_forecasting_page()
+
+elif page == "Fleet Rebalancing":
+
+    render_fleet_rebalancing_page()
+    
+elif page == "Scenario Analysis":
+    render_scenario_analysis_page()
 
 elif page == "Data Sources & Methodology":
-    st.markdown('<div class="page-intro"><h2>Data Sources &amp; Methodology</h2><p>Inspect evidence provenance, assumptions, KPI definitions and limitations.</p></div>', unsafe_allow_html=True)
-    st.info("Real local pilot announcements, external safety evidence and synthetic operational data are kept separate. This prototype is not a safety certification or live control system.")
-    sources_tab, sim_tab, kpi_tab, limits_tab = st.tabs(["Data Sources", "Simulation & ODD", "KPI Dictionary", "Validation & Limitations"])
-    with sources_tab:
-        st.subheader("Evidence and provenance")
-        for src in sources_doc["sources"]:
-            with st.expander(f'{src["source_id"]} | {src["title"]}'):
-                st.write(src["organization"], "|", src["data_type"])
-                if src.get("url"):
-                    st.markdown(f'[Original source]({src["url"]})')
-                    st.caption(f'Published: {src["publication_date"]} | Accessed: {src["access_date"]}')
-                st.write("Used for:", "; ".join(src.get("used_for", [])))
-                st.write("Limitations:", "; ".join(src.get("limitations", [])))
-        st.markdown("""
-### External safety evidence
-- [NHTSA Standing General Order crash reporting](https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting): ADS reports filtered and deduplicated by report ID, retaining the latest version. Processed and accessed 2026-12-03. Report counts are not exposure-adjusted rates. Reporting requirements changed in June 2025.
-- [Waymo Safety Impact Data Hub](https://waymo.com/safety/impact/): published crash rates and human benchmarks, September 2020–June 2026. Accessed 2026-12-03. Overall exposure is taken from the published aggregate rather than summing overlapping groups. Not a Qatar safety benchmark.
-- [OpenStreetMap](https://www.openstreetmap.org/copyright) and [OSRM](https://project-osrm.org/): road geometry for hypothetical routes. Routes retrieved 2026-12-03. Routing does not establish autonomous driving authorization.
-### Why Doha?
-Public pilot announcements provide local deployment context. International datasets provide external safety evidence where local vehicle-level records are unavailable. The simulated expansion is illustrative, not a forecast or an actual fleet inventory.
-""")
-    st.subheader("Pilot metrics — source register")
-    st.dataframe(pilot.reset_index(), hide_index=True, width="stretch")
 
-    st.subheader("Algorithmic Architecture & Analytical Methods")
-
-    st.markdown("""
-The platform combines deterministic safety rules, geospatial
-analysis, operational simulation and statistical benchmarking.
-
-| Algorithm / Method | Application |
-|---|---|
-| Rule-Based Classification | Vehicle risk and partial ODD assessment |
-| Maximum-Severity Aggregation | Highest detected risk classification |
-| Buffered Bounding Rectangle | Synthetic operational geofence generation |
-| Rectangular Geofencing | Geographic compliance assessment |
-| Haversine Formula | Geographic distance and route connection checks |
-| OSRM Road Routing | Road-based service and pickup routes |
-| Cumulative-Distance Positioning | Vehicle movement along cached routes |
-| Discrete-Time Simulation | Five-second operational updates |
-| Rule-Based Dispatch | Vehicle eligibility and trip assignment |
-| Seeded Random Generation | Reproducible synthetic fleet and simulation |
-| Latest-Version Deduplication | NHTSA ADS report preprocessing |
-| Exposure-Normalised Benchmarking | Mileage-based safety rate comparison |
-| Priority-Based Sorting | Regulatory exception prioritisation |
-""")
+    st.markdown(
+        '<div class="page-intro">'
+        '<h2>Data Sources &amp; Methodology</h2>'
+        '<p>Explore evidence provenance, analytical methods, '
+        'research validation, KPI definitions and limitations.</p>'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
     st.info(
-        "Deterministic methods were selected for transparency, "
-        "reproducibility and explainability. The risk engine uses "
-        "the highest detected severity rather than averaging risks. "
-        "The platform does not predict crash probabilities or "
-        "claim globally optimal dispatch decisions."
+        "Public local pilot announcements, external safety evidence, "
+        "Qatar contextual data and synthetic research datasets "
+        "are kept separate. This platform is a research prototype, "
+        "not a safety certification or live vehicle control system."
     )
-    st.subheader("Pilot metrics — source register")
-    st.dataframe(pilot.reset_index(), hide_index=True, width="stretch")
+
+    sources_tab, sim_tab, kpi_tab, limits_tab = st.tabs([
+        "Data Sources",
+        "Simulation & ODD",
+        "KPI Dictionary",
+        "Validation & Limitations"
+    ])
+
+    # ==========================================================
+    # TAB 1 — DATA SOURCES
+    # ==========================================================
+
+    with sources_tab:
+
+        render_data_provenance()
+
+        st.divider()
+
+        st.subheader("Evidence and provenance")
+
+        st.caption(
+            "Additional source-specific context and documented "
+            "publication and access dates."
+        )
+
+        for src in sources_doc["sources"]:
+
+            with st.expander(
+                f'{src["source_id"]} | {src["title"]}'
+            ):
+
+                st.write(
+                    src["organization"],
+                    "|",
+                    src["data_type"]
+                )
+
+                if src.get("publication_date"):
+                    st.caption(
+                        f'Published: {src["publication_date"]}'
+                    )
+
+                if src.get("access_date"):
+                    st.caption(
+                        f'Accessed: {src["access_date"]}'
+                    )
+
+                if src.get("used_for"):
+
+                    st.markdown("**Used for**")
+
+                    for item in src["used_for"]:
+                        st.markdown(f"- {item}")
+
+                st.caption(
+                    "Source references, licensing and limitations "
+                    "are available in the Source Registry above."
+                )
+
+        st.markdown("""
+### External safety evidence
+
+- **NHTSA Standing General Order:** ADS reports are filtered and
+  deduplicated by report ID, retaining the latest version.
+  Processed and accessed on 2026-12-03.
+  Report counts are not exposure-adjusted rates.
+  Reporting requirements changed in June 2025.
+
+- **Waymo Safety Impact Data Hub:** Published crash rates and
+  human benchmarks covering September 2020–June 2026.
+  Accessed on 2026-12-03.
+  Overall exposure is taken from the published aggregate rather
+  than summing overlapping groups.
+  These results are not a Qatar safety benchmark.
+
+### External geographic evidence
+
+- **OpenStreetMap and OSRM:** Road geometry is used for hypothetical
+  service and pickup routes. Routes were retrieved on 2026-12-03.
+  Routing does not establish autonomous driving authorization.
+
+- **Qatar contextual geography:** OpenStreetMap objects provide
+  spatial context within five synthetic operating zones.
+  Object counts do not represent observed taxi demand.
+
+### External demand reference
+
+- **NYC Taxi Trip Records:** The 2025 raw dataset contains
+  12 monthly files that passed technical validation.
+  These records represent an external mobility dataset,
+  not observed Qatar taxi demand.
+
+### Why Doha?
+
+Public pilot announcements provide local deployment context.
+International datasets provide external safety and mobility evidence
+where local vehicle-level records are unavailable.
+
+Qatar contextual datasets describe geographic, environmental
+and calendar-related conditions.
+
+The synthetic fleet and demand scenarios are illustrative
+research inputs, not actual Mowasalat operational records
+or validated estimates of local market demand.
+""")
+
+        st.divider()
+
+        st.subheader("Pilot metrics — source register")
+
+        st.caption(
+            "Pilot indicators and their recorded provenance. "
+            "Public evidence must be distinguished from "
+            "synthetic operational assumptions."
+        )
+
+        st.dataframe(
+            pilot.reset_index(),
+            hide_index=True,
+            width="stretch"
+        )
+
+    # ==========================================================
+    # TAB 2 — SIMULATION, ODD & ANALYTICAL METHODS
+    # ==========================================================
+
     with sim_tab:
+
         st.markdown("""
 ### Reproducible fleet generation
-`generate_fleet.py` uses NumPy seed 42 to generate 50 vehicles in West Bay (12), The Pearl (10), Lusail (10), Msheireb (10) and Education City (8). Initial status counts are 26 in service, 12 available, 6 charging, 4 maintenance and 2 out of service. Battery, speed and passenger ranges depend on status. Illustrative daily trips, distance and revenue are generated separately from live dispatch totals. Static coordinates use random offsets of ±0.003 degrees around zone centers.
+
+`generate_fleet.py` uses NumPy seed 42 to generate 50 vehicles
+across five synthetic operating zones:
+
+- West Bay: 12 vehicles
+- The Pearl: 10 vehicles
+- Lusail: 10 vehicles
+- Msheireb: 10 vehicles
+- Education City: 8 vehicles
+
+Initial status counts are 26 in service, 12 available,
+6 charging, 4 maintenance and 2 out of service.
+
+Battery, speed and passenger ranges depend on vehicle status.
+
+Illustrative daily trips, distance and revenue are generated
+separately from live dispatch totals.
+
+Static coordinates use random offsets of ±0.003 degrees
+around zone centers.
 
 ### Road-based simulation and dispatch
-The live engine initializes positions on cached OSRM routes: 20 service routes and 20 pickup connections. Movement follows cumulative route distances in five-second simulation ticks. Playback changes simulated time per refresh, not speed limits. Battery consumption is modeled at 0.30 percentage points/km and charging at 0.02 percentage points/second. These are illustrative assumptions, not calibrated vehicle specifications.
 
-Eligible vehicles that finish a service route may receive another assignment after a 15-second wait, subject to battery (at least 25%), risk, ODD and route continuity checks. Pickup and passenger service are separate phases. Nominal pickup/service speeds are 25/35 km/h; simulated fare is QAR 10 plus QAR 2 per service km. The model uses predefined connections rather than real customer demand or optimized fleet assignment.
+The live engine initializes positions on cached OSRM routes:
+20 service routes and 20 pickup connections.
+
+Movement follows cumulative route distances in five-second
+simulation ticks.
+
+Playback changes simulated time per refresh, not speed limits.
+
+Battery consumption is modeled at 0.30 percentage points/km
+and charging at 0.02 percentage points/second.
+
+These are illustrative assumptions, not calibrated vehicle
+specifications.
+
+Eligible vehicles that finish a service route may receive
+another assignment after a 15-second wait, subject to:
+
+- Battery level of at least 25%
+- Risk assessment
+- Partial ODD assessment
+- Route continuity checks
+
+Pickup and passenger service are separate phases.
+
+Nominal pickup and service speeds are 25 and 35 km/h,
+respectively.
+
+The simulated fare is QAR 10 plus QAR 2 per service km.
+
+The live simulation uses predefined connections rather than
+real customer demand or globally optimized fleet assignment.
 
 ### Geographic ODD and risk assessment
-Five synthetic rectangular boundaries are derived from route extents with a buffer. Geographic assessment is Inside, Outside or Unknown. These are not official approved boundaries. Partial ODD checks include geography, speed, weather and road type; operating hours are displayed but not enforced. The configuration table documents assumptions rather than controlling the engine directly.
 
-The rule-based risk engine flags speed, weather, road and geographic violations, technical faults and battery or sensor issues. Moving vehicles below 20% battery receive a low-battery flag; below 10% is critical. Risk categories support review prioritization, not calibrated crash probability. A manually injected geographic violation relocates the vehicle outside its boundary and stops it in the simulation.
+Five synthetic rectangular boundaries are derived from
+route extents with a buffer.
+
+Geographic assessment is classified as Inside, Outside
+or Unknown.
+
+These are not official approved operating boundaries.
+
+Partial ODD checks include geography, speed, weather
+and road type.
+
+Operating hours are displayed but not enforced.
+
+The configuration table documents assumptions rather than
+controlling the engine directly.
+
+The rule-based risk engine flags speed, weather, road and
+geographic violations, technical faults and battery or
+sensor issues.
+
+Moving vehicles below 20% battery receive a low-battery flag;
+below 10% is critical.
+
+Risk categories support review prioritization, not calibrated
+crash probability.
+
+A manually injected geographic violation relocates the vehicle
+outside its boundary and stops it in the simulation.
 
 ### Event provenance and session state
-Manual scenario events retain their recorded coordinates independently of later vehicle movement. The event map is not a complete automatic incident log. Live Simulation and Regulator / MOT share a session snapshot; other fleet pages use the static generated snapshot. Time advances only on the live page while running. Reset clears simulated history.
+
+Manual scenario events retain their recorded coordinates
+independently of later vehicle movement.
+
+The event map is not a complete automatic incident log.
+
+Live Simulation and Regulator / MOT share a session snapshot;
+other fleet pages use the static generated snapshot.
+
+Time advances only on the live page while running.
+
+Reset clears simulated history.
 """)
-        st.subheader("Simulation configuration — documented assumptions")
-        st.dataframe(conditions.loc[conditions["data_type"].eq("Synthetic")], hide_index=True, width="stretch")
-        st.caption("Operating hours are descriptive only. Configuration CSV is documentation, not a runtime rules file.")
-    with kpi_tab:
-        st.subheader("KPI definitions and decision purpose")
-        rows = [
-            ("Fleet availability", "(In Service + Available) / selected fleet × 100", "Operator: snapshot readiness"),
-            ("Active service rate", "In Service / selected fleet × 100", "Operator: snapshot service activity"),
-            ("Revenue per trip", "Generated static revenue / static completed trips", "Operator: illustrative yield"),
-            ("Trips per vehicle", "Static completed trips / selected vehicles", "Operator: illustrative productivity"),
-            ("Active fleet share", "(In Service + Heading to Pickup) / live fleet × 100", "Operator: current activity, not time utilization"),
-            ("Average pickup time", "Mean assignment-to-pickup duration for completed dispatched jobs", "Operator: pickup performance, not customer request wait"),
-            ("Deadheading share", "Pickup distance / (pickup + service distance) × 100", "Operator: modeled empty movement"),
-            ("Live revenue", "Sum of fares for completed newly dispatched jobs", "Operator: simulated revenue since reset"),
-            ("Geographic compliance", "Inside / all selected vehicles × 100", "MOT: boundary adherence; unknown not compliant"),
-            ("Assessment coverage", "(Inside + Outside) / all selected vehicles × 100", "MOT: location assessment completeness"),
-            ("Partial ODD compliance", "Compliant / all monitored vehicles × 100", "MOT: selected rule adherence"),
-            ("Priority risk rate", "(High + Critical) / monitored vehicles × 100", "MOT: review workload"),
-            ("Recorded events", "Count of manual scenario injections since reset", "MOT: event review, not crash frequency"),
-            ("IPMM", "Incidents / exposure miles × 1,000,000", "MOT: published external exposure-adjusted safety evidence"),
-            ("Rate ratio / reduction", "Waymo rate / human benchmark rate; (1 − ratio) × 100", "MOT: published comparative context")
+
+        st.subheader(
+            "Simulation configuration — documented assumptions"
+        )
+
+        st.dataframe(
+            conditions.loc[
+                conditions["data_type"].eq("Synthetic")
+            ],
+            hide_index=True,
+            width="stretch"
+        )
+
+        st.caption(
+            "Operating hours are descriptive only. "
+            "The configuration CSV is documentation, "
+            "not a runtime rules file."
+        )
+
+        st.divider()
+
+        # ------------------------------------------------------
+        # ALGORITHMIC ARCHITECTURE
+        # ------------------------------------------------------
+
+        st.subheader(
+            "Algorithmic Architecture & Analytical Methods"
+        )
+
+        st.write(
+            "The platform combines deterministic safety rules, "
+            "geospatial analysis, operational simulation, "
+            "statistical benchmarking, machine learning, "
+            "capacity allocation and sensitivity analysis."
+        )
+
+        architecture_rows = [
+
+            # Safety and regulation
+
+            (
+                "Safety & Regulation",
+                "Rule-Based Classification",
+                "Vehicle risk and partial ODD assessment"
+            ),
+            (
+                "Safety & Regulation",
+                "Maximum-Severity Aggregation",
+                "Highest detected risk classification"
+            ),
+            (
+                "Safety & Regulation",
+                "Priority-Based Sorting",
+                "Regulatory exception prioritization"
+            ),
+
+            # Geographic methods
+
+            (
+                "Geospatial Analysis",
+                "Buffered Bounding Rectangle",
+                "Synthetic operating geofence generation"
+            ),
+            (
+                "Geospatial Analysis",
+                "Rectangular Geofencing",
+                "Geographic compliance assessment"
+            ),
+            (
+                "Geospatial Analysis",
+                "Haversine Formula",
+                "Geographic distance and route connection checks"
+            ),
+            (
+                "Geospatial Analysis",
+                "OSRM Road Routing",
+                "Road-based service and pickup routes"
+            ),
+
+            # Operational simulation
+
+            (
+                "Operational Simulation",
+                "Cumulative-Distance Positioning",
+                "Vehicle movement along cached routes"
+            ),
+            (
+                "Operational Simulation",
+                "Discrete-Time Simulation",
+                "Five-second operational updates"
+            ),
+            (
+                "Operational Simulation",
+                "Rule-Based Dispatch",
+                "Vehicle eligibility and trip assignment"
+            ),
+            (
+                "Operational Simulation",
+                "Seeded Random Generation",
+                "Reproducible synthetic fleet generation"
+            ),
+
+            # Safety benchmarking
+
+            (
+                "Safety Benchmarking",
+                "Latest-Version Deduplication",
+                "NHTSA ADS report preprocessing"
+            ),
+            (
+                "Safety Benchmarking",
+                "Exposure-Normalized Benchmarking",
+                "Mileage-based external safety rate comparison"
+            ),
+
+            # Demand forecasting
+
+            (
+                "Demand Forecasting",
+                "Chronological Data Splitting",
+                "Time-ordered training, validation and test sets"
+            ),
+            (
+                "Demand Forecasting",
+                "CatBoost Gradient Boosting",
+                "Selected synthetic zone-level demand models"
+            ),
+            (
+                "Demand Forecasting",
+                "Multi-Horizon Forecasting",
+                "Separate 1, 6 and 24-hour prediction horizons"
+            ),
+            (
+                "Demand Forecasting",
+                "Historical and Seasonal Baselines",
+                "Reference performance for model evaluation"
+            ),
+            (
+                "Demand Forecasting",
+                "Validation-Based Model Selection",
+                "Candidate selection without test-set tuning"
+            ),
+            (
+                "Demand Forecasting",
+                "SHAP Explainability",
+                "Model feature contribution analysis"
+            ),
+
+            # Fleet rebalancing
+
+            (
+                "Fleet Rebalancing",
+                "Greedy Capacity Allocation",
+                "Forecast-guided allocation of eligible vehicles"
+            ),
+            (
+                "Fleet Rebalancing",
+                "Constrained Virtual Reassignment",
+                "Allocation with fleet, zone-floor and move limits"
+            ),
+            (
+                "Fleet Rebalancing",
+                "Retrospective Policy Replay",
+                "Static, historical and predictive policy comparison"
+            ),
+
+            # Scenario analysis
+
+            (
+                "Scenario Analysis",
+                "Parameter Sensitivity Analysis",
+                "Fleet size, demand, capacity and move-limit scenarios"
+            ),
+            (
+                "Scenario Analysis",
+                "Gaussian Multiplicative Noise",
+                "Illustrative forecast robustness stress testing"
+            ),
+            (
+                "Scenario Analysis",
+                "Fleet-Demand Interaction Analysis",
+                "Joint hypothetical supply and demand scenarios"
+            ),
+
+            # Research validation
+
+            (
+                "Research Validation",
+                "SHA-256 Artifact Verification",
+                "Integrity checks for recorded research artifacts"
+            ),
+            (
+                "Research Validation",
+                "Schema and Consistency Validation",
+                "Structural checks and research output reconciliation"
+            )
         ]
-        st.dataframe(pd.DataFrame(rows, columns=["Metric", "Definition", "Decision purpose"]), hide_index=True, width="stretch")
-        st.caption("Live trip and revenue totals exclude initial in-service journeys. Distance includes initial service movement. Undefined live ratios are shown as N/A.")
+
+        architecture_df = pd.DataFrame(
+            architecture_rows,
+            columns=[
+                "Research Domain",
+                "Algorithm / Method",
+                "Application"
+            ]
+        )
+
+        st.dataframe(
+            architecture_df,
+            hide_index=True,
+            width="stretch"
+        )
+
+        st.info(
+            "Deterministic safety rules support transparency "
+            "and reproducibility. The risk engine uses the "
+            "highest detected severity rather than averaging risks. "
+            "Machine learning models estimate synthetic demand "
+            "within retrospective research scenarios. "
+            "Fleet rebalancing evaluates potential coverage "
+            "under illustrative capacity and movement assumptions. "
+            "The platform does not predict crash probabilities "
+            "or claim globally optimal dispatch decisions."
+        )
+
+    # ==========================================================
+    # TAB 3 — KPI DICTIONARY
+    # ==========================================================
+
+    with kpi_tab:
+
+        st.subheader(
+            "Operational and safety KPI definitions"
+        )
+
+        rows = [
+            (
+                "Fleet availability",
+                "(In Service + Available) / selected fleet × 100",
+                "Operator: snapshot readiness"
+            ),
+            (
+                "Active service rate",
+                "In Service / selected fleet × 100",
+                "Operator: snapshot service activity"
+            ),
+            (
+                "Revenue per trip",
+                "Generated static revenue / static completed trips",
+                "Operator: illustrative yield"
+            ),
+            (
+                "Trips per vehicle",
+                "Static completed trips / selected vehicles",
+                "Operator: illustrative productivity"
+            ),
+            (
+                "Active fleet share",
+                "(In Service + Heading to Pickup) / live fleet × 100",
+                "Operator: current activity, not time utilization"
+            ),
+            (
+                "Average pickup time",
+                "Mean assignment-to-pickup duration for completed dispatched jobs",
+                "Operator: pickup performance, not customer request wait"
+            ),
+            (
+                "Deadheading share",
+                "Pickup distance / (pickup + service distance) × 100",
+                "Operator: modeled empty movement"
+            ),
+            (
+                "Live revenue",
+                "Sum of fares for completed newly dispatched jobs",
+                "Operator: simulated revenue since reset"
+            ),
+            (
+                "Geographic compliance",
+                "Inside / all selected vehicles × 100",
+                "MOT: boundary adherence; unknown not compliant"
+            ),
+            (
+                "Assessment coverage",
+                "(Inside + Outside) / all selected vehicles × 100",
+                "MOT: location assessment completeness"
+            ),
+            (
+                "Partial ODD compliance",
+                "Compliant / all monitored vehicles × 100",
+                "MOT: selected rule adherence"
+            ),
+            (
+                "Priority risk rate",
+                "(High + Critical) / monitored vehicles × 100",
+                "MOT: review workload"
+            ),
+            (
+                "Recorded events",
+                "Count of manual scenario injections since reset",
+                "MOT: event review, not crash frequency"
+            ),
+            (
+                "IPMM",
+                "Incidents / exposure miles × 1,000,000",
+                "MOT: published external exposure-adjusted safety evidence"
+            ),
+            (
+                "Rate ratio / reduction",
+                "Waymo rate / human benchmark rate; (1 − ratio) × 100",
+                "MOT: published comparative context"
+            )
+        ]
+
+        st.dataframe(
+            pd.DataFrame(
+                rows,
+                columns=[
+                    "Metric",
+                    "Definition",
+                    "Decision purpose"
+                ]
+            ),
+            hide_index=True,
+            width="stretch"
+        )
+
+        st.caption(
+            "Live trip and revenue totals exclude initial "
+            "in-service journeys. Distance includes initial "
+            "service movement. Undefined live ratios "
+            "are shown as N/A."
+        )
+
+        st.divider()
+
+        render_research_kpis()
+
+    # ==========================================================
+    # TAB 4 — VALIDATION & LIMITATIONS
+    # ==========================================================
+
     with limits_tab:
-        st.subheader("Validation evidence")
+
+        render_research_validation()
+
+        st.divider()
+
+        render_research_transparency()
+
+        st.divider()
+
+        st.subheader(
+            "Historical simulation validation evidence"
+        )
+
         st.markdown("""
-- 89 automated tests passed in the final local regression on 2026-12-04, as reported by the project author: risk (15), dispatch (22), geofence (4), geographic scenarios (6), route (10), simulation (22), geographic metrics (10).
-- Nine manual event-map checks passed as reported by the project author. All 47 local data validation checks also passed. A fresh Python virtual environment successfully installed all 35 pinned packages and started Streamlit; two deprecation warnings were observed. Full fresh-environment browser verification is not separately documented.
-- Tests cover route continuity, reproducibility, snapshot isolation, risk classification, geographic exceptions, reset and KPI consistency.
-""")
-        st.code('python -m unittest discover -s . -p "test_*.py" -v', language="powershell")
-        st.code("python validate_mowasalat_data.py", language="powershell")
-        st.subheader("Limitations and interpretation")
-        st.markdown("""
-- No live Mowasalat telemetry, individual local trip records, actual local crash exposure or complete official ODD specification is available in the project datasets.
-- NHTSA report counts cannot establish comparative operator safety or fault. The processed records do not provide verified point coordinates for a crash map; no coordinates are invented.
-- Waymo benchmarks cannot be directly transferred to Doha. Different environments, reporting rules and exposure definitions affect comparisons.
-- Synthetic boundaries can include non-drivable areas; road routing and geographic checks do not establish road legality or full ODD compliance.
-- Operating hours, real traffic, sensor perception, passenger demand and remote assistance workflows are not fully modeled. Initial available vehicles are not independently assigned customer requests.
-- Scenario history is session-local, resettable and not an audit-grade persistent log. No real vehicle commands are issued.
-- Internet access may be needed for map tiles and frontend CDN assets. Cached routes support simulation without requesting new routes each tick.
-- Passing software tests verifies selected software behaviors, not real-world autonomous vehicle safety or deployment readiness.
+- 89 automated tests passed in the local regression on
+  2026-12-04, as reported by the project author:
+  risk (15), dispatch (22), geofence (4),
+  geographic scenarios (6), route (10), simulation (22)
+  and geographic metrics (10).
+
+- Nine manual event-map checks passed as reported by the
+  project author. All 47 local data validation checks
+  also passed.
+
+- A fresh Python virtual environment successfully installed
+  all 35 pinned packages and started Streamlit.
+  Two deprecation warnings were observed.
+
+- Full fresh-environment browser verification is not
+  separately documented.
+
+- Tests cover route continuity, reproducibility,
+  snapshot isolation, risk classification, geographic
+  exceptions, reset and KPI consistency.
 """)
 
+        st.caption(
+            "These are historical validation results for the "
+            "simulation components, not a completed regression "
+            "test of the entire integrated research dashboard."
+        )
 
+        st.code(
+            'python -m unittest discover -s . -p "test_*.py" -v',
+            language="powershell"
+        )
+
+        st.code(
+            "python validate_mowasalat_data.py",
+            language="powershell"
+        )
+
+        st.divider()
+
+        st.subheader(
+            "Operational limitations and interpretation"
+        )
+
+        st.markdown("""
+- No live Mowasalat telemetry, individual local trip records,
+  actual local crash exposure or complete official ODD
+  specification is available in the project datasets.
+
+- NHTSA report counts cannot establish comparative operator
+  safety or fault. The processed records do not provide
+  verified point coordinates for a crash map;
+  no coordinates are invented.
+
+- Waymo benchmarks cannot be directly transferred to Doha.
+  Different environments, reporting rules and exposure
+  definitions affect comparisons.
+
+- Synthetic boundaries can include non-drivable areas.
+  Road routing and geographic checks do not establish
+  road legality or full ODD compliance.
+
+- Operating hours, real traffic, sensor perception,
+  passenger demand and remote assistance workflows
+  are not fully modeled.
+
+- Initial available vehicles are not independently
+  assigned customer requests in the live simulation.
+
+- Scenario history is session-local, resettable and not
+  an audit-grade persistent log.
+
+- No real vehicle commands are issued.
+
+- Internet access may be needed for map tiles and frontend
+  CDN assets. Cached routes support simulation without
+  requesting new routes each tick.
+
+- Passing software tests verifies selected software
+  behaviors, not real-world autonomous vehicle safety
+  or deployment readiness.
+""")
+
+        st.warning(
+            "Technical validation and artifact integrity checks "
+            "do not replace independent source verification, "
+            "licensing review or real-world operational validation."
+        )
 elif page == "Live Simulation":
     st.markdown('<div class="page-intro"><h2>Live Simulation</h2><p>Monitor simulated movement, dispatch activity and safety scenarios.</p></div>', unsafe_allow_html=True)
     from simulation_engine import SimulationEngine, SCENARIOS, UPDATE_INTERVAL
@@ -2015,9 +2632,9 @@ elif page == "Live Simulation":
         st.dataframe(history, hide_index=True, use_container_width=True)
         st.download_button("Export Scenario History", history.to_csv(index=False), "simulation_events.csv", "text/csv", key="live_export")
         st.caption("History records manual scenario injections only. "
-    "Risk rules are illustrative. Partial ODD checks "
-    "cover speed, weather, road type and geographic "
-    "boundaries. Operating hours are not yet evaluated. "
-    "No real vehicle commands are issued.")
+            "Risk rules are illustrative. Partial ODD checks "
+            "cover speed, weather, road type and geographic "
+            "boundaries. Operating hours are not yet evaluated. "
+            "No real vehicle commands are issued.")
     live_panel()
     st.caption("Automatic updates occur while this page is open. Regulator / MOT reads the last simulation snapshot; other fleet pages retain their original static snapshots. No catch-up simulation is performed while away.")

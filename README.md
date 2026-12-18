@@ -1,12 +1,12 @@
 # Robotaxi Operations & Safety Dashboard
 
-**Mowasalat (Karwa) — Technical Affairs & Innovation | Take-home demonstration project**
+**Autonomous Mobility | Safety Analytics | Predictive Decision Support**
 
-A web-based decision-support prototype for monitoring a hypothetical autonomous taxi fleet in Doha, Qatar. It combines public local pilot information, international safety evidence and reproducible synthetic fleet operations. It is an independent demonstration, not an official Mowasalat system.
+A web-based decision-support prototype for monitoring a hypothetical autonomous taxi fleet in Doha, Qatar. It combines public local pilot information, international safety evidence and reproducible synthetic fleet operations.
 
 ## Business context
 
-The operator needs to monitor vehicle availability, service delivery, battery health, dispatch and operational exceptions. The Ministry of Transport (MOT) needs evidence about safety, operating restrictions, geographic boundary breaches and vehicles requiring review. The dashboard separates these perspectives and distinguishes actual published evidence from simulated performance.
+The dashboard supports two perspectives: fleet operators monitoring service, battery health and dispatch; and regulators reviewing safety, operating restrictions and geographic exceptions. Published evidence remains separate from simulated performance.
 
 ## Quick start
 
@@ -23,10 +23,10 @@ On macOS/Linux, activate with `source venv/bin/activate` instead.
 After installation, launch the website with one command:
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit (normally http://localhost:8501). Internet access is needed for external map tiles and Leaflet CDN assets. Cached route data is included in the project; route regeneration is not necessary for normal use. If the risk snapshot is missing or older than the fleet CSV, run `python risk_engine.py` before launching.
+Open http://localhost:8501 (or the URL printed by Streamlit). Internet access is required for map tiles and Leaflet assets. Cached routes are used by default. If the risk snapshot is missing or outdated, run `python risk_engine.py`.
 
 ## Dashboard workspace
 
@@ -38,13 +38,16 @@ Open the local URL printed by Streamlit (normally http://localhost:8501). Intern
 | Operational Performance | Availability, active service, trips, distance, illustrative revenue and zone-level analysis |
 | Regulator / MOT | Shared simulation snapshot, geographic and partial ODD metrics, safety alerts, review queue and recorded scenario event map |
 | Live Simulation | Road-based vehicle movement, start/pause/reset, dispatch, scenario injection, route and vehicle inspection |
+| Demand Forecasting | Retrospective synthetic demand forecasts, baseline comparisons, spatial errors and explainability |
+| Fleet Rebalancing | Virtual allocation strategies, potential coverage and reassignment trade-offs |
+| Scenario Analysis | Fleet size, demand pressure and forecast robustness decision support |
 | Data Sources & Methodology | Source register, generation assumptions, KPI definitions, validation and limitations |
 
 ## Dashboard screenshots
 
 ![Overview](screenshots/Overview/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-04%20160218.png)
 
-Browse the 55 screenshots by workspace:
+Browse the original 55 screenshots by workspace (legacy interface; newer research pages are not represented in this gallery):
 
 | Workspace | Gallery | Images |
 | --- | --- | ---: |
@@ -73,9 +76,18 @@ flowchart TD
     I --> D
     I --> J[Leaflet live map]
     J --> D
+    K[Qatar contextual data] --> L[Synthetic demand research]
+    L --> M[Temporal model evaluation]
+    M --> N[Frozen forecasts]
+    N --> O[Virtual fleet rebalancing]
+    O --> P[Sensitivity analysis]
+    N --> D
+    O --> D
+    P --> D
+    Q[Source registry and validation reports] --> D
 ```
 
-Python, Streamlit, pandas, NumPy and Plotly provide the application and analytics. JavaScript and Leaflet provide the interactive live map; OpenStreetMap and OSRM supply map and road geometry. Requests supports route retrieval. CSS provides a light, responsive interface. The development environment reported Python 3.12.3, Streamlit 1.68.0, pandas 3.1.2, NumPy 2.5.5, Plotly 7.2.0 and requests 2.34.2. The supplied requirements file records the environment; a fresh Windows virtual environment successfully installed all 35 pinned packages and started Streamlit on 2026-12-04. Two deprecation warnings were observed; full browser verification in that environment and pip check are not separately documented.
+**Application:** Python 3.12, Streamlit, pandas, NumPy, Plotly and PyArrow. **Mapping:** JavaScript, Leaflet, OpenStreetMap, OSRM, pyproj and Shapely. **Research:** CatBoost, scikit-learn, LightGBM, XGBoost and Optuna. The 61 pinned dependencies capture the working Windows environment; a fresh installation of the expanded environment remains untested.
 
 ## Algorithmic Architecture & Analytical Methods
 
@@ -99,11 +111,51 @@ The application combines deterministic risk assessment, geospatial analysis, dis
 
 ### Engineering Rationale
 
-Deterministic rules were selected to make operational and regulatory decisions traceable and explainable. The simulation combines cached road geometry, vehicle state transitions and configurable risk scenarios without requiring access to live fleet telemetry.
+Deterministic rules make operational and regulatory decisions traceable. Cached road geometry and configurable scenarios enable reproducible simulation without live telemetry.
 
-The risk engine uses the highest detected severity rather than averaging risk levels. Geographic compliance is assessed separately from assessment coverage, ensuring that unknown location information is not automatically classified as compliant.
+Risk aggregation retains the highest severity. Geographic compliance and assessment coverage are reported separately so unknown locations are not treated as compliant.
 
-External safety benchmarks are kept separate from synthetic Doha fleet metrics. The application does not predict crash probabilities, establish autonomous driving authorisation or claim globally optimal dispatch decisions.
+External safety benchmarks remain separate from synthetic fleet metrics; they do not establish local crash probabilities or driving authorisation.
+
+## Research and decision-support extension
+
+The research pipeline is separate from the live simulation. It uses synthetic hourly demand across five Doha zones and contextual inputs such as calendar, weather and geographic features. NYC taxi records are an external reference, not observed Qatar demand.
+
+### Demand forecasting
+
+Six CatBoost configurations were selected on chronological validation data across two modes (calendar-static and weather-scenario) and three horizons (1, 6 and 24 hours). Final test data was not used for reselection or refitting. Weather scenarios use realized target-hour weather; SHAP explanations are not causal.
+
+The dashboard reads frozen results: 376,000 prediction rows, 30 aggregate metric rows, 150 zone metric rows and 30 network metric rows. MAE, RMSE, WAPE and R² support retrospective comparison with baseline methods.
+
+### Fleet rebalancing
+
+Four policies share a synthetic replay with 12 eligible vehicles, two requests per vehicle-hour and a constrained limit of two virtual transfers per hour. A one-vehicle floor applies where eligible supply initially exists. Forecasts guide allocation; realized synthetic demand determines scores.
+
+| Strategy | Potential coverage | Potentially covered requests | Virtual reassignments |
+|---|---:|---:|---:|
+| Static | 52.11% | 46,452 | 0 |
+| Historical | 53.44% | 47,637 | 62 |
+| Predictive | 53.46% | 47,656 | 14 |
+| Constrained predictive | 53.46% | 47,656 | 14 |
+
+Over 2,516 hours and 89,143 synthetic requests, constrained predictive allocation gains 1.35 percentage points over static allocation (+1,204 potentially covered requests). Predictive and constrained predictive tie in this baseline. Coverage is a planning proxy, not completed trips.
+
+### Scenario analysis
+
+The study covers 93 scenarios and 372 strategy evaluations across fleet size, demand, capacity, move limits and forecast noise. All 30 fleet-demand interaction scenarios show positive constrained-predictive gains over static allocation. At the first tested 10% noise level, mean predictive coverage falls below historical coverage; this is not an operational threshold.
+
+### Research KPI definitions
+
+| Metric | Interpretation |
+|---|---|
+| MAE / RMSE | Mean absolute / root mean squared forecast error |
+| WAPE | Sum of absolute errors divided by sum of actual synthetic demand |
+| R² | Coefficient of determination |
+| Potential coverage | Potentially covered synthetic requests divided by synthetic demand |
+| Uncovered requests | Synthetic demand minus potentially covered requests |
+| Capacity utilization proxy | Potentially covered requests divided by illustrative capacity |
+| Virtual reassignments | Count of virtual vehicle transfers, not road trips |
+| Coverage gain | Difference in coverage, expressed in percentage points |
 
 ## Data sources and provenance
 
@@ -113,25 +165,29 @@ External safety benchmarks are kept separate from synthetic Doha fleet metrics. 
 | [NHTSA Standing General Order crash reporting](https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting) | Real external data | ADS crash report analytics |
 | [Waymo Safety Impact Data Hub](https://waymo.com/safety/impact/) | Real external data | Published exposure-adjusted crash rates and human benchmarks |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) / [OSRM](https://project-osrm.org/) | External geographic data | Map background and hypothetical road-based routes |
+| [NYC TLC](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) | External reference | 2025 taxi demand research |
+| Qatar context registry | Contextual data | Calendar, weather and geographic features |
 | `generate_fleet.py` | Synthetic | Vehicle positions, status, battery, speed, passengers and illustrative service totals |
 
-The local source register (`data/mowasalat/sources.json`) contains announcement-specific links, publication dates and access dates. NHTSA and Waymo data were accessed on 2026-12-03, as were OpenStreetMap/OSRM route data. NHTSA data was processed on the same date. The Waymo dataset covers September 2020–June 2026.
+`data/mowasalat/sources.json` records announcement links and dates. External safety and routing snapshots were accessed on 2026-12-03; Waymo coverage spans September 2020–June 2026.
 
-NHTSA processing retains ADS records and the latest version per report ID: 1,792 raw rows, 1,791 ADS rows and 1,745 deduplicated reports, with 1,744 unique incident IDs. Reports are not necessarily distinct crashes. Reporting changes in June 2025 and incomplete recent months limit comparisons. Counts are not exposure-adjusted operator safety rankings. Waymo comparisons use the published aggregate exposure and corresponding human benchmarks, not sums of overlapping geographic groups. Neither US dataset establishes Qatar crash rates.
+NHTSA preprocessing retains 1,745 latest-version ADS reports (1,744 unique incident IDs) from 1,792 raw rows. Reports are not necessarily distinct crashes. Reporting changes and incomplete months limit comparisons. Waymo uses published exposure-adjusted benchmarks, not sums of overlapping groups. Neither dataset establishes Qatar crash rates.
+
+The registry contains 22 entries (15 Qatar context, four external references and three Mowasalat/simulation). Context includes schedules, calendars, weather and POIs. NYC TLC validation records 12 monthly files and 48,722,602 rows. Independent source accuracy and licensing review remain pending.
 
 ## Simulation methodology
 
-Doha was selected because local pilot announcements provide relevant deployment context while public vehicle-level operational telemetry is unavailable. The synthetic fleet uses seed 42 and 50 vehicles across West Bay (12), The Pearl (10), Lusail (10), Msheireb (10) and Education City (8). Initial statuses are 26 in service, 12 available, 6 charging, 4 maintenance and 2 out of service. Status-dependent battery, speed and passenger ranges provide internally consistent demonstration inputs, not empirically calibrated fleet estimates.
+The seeded synthetic fleet (seed 42) contains 50 vehicles: West Bay 12, The Pearl 10, Lusail 10, Msheireb 10 and Education City 8. Initial statuses are 26 in service, 12 available, 6 charging, 4 maintenance and 2 out of service. These are illustrative inputs, not calibrated fleet estimates.
 
-The static snapshot uses randomized coordinates and illustrative daily service totals. The live simulation initializes vehicles on cached road routes, with 20 service routes and 20 pickup connections. It advances in five-second simulated ticks, models battery consumption at 0.30 percentage points/km and charging at 0.02 percentage points/second. Eligible vehicles finishing a route may receive another assignment after 15 seconds, with at least 25% battery, low risk, compliant ODD assessment and route continuity. Nominal pickup and service speeds are 25 and 35 km/h. Illustrative fares are QAR 10 plus QAR 2 per service km. Dispatch is predefined, not a real demand or optimization model.
+The static snapshot uses illustrative daily totals. Live simulation uses 20 cached service routes and 20 pickup connections, five-second ticks, battery consumption of 0.30 percentage points/km and charging of 0.02 percentage points/second. Dispatch requires route continuity, low risk, compliant ODD and at least 25% battery; reassignment may occur after 15 seconds. Nominal pickup/service speeds are 25/35 km/h; illustrative fare is QAR 10 + QAR 2/km.
 
 Live Simulation and Regulator / MOT share session state; other fleet views retain their static snapshot. Only the live page advances simulated time. Reset clears the scenario history and restores the initial simulation state.
 
 ## Risk and operational design domain (ODD)
 
-Five synthetic rectangular geofences are derived from route extents with a buffer. Geographic assessment is Inside, Outside or Unknown. Partial ODD checks include geography, speed, weather and road type; operating hours are displayed but not enforced. Risk rules also consider technical faults, sensor failures and battery conditions. Moving vehicles below 20% battery are flagged, with critical battery below 10%.
+Five buffered rectangular geofences support Inside, Outside and Unknown assessments. Partial ODD checks cover geography, speed, weather and road type; operating hours are not enforced. Risk rules include technical faults, sensor failures and battery thresholds (moving below 20%, critical below 10%).
 
-Manual scenarios include speed violations, adverse weather, low battery, technical faults, road type violations and geographic ODD breaches. A geographic breach scenario relocates a vehicle outside its assigned boundary and stops it in the simulation. Recorded event markers preserve scenario locations rather than following vehicles. They are not actual crashes or a complete automatically detected incident log.
+Scenarios include speed, weather, battery, technical faults, road type and geographic breaches. A geographic breach relocates and stops the vehicle. Event markers preserve recorded locations; they are not actual crashes or a complete incident log.
 
 ## KPI interpretation
 
@@ -185,7 +241,43 @@ robotaxi-dashboard/
     └── synthetic/             # Fleet and risk snapshots
 ```
 
+Additional research directories:
+
+```text
+dashboard_modules/     # Read-only research loaders and dashboard pages
+demand_forecasting/    # External reference demand research
+qatar_context/         # Context preparation and quality checks
+qatar_forecasting/     # Forecast evaluation, rebalancing and sensitivity
+models/                # Research model artifacts
+tests/                 # Additional automated tests
+notebooks/             # Research notebooks
+data/demand/           # NYC reference data and metadata
+data/qatar/            # Context, synthetic research and frozen evaluation outputs
+```
+
 ## Testing and validation
+
+### Final local validation — 2026-12-18
+
+| Check | Result |
+|---|---|
+| Python syntax and compilation | PASS |
+| Automated regression commands | PASS (final test counts not recorded) |
+| Mowasalat structural validation | 47 passed, 0 failed |
+| Qatar context recorded technical audit | 179 passed, 23 warnings, 0 failed |
+| NYC raw-data recorded validation | 12/12 files |
+| Final forecast artifacts | 5 verified |
+| Rebalancing artifacts | 11 verified |
+| Sensitivity artifacts | 20 verified |
+| Source registry | 22 unique entries, no missing display values |
+| Manual dashboard smoke test | 10/10 pages passed |
+| Live simulation start, pause, reset and speed scenario | PASS |
+| Direct shutdown after running live simulation | FAIL; workaround verified |
+| Independent source audit | PENDING |
+
+The current environment passes `python -m pip check`. A fresh installation of the expanded requirements has not yet been tested. The earlier test counts below are historical, not the final regression total.
+
+### Historical validation — 2026-12-04
 
 Final local regression results reported on 2026-12-04: Python syntax checks passed, 47/47 local data validation checks passed, 89/89 automated tests passed in 10.188 seconds, and the Streamlit server started successfully.
 
@@ -210,11 +302,31 @@ python -m unittest discover -s . -p "test_*.py" -v
 
 These checks cover software behavior and data structure, not autonomous driving safety certification or independent verification of public claims. Browser interactions and responsive layouts require separate manual testing.
 
+Additional final validation commands:
+
+```powershell
+python -m compileall -q dashboard_modules qatar_forecasting qatar_context demand_forecasting tests
+python -m unittest discover -s tests -p "test_*.py" -v
+python -c "from dashboard_modules.research_data import smoke_test; smoke_test()"
+python -c "from dashboard_modules.research_data import rebalancing_smoke_test; rebalancing_smoke_test()"
+python -c "from dashboard_modules.research_data import sensitivity_smoke_test; sensitivity_smoke_test()"
+python -c "from dashboard_modules.research_methodology import smoke_test; smoke_test()"
+```
+
 ## Reproducibility
 
-The synthetic fleet can be regenerated with `python generate_fleet.py`, followed by `python risk_engine.py`. Cached routes are used for ordinary execution. Route and geofence generation scripts are provided; regeneration may require network access and should be followed by risk snapshot regeneration and regression tests. The processed external safety datasets are included as snapshots; a complete automated external-data ingestion pipeline is not provided.
+Regenerate synthetic fleet data with `python generate_fleet.py` followed by `python risk_engine.py`. Route and geofence regeneration may require network access and subsequent regression testing. External safety data is supplied as snapshots rather than a complete ingestion pipeline.
+
+Preserve frozen evaluation outputs, manifests, relative paths and fingerprints under `data/qatar/forecasting/evaluation/`. Do not regenerate fleet data or overwrite frozen artifacts for a normal demonstration. Raw data and training artifacts may require separate distribution; portable packaging is not yet verified.
 
 ## Assumptions and limitations
+
+- Synthetic demand is not actual passenger demand, a market-size estimate or an operational forecast.
+- Contextual sources are proxies; weather uses a shared Doha grid and current geographic features are not historical observations.
+- Rebalancing assumes instantaneous virtual transfers and illustrative capacity, without queues, route feasibility, charging schedules or actual dispatch.
+- Sensitivity findings are conditional on the tested assumptions, not validated fleet-sizing recommendations.
+- Independent source accuracy and licensing review remain pending; technical artifact integrity is not source verification.
+- Live simulation startup can be delayed. Direct shutdown after running the live simulation can hang; the verified workaround is Pause, navigate to Overview, wait briefly, then press Ctrl+C. The root cause remains unresolved.
 
 - No live Mowasalat telemetry, actual customer demand, verified local crash exposure or official complete ODD boundaries are available in this prototype.
 - Synthetic geofences may include non-drivable areas; road routing does not imply regulatory authorization.
@@ -226,8 +338,6 @@ The synthetic fleet can be regenerated with `python generate_fleet.py`, followed
 
 ## Suggested demonstration
 
-Open Overview and Safety & Incidents to inspect the evidence. Open Live Simulation, reset, start playback and inspect a vehicle. Pause, apply a Geographic ODD Violation to an in-service vehicle, then open Regulator / MOT to inspect the boundary exception, review queue and recorded event location. With all 50 vehicles initially inside their boundaries, one injected breach reduces geographic compliance from 100% to 98%. Reset restores the baseline.
+Begin with Overview and Safety & Incidents. In Live Simulation, reset, start, pause and inject a geographic ODD breach. Inspect the exception in Regulator / MOT (one breach changes geographic compliance from 100% to 98%), then reset. Continue through Demand Forecasting, Fleet Rebalancing and Scenario Analysis. Finish with Data Sources & Methodology. Pause and return to Overview before shutdown.
 
----
-
-Independent take-home demonstration for Mowasalat (Karwa), Technical Affairs & Innovation. Not an official operational or regulatory system.
+For third-party data sources, attribution, and redistribution conditions, see [DATA_LICENSES.md](DATA_LICENSES.md).

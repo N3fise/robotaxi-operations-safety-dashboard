@@ -1,0 +1,293 @@
+{
+    "project": "Qatar Mobility Intelligence",
+    "timezone": "Asia/Qatar",
+    "sources": [
+        {
+            "source_id": "QAT-T001",
+            "title": "Area-Specific Traffic Peak Hour Timing Using Traffic Signal Detectors: A Case Study of Qatar",
+            "authors": [
+                "Almodather Mohammed",
+                "Ali Al-Saudi",
+                "Mohammed Al-Marri"
+            ],
+            "publication_year": 2023,
+            "observation_year": 2022,
+            "url": "https://journals.qu.edu.qa/index.php/CIC/article/view/3670",
+            "doi": "10.29117/cic.2023.0129",
+            "source_type": "Academic Research",
+            "geographic_scope": "Qatar, mainly Doha",
+            "sample_intersections": 318,
+            "data_type": "Published Empirical Summary",
+            "license": "CC BY-NC 4.0",
+            "verification_status": "Verified",
+            "limitations": [
+                "Historical traffic observations",
+                "Raw detector records not available",
+                "Traffic flow is not taxi demand",
+                "Not a zone-level hourly demand dataset"
+            ]
+        },
+        {
+            "source_id": "QAT-T002",
+            "title": "2023 Qatar Traffic Report",
+            "publisher": "QMIC",
+            "publication_year": 2024,
+            "observation_year": 2023,
+            "url": "https://qmic.com/2024/02/11/qmic-announces-key-findings-of-its-2023-qatar-traffic-report/",
+            "source_type": "Institutional Report",
+            "geographic_scope": "Qatar",
+            "data_type": "Published Empirical Summary",
+            "license": "Not confirmed",
+            "verification_status": "Verified",
+            "limitations": [
+                "Historical congestion statistics",
+                "Raw traffic records not available",
+                "Congestion is not taxi demand",
+                "Not a complete hourly time series"
+            ]
+        },
+        {
+            "source_id": "QAT-T003",
+            "title": "School Timings and Schedules",
+            "publisher": "Doha College",
+            "publication_year": null,
+            "access_date": "2026-12-14",
+            "url": "https://www.dohacollege.com/School-timings",
+            "source_type": "Official School Website",
+            "geographic_scope": "Al Wajba Campus, Doha",
+            "data_type": "Published Institutional Schedule",
+            "license": "Not confirmed",
+            "verification_status": "Verified",
+            "limitations": [
+                "Single international school",
+                "Not representative of all Qatar schools",
+                "Academic year not explicitly stated",
+                "School holidays not included",
+                "No observed passenger demand"
+            ]
+        },
+        {
+            "source_id": "QAT-T004",
+            "title": "Discovering Qatar Spring/Summer 2026",
+            "publisher": "Marhaba Qatar",
+            "publication_year": 2026,
+            "access_date": "2026-12-14",
+            "url": "https://embed-rech-01.dialog.cm/marhabaqatar/docs/discovering_qatar_spring_summer_2026",
+            "source_type": "Local Information Guide",
+            "geographic_scope": "Qatar",
+            "data_type": "Published Typical Schedule",
+            "license": "Not confirmed",
+            "verification_status": "Verified",
+            "limitations": [
+                "Typical rather than mandatory working hours",
+                "Private sector schedules vary by employer",
+                "Not specific to Mowasalat",
+                "No observed passenger demand"
+            ]
+        },
+        {
+            "source_id": "QAT-T005",
+            "title": "Day-to-Day Qatar",
+            "publisher": "Marhaba Qatar",
+            "access_date": "2026-12-14",
+            "url": "https://marhaba.qa/day-to-day-qatar/",
+            "source_type": "Local Information Guide",
+            "geographic_scope": "Qatar",
+            "data_type": "Published Typical Schedule",
+            "license": "Not confirmed",
+            "verification_status": "Verified",
+            "limitations": [
+                "Private sector weekend arrangements vary",
+                "Shift workers may follow different schedules",
+                "Not a statutory calendar"
+            ]
+        },
+        {
+            "source_id": "QAT-C001",
+            "title": "AlAdhan Prayer Times API",
+            "url": "https://aladhan.com/prayer-times-api",
+            "api_endpoint": "https://api.aladhan.com/v1/calendar",
+            "source_type": "Calculation API",
+            "geographic_scope": "Doha, Qatar",
+            "latitude": 25.2854473,
+            "longitude": 51.5310398,
+            "timezone": "Asia/Qatar",
+            "calculation_method": 10,
+            "method_name": "Qatar",
+            "data_type": "Calculated Prayer Times",
+            "license": "Not confirmed",
+            "limitations": [
+                "Calculated rather than observed data",
+                "Not independently checked against official prayer timetable",
+                "Single reference location for Doha",
+                "Not actual taxi demand"
+            ]
+        },
+        {
+            "source_id": "QAT-C002",
+            "title": "Official Ramadan and Eid Dates 2025",
+            "publisher": "Qatar News Agency",
+            "urls": [
+                "https://qna.org.qa/ar-QA/news/news-details?date=28%2F02%2F2025&id=لجنة-تحري-رؤية-الهلال-غدا-اول-ايام-شهر-رمضان-المبارك",
+                "https://qna.org.qa/en/news/news-bulletins-details?date=29%2F03%2F2025&id=0029-crescent-sighting-committee-announces-sunday-first-day-of-eid-al-fitr"
+            ],
+            "source_type": "Official Announcement",
+            "data_type": "Official Announced Calendar",
+            "year": 2025,
+            "geographic_scope": "Qatar"
+        },
+        {
+            "source_id": "QAT-C003",
+            "title": "Official Ramadan and Eid Dates 2026",
+            "publisher": "Qatar News Agency",
+            "urls": [
+                "https://qna.org.qa/en/news/news-details?date=17%2F02%2F2026&id=qatar-announces-start-of-ramadan-on-wednesday",
+                "https://qna.org.qa/en/news/news-details?date=18%2F03%2F2026&id=crescent-moon-sighting-committee-eid-al-fitr-starts-on-friday"
+            ],
+            "source_type": "Official Announcement",
+            "data_type": "Official Announced Calendar",
+            "year": 2026,
+            "geographic_scope": "Qatar"
+        },
+        {
+            "source_id": "QAT-C004",
+            "title": "Public Holiday Announcements 2025",
+            "publisher": "Amiri Diwan",
+            "url": "https://www.diwan.gov.qa/",
+            "year": 2025,
+            "source_type": "Government Announcement",
+            "verification_status": "Exact source URL pending"
+        },
+        {
+            "source_id": "QAT-C005",
+            "title": "Public Holiday Announcements 2026",
+            "publisher": "Amiri Diwan",
+            "url": "https://www.diwan.gov.qa/",
+            "year": 2026,
+            "source_type": "Government Announcement",
+            "verification_status": "Exact source URL pending"
+        },
+        {
+            "source_id": "QAT-C006",
+            "title": "Ramadan Working Hours 2025",
+            "publisher": "Qatar Cabinet",
+            "url": "https://www.cm.gov.qa/",
+            "year": 2025,
+            "source_type": "Government Announcement",
+            "verification_status": "Exact source URL pending"
+        },
+        {
+            "source_id": "QAT-C007",
+            "title": "Ramadan Working Hours 2026",
+            "publisher": "Qatar Cabinet",
+            "url": "https://www.cm.gov.qa/",
+            "year": 2026,
+            "source_type": "Government Announcement",
+            "verification_status": "Exact source URL pending"
+        },
+        {
+            "source_id": "QAT-C008",
+            "title": "Qatar Labour Law No. 14 of 2004 - Article 73",
+            "publisher": "State of Qatar",
+            "url": "https://www.almeezan.qa/",
+            "source_type": "Legislation",
+            "verification_status": "Exact source URL pending"
+        },
+        {
+            "source_id": "QAT-E001",
+            "title": "Open-Meteo Historical Weather API",
+            "publisher": "Open-Meteo",
+            "url": "https://open-meteo.com/en/docs/historical-weather-api",
+            "api_endpoint": "https://archive-api.open-meteo.com/v1/archive",
+            "underlying_model": "ECMWF ERA5",
+            "requested_model": "era5",
+            "source_type": "Historical Weather API",
+            "data_type": "Historical Weather Reanalysis",
+            "geographic_scope": "Doha, Qatar",
+            "requested_latitude": 25.2854473,
+            "requested_longitude": 51.5310398,
+            "timezone": "Asia/Qatar",
+            "start_date": "2025-01-01",
+            "end_date": "2026-11-30",
+            "temporal_resolution": "Hourly",
+            "spatial_resolution": "Approximately 25 km",
+            "variables": [
+                "temperature_2m",
+                "relative_humidity_2m",
+                "apparent_temperature",
+                "precipitation",
+                "rain",
+                "weather_code",
+                "wind_speed_10m",
+                "wind_gusts_10m",
+                "shortwave_radiation"
+            ],
+            "license": "Terms require final review",
+            "verification_status": "API connectivity and response validated",
+            "limitations": [
+                "Gridded reanalysis rather than street-level observations",
+                "Single reference location for Doha",
+                "Some variables are derived by the provider",
+                "December 2026 is excluded",
+                "Not observed taxi demand",
+                "Not measured vehicle energy consumption"
+            ]
+        },
+        {
+            "source_id": "QAT-G001",
+            "title": "OpenStreetMap Geographic Objects",
+            "publisher": "OpenStreetMap contributors",
+            "access_service": "Overpass API",
+            "url": "https://www.openstreetmap.org/",
+            "api_endpoint": "https://overpass-api.de/api/interpreter",
+            "documentation_url": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+            "license": "Open Database License (ODbL)",
+            "license_url": "https://www.openstreetmap.org/copyright",
+            "attribution": "© OpenStreetMap contributors",
+            "accessed_at": "2026-12-15T16:00:24.712635+00:00",
+            "osm_snapshots": [
+                "2026-12-15T15:55:06Z",
+                "2026-12-15T15:56:08Z",
+                "2026-12-15T15:57:10Z",
+                "2026-12-15T15:59:09Z"
+            ],
+            "source_type": "Public Geographic Database",
+            "data_type": "Mapped OSM Objects",
+            "geographic_scope": "Five synthetic operational geofences in Greater Doha, Qatar",
+            "categories": [
+                "office",
+                "commercial_building",
+                "residential_building",
+                "apartment_building",
+                "restaurant",
+                "cafe",
+                "hotel",
+                "school",
+                "university",
+                "shopping_mall",
+                "retail_shop",
+                "hospital",
+                "place_of_worship",
+                "metro_station",
+                "bus_stop",
+                "tram_stop",
+                "sports_centre",
+                "tourist_attraction"
+            ],
+            "verification_status": "API response and structural validation",
+            "limitations": [
+                "Not official administrative boundaries.",
+                "OSM coverage may be incomplete.",
+                "Objects may be outdated.",
+                "Distinct OSM objects may represent the same real-world entity.",
+                "Way and relation coordinates use Overpass bounding box centers.",
+                "Center-based inclusion does not measure full geometry intersection.",
+                "Gross geofence area may include water.",
+                "Current snapshot is not historical 2025 geographic data.",
+                "Object counts do not represent observed taxi demand.",
+                "ODbL redistribution obligations require review before publication."
+            ],
+            "is_taxi_demand": false
+        }
+    ]
+}

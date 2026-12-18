@@ -1,0 +1,125 @@
+
+{
+    "config_version": "1.0.0",
+    "model_name": "Context-Aware Synthetic Taxi Demand Generator",
+    "random_seed": 42,
+    "timezone": "Asia/Qatar",
+    "fleet_reference_size": 50,
+    "calibration_status": "Uncalibrated scenario assumptions",
+    "distribution": {
+        "type": "negative_binomial",
+        "dispersion": 8.0
+    },
+    "scenarios": {
+        "low": {
+            "demand_multiplier": 0.65,
+            "description": "Low demand operating scenario"
+        },
+        "base": {
+            "demand_multiplier": 1.0,
+            "description": "Reference operating scenario"
+        },
+        "high": {
+            "demand_multiplier": 1.5,
+            "description": "High demand capacity stress scenario"
+        }
+    },
+    "base_demand": {
+        "reference_trips_per_zone_hour": 6.0,
+        "zone_scale_min": 0.8,
+        "zone_scale_max": 1.2
+    },
+    "temporal": {
+        "hourly_profile": [
+            0.55,
+            0.40,
+            0.30,
+            0.25,
+            0.25,
+            0.40,
+            0.75,
+            1.30,
+            1.45,
+            1.15,
+            1.00,
+            1.05,
+            1.20,
+            1.30,
+            1.25,
+            1.10,
+            1.20,
+            1.45,
+            1.60,
+            1.50,
+            1.30,
+            1.15,
+            0.95,
+            0.75
+        ],
+        "weekend_day_multiplier": 0.85,
+        "weekend_evening_multiplier": 1.20,
+        "morning_peak_effect": 0.15,
+        "midday_peak_effect": 0.10,
+        "evening_peak_effect": 0.15,
+        "normal_commute_effect": 0.10,
+        "school_arrival_effect": 0.08,
+        "school_departure_effect": 0.08
+    },
+    "cultural": {
+        "ramadan_fasting_multiplier": 0.75,
+        "ramadan_night_multiplier": 1.25,
+        "pre_iftar_effect": 0.20,
+        "post_iftar_effect": 0.35,
+        "ramadan_commute_effect": 0.15,
+        "eid_al_fitr_multiplier": 1.20,
+        "eid_al_adha_multiplier": 1.15,
+        "national_holiday_multiplier": 1.10,
+        "friday_prayer_effect": 0.08
+    },
+    "environmental": {
+        "hot_effect": 0.10,
+        "extreme_heat_additional_effect": 0.10,
+        "high_thermal_load_effect": 0.08,
+        "high_humidity_effect": 0.04,
+        "rain_effect": 0.20,
+        "strong_wind_effect": 0.03,
+        "strong_gust_effect": 0.03
+    },
+    "geographical": {
+        "commercial_morning_effect": 0.35,
+        "commercial_commute_effect": 0.15,
+        "residential_morning_effect": 0.30,
+        "residential_evening_effect": 0.20,
+        "education_arrival_effect": 0.30,
+        "education_departure_effect": 0.30,
+        "leisure_weekend_effect": 0.35,
+        "leisure_evening_effect": 0.30,
+        "leisure_post_iftar_effect": 0.40,
+        "tourism_weekend_effect": 0.20,
+        "tourism_eid_effect": 0.25,
+        "commercial_ramadan_commute_effect": 0.25,
+        "residential_ramadan_commute_effect": 0.20,
+        "cultural_friday_effect": 0.15,
+        "transportation_rain_effect": 0.15
+    },
+    "stochastic": {
+        "daily_shared_log_sigma": 0.10,
+        "zone_daily_log_sigma": 0.08,
+        "hourly_log_sigma": 0.05
+    },
+    "bounds": {
+        "minimum_expected_demand": 0.05,
+        "maximum_expected_demand": 100.0,
+        "minimum_factor": 0.20,
+        "maximum_factor": 3.0
+    },
+    "provenance": {
+        "actual_taxi_demand": false,
+        "empirically_calibrated": false,
+        "uses_real_contextual_data": true,
+        "uses_assumed_demand_coefficients": true,
+        "operational_forecast": false,
+        "source_audit_status": "PENDING",
+        "purpose": "Research simulation and controlled fleet optimisation experiments"
+    }
+}

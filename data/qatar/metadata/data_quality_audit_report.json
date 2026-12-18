@@ -1,0 +1,1027 @@
+{
+  "generated_at": "2026-12-15T16:48:32.276483+00:00",
+  "technical_status": "PASS",
+  "source_audit_status": "PENDING",
+  "publication_ready": false,
+  "actual_taxi_demand": false,
+  "counts": {
+    "PASS": 179,
+    "WARNING": 23,
+    "FAIL": 0
+  },
+  "files_loaded": 14,
+  "total_rows": 18831,
+  "planned_context_rows": 83880,
+  "checks": [
+    {
+      "check": "Registry unique IDs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Independent source review QAT-T001",
+      "status": "WARNING",
+      "detail": "Verified; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-T002",
+      "status": "WARNING",
+      "detail": "Verified; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-T003",
+      "status": "WARNING",
+      "detail": "Verified; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-T004",
+      "status": "WARNING",
+      "detail": "Verified; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-T005",
+      "status": "WARNING",
+      "detail": "Verified; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-C001",
+      "status": "WARNING",
+      "detail": "Not recorded; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-C002",
+      "status": "WARNING",
+      "detail": "Not recorded; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-C003",
+      "status": "WARNING",
+      "detail": "Not recorded; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-C004",
+      "status": "WARNING",
+      "detail": "Exact source URL pending; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-C005",
+      "status": "WARNING",
+      "detail": "Exact source URL pending; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-C006",
+      "status": "WARNING",
+      "detail": "Exact source URL pending; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-C007",
+      "status": "WARNING",
+      "detail": "Exact source URL pending; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-C008",
+      "status": "WARNING",
+      "detail": "Exact source URL pending; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-E001",
+      "status": "WARNING",
+      "detail": "API connectivity and response validated; external evidence not checked by this script"
+    },
+    {
+      "check": "Independent source review QAT-G001",
+      "status": "WARNING",
+      "detail": "API response and structural validation; external evidence not checked by this script"
+    },
+    {
+      "check": "CSV inventory",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/prayer_times shape",
+      "status": "PASS",
+      "detail": "(730, 24)"
+    },
+    {
+      "check": "cultural/prayer_times primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/prayer_times duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/prayer_times required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "cultural/prayer_times no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/prayer_times provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/prayer_times source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/prayer_times calendar_source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/prayer_times timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/prayer_times finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/public_holidays shape",
+      "status": "PASS",
+      "detail": "(8, 13)"
+    },
+    {
+      "check": "cultural/public_holidays primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/public_holidays duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/public_holidays required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "cultural/public_holidays no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/public_holidays provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/public_holidays source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/public_holidays timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/public_holidays finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_calendar shape",
+      "status": "PASS",
+      "detail": "(2, 9)"
+    },
+    {
+      "check": "cultural/ramadan_calendar primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_calendar duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_calendar required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "cultural/ramadan_calendar no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_calendar provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_calendar source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_calendar finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_working_hours shape",
+      "status": "PASS",
+      "detail": "(4, 17)"
+    },
+    {
+      "check": "cultural/ramadan_working_hours primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_working_hours duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_working_hours required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "cultural/ramadan_working_hours no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_working_hours provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_working_hours source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_working_hours timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "cultural/ramadan_working_hours finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/hourly_weather shape",
+      "status": "PASS",
+      "detail": "(16776, 26)"
+    },
+    {
+      "check": "environmental/hourly_weather primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/hourly_weather duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/hourly_weather required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "environmental/hourly_weather no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/hourly_weather provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/hourly_weather source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/hourly_weather timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/hourly_weather finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/monthly_weather_summary shape",
+      "status": "PASS",
+      "detail": "(23, 17)"
+    },
+    {
+      "check": "environmental/monthly_weather_summary primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/monthly_weather_summary duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/monthly_weather_summary required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "environmental/monthly_weather_summary no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/monthly_weather_summary provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/monthly_weather_summary source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "environmental/monthly_weather_summary finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/points_of_interest shape",
+      "status": "PASS",
+      "detail": "(1244, 40)"
+    },
+    {
+      "check": "geographical/points_of_interest primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/points_of_interest duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/points_of_interest required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "geographical/points_of_interest no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/points_of_interest provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/points_of_interest source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/points_of_interest finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_metadata shape",
+      "status": "PASS",
+      "detail": "(5, 18)"
+    },
+    {
+      "check": "geographical/zone_metadata primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_metadata duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_metadata required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "geographical/zone_metadata no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_metadata provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_metadata timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_metadata finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_poi_profiles shape",
+      "status": "PASS",
+      "detail": "(5, 67)"
+    },
+    {
+      "check": "geographical/zone_poi_profiles primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_poi_profiles duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_poi_profiles required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "geographical/zone_poi_profiles no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_poi_profiles provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_poi_profiles source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "geographical/zone_poi_profiles finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/school_hours shape",
+      "status": "PASS",
+      "detail": "(12, 13)"
+    },
+    {
+      "check": "temporal/school_hours primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/school_hours duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/school_hours required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "temporal/school_hours no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/school_hours provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/school_hours source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/school_hours timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/school_hours finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_peak_hours shape",
+      "status": "PASS",
+      "detail": "(4, 9)"
+    },
+    {
+      "check": "temporal/traffic_peak_hours primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_peak_hours duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_peak_hours required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "temporal/traffic_peak_hours no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_peak_hours provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_peak_hours source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_peak_hours timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_peak_hours finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_statistics shape",
+      "status": "PASS",
+      "detail": "(7, 9)"
+    },
+    {
+      "check": "temporal/traffic_statistics primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_statistics duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_statistics required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "temporal/traffic_statistics no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_statistics provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_statistics source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_statistics finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar shape",
+      "status": "PASS",
+      "detail": "(7, 12)"
+    },
+    {
+      "check": "temporal/weekly_calendar primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "temporal/weekly_calendar no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar exception_source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar school_source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/weekly_calendar finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/working_hours shape",
+      "status": "PASS",
+      "detail": "(4, 12)"
+    },
+    {
+      "check": "temporal/working_hours primary key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/working_hours duplicate rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/working_hours required nulls",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "check": "temporal/working_hours no actual demand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/working_hours provenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/working_hours source_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/working_hours timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/working_hours finite numeric",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Hourly exact coverage",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Prayer exact coverage",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Weather date components",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Prayer date components",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Weather physical ranges",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Monthly count reconciliation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Monthly mean_temperature_c",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Monthly total_precipitation_mm",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Monthly total_rain_mm",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Ramadan interval 2025",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Ramadan interval 2026",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Ramadan flags and day numbers",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Prayer time format",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Prayer ordering",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Holiday duration",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Ramadan schedule conditional nulls",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Weekly calendar",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/school_hours time intervals",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/working_hours time intervals",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "temporal/traffic_peak_hours time intervals",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Weather-prayer join",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Weekday join",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Temporal audit execution",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Zone keys",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Zone names",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Zone area",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "POI identity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "POI counts",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "POI density",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "POI names",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category flags",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_office",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_commercial_building",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_residential_building",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_apartment_building",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_restaurant",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_cafe",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_hotel",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_school",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_university",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_shopping_mall",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_retail_shop",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_hospital",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_place_of_worship",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_metro_station",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_bus_stop",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_tram_stop",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_sports_centre",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Category reconciliation is_tourist_attraction",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Geofence geometry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "POI within geofence",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Synthetic boundary flags",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Planned hourly-zone grid",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Spatial audit execution",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Methodological limitation",
+      "status": "WARNING",
+      "detail": "Current OSM snapshot used only as static scenario context, not historical geography"
+    },
+    {
+      "check": "Methodological limitation",
+      "status": "WARNING",
+      "detail": "Single Doha weather grid shared across five zones"
+    },
+    {
+      "check": "Methodological limitation",
+      "status": "WARNING",
+      "detail": "Historical traffic and typical schedules are scenario proxies, not measured demand"
+    },
+    {
+      "check": "Methodological limitation",
+      "status": "WARNING",
+      "detail": "School schedule is one institution, not all schools"
+    },
+    {
+      "check": "Methodological limitation",
+      "status": "WARNING",
+      "detail": "Private workday flag requires semantic clarification"
+    },
+    {
+      "check": "Methodological limitation",
+      "status": "WARNING",
+      "detail": "OSM coverage and real-world entity deduplication not verified"
+    },
+    {
+      "check": "Methodological limitation",
+      "status": "WARNING",
+      "detail": "Source licenses and redistribution permissions require independent review"
+    },
+    {
+      "check": "Methodological limitation",
+      "status": "WARNING",
+      "detail": "Reanalysis is retrospective; operational forecasts must use information available at prediction time"
+    }
+  ]
+}

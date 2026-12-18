@@ -1,0 +1,51 @@
+﻿vehicle_id,zone,status,risk_level,odd_compliance,eligible_for_planning,synthetic_only
+KARWA-001,West Bay,In Service,Low,Compliant,False,True
+KARWA-002,West Bay,In Service,Low,Compliant,False,True
+KARWA-003,West Bay,In Service,Low,Compliant,False,True
+KARWA-004,West Bay,Out of Service,High,Compliant,False,True
+KARWA-005,West Bay,Charging,Low,Compliant,False,True
+KARWA-006,West Bay,Available,Low,Compliant,True,True
+KARWA-007,West Bay,Maintenance,Low,Compliant,False,True
+KARWA-008,West Bay,Maintenance,Low,Compliant,False,True
+KARWA-009,West Bay,Maintenance,Low,Compliant,False,True
+KARWA-010,West Bay,In Service,Low,Compliant,False,True
+KARWA-011,West Bay,Available,Low,Compliant,True,True
+KARWA-012,West Bay,Available,Low,Compliant,True,True
+KARWA-013,The Pearl,Charging,Low,Compliant,False,True
+KARWA-014,The Pearl,In Service,Low,Compliant,False,True
+KARWA-015,The Pearl,In Service,Low,Compliant,False,True
+KARWA-016,The Pearl,In Service,Low,Compliant,False,True
+KARWA-017,The Pearl,In Service,Low,Compliant,False,True
+KARWA-018,The Pearl,Charging,Low,Compliant,False,True
+KARWA-019,The Pearl,Available,Low,Compliant,True,True
+KARWA-020,The Pearl,In Service,Low,Compliant,False,True
+KARWA-021,The Pearl,Available,Low,Compliant,True,True
+KARWA-022,The Pearl,In Service,Low,Compliant,False,True
+KARWA-023,Lusail,Available,Low,Compliant,True,True
+KARWA-024,Lusail,In Service,Low,Compliant,False,True
+KARWA-025,Lusail,Available,Low,Compliant,True,True
+KARWA-026,Lusail,Charging,Low,Compliant,False,True
+KARWA-027,Lusail,In Service,Low,Compliant,False,True
+KARWA-028,Lusail,Charging,Low,Compliant,False,True
+KARWA-029,Lusail,Available,Low,Compliant,True,True
+KARWA-030,Lusail,In Service,Low,Compliant,False,True
+KARWA-031,Lusail,In Service,Low,Compliant,False,True
+KARWA-032,Lusail,Maintenance,Low,Compliant,False,True
+KARWA-033,Msheireb,Available,Low,Compliant,True,True
+KARWA-034,Msheireb,In Service,Low,Compliant,False,True
+KARWA-035,Msheireb,Charging,Low,Compliant,False,True
+KARWA-036,Msheireb,In Service,Low,Compliant,False,True
+KARWA-037,Msheireb,In Service,Low,Compliant,False,True
+KARWA-038,Msheireb,In Service,Low,Compliant,False,True
+KARWA-039,Msheireb,In Service,Low,Compliant,False,True
+KARWA-040,Msheireb,Available,Low,Compliant,True,True
+KARWA-041,Msheireb,In Service,Low,Compliant,False,True
+KARWA-042,Msheireb,In Service,Low,Compliant,False,True
+KARWA-043,Education City,In Service,Low,Compliant,False,True
+KARWA-044,Education City,Out of Service,High,Compliant,False,True
+KARWA-045,Education City,In Service,Low,Compliant,False,True
+KARWA-046,Education City,Available,Low,Compliant,True,True
+KARWA-047,Education City,Available,Low,Compliant,True,True
+KARWA-048,Education City,In Service,Low,Compliant,False,True
+KARWA-049,Education City,In Service,Low,Compliant,False,True
+KARWA-050,Education City,In Service,Low,Compliant,False,True

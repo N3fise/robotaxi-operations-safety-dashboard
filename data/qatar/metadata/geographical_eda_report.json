@@ -1,0 +1,138 @@
+{
+    "analysis_status": "SUCCESS",
+    "zone_count": 5,
+    "total_objects": 1244,
+    "category_count": 18,
+    "group_count": 8,
+    "total_area_km2": 20.494,
+    "overall_density_per_km2": 60.701,
+    "highest_density_zone": {
+        "zone": "Msheireb",
+        "density": 160.036
+    },
+    "lowest_density_zone": {
+        "zone": "Lusail",
+        "density": 6.413
+    },
+    "density_ratio_max_min": 24.955,
+    "named_object_percentage": 73.071,
+    "top_categories": [
+        {
+            "category": "retail_shop",
+            "group": "Commercial",
+            "object_count": 373
+        },
+        {
+            "category": "apartment_building",
+            "group": "Residential",
+            "object_count": 203
+        },
+        {
+            "category": "residential_building",
+            "group": "Residential",
+            "object_count": 170
+        },
+        {
+            "category": "restaurant",
+            "group": "Leisure",
+            "object_count": 157
+        },
+        {
+            "category": "cafe",
+            "group": "Leisure",
+            "object_count": 80
+        }
+    ],
+    "top_location_quotients": [
+        {
+            "zone_name": "Education City",
+            "category": "tram_stop",
+            "local_count": 11,
+            "global_count": 20,
+            "location_quotient": 22.071
+        },
+        {
+            "zone_name": "Lusail",
+            "category": "apartment_building",
+            "local_count": 36,
+            "global_count": 203,
+            "location_quotient": 5.0139
+        },
+        {
+            "zone_name": "West Bay",
+            "category": "office",
+            "local_count": 39,
+            "global_count": 64,
+            "location_quotient": 3.8094
+        },
+        {
+            "zone_name": "West Bay",
+            "category": "hotel",
+            "local_count": 32,
+            "global_count": 60,
+            "location_quotient": 3.334
+        },
+        {
+            "zone_name": "The Pearl",
+            "category": "residential_building",
+            "local_count": 136,
+            "global_count": 170,
+            "location_quotient": 2.4452
+        },
+        {
+            "zone_name": "West Bay",
+            "category": "commercial_building",
+            "local_count": 16,
+            "global_count": 45,
+            "location_quotient": 2.2227
+        },
+        {
+            "zone_name": "Msheireb",
+            "category": "retail_shop",
+            "local_count": 254,
+            "global_count": 373,
+            "location_quotient": 1.5047
+        },
+        {
+            "zone_name": "Education City",
+            "category": "residential_building",
+            "local_count": 6,
+            "global_count": 170,
+            "location_quotient": 1.4163
+        },
+        {
+            "zone_name": "The Pearl",
+            "category": "cafe",
+            "local_count": 37,
+            "global_count": 80,
+            "location_quotient": 1.4136
+        },
+        {
+            "zone_name": "Msheireb",
+            "category": "place_of_worship",
+            "local_count": 11,
+            "global_count": 19,
+            "location_quotient": 1.2792
+        }
+    ],
+    "low_object_count_zones": [
+        "Education City",
+        "Lusail"
+    ],
+    "coverage_completeness_verified": false,
+    "actual_taxi_demand": false,
+    "synthetic_boundaries": true,
+    "historical_geography": false,
+    "source_id": "QAT-G001",
+    "license": "ODbL",
+    "attribution": "© OpenStreetMap contributors",
+    "limitations": [
+        "OSM object counts are not demand counts.",
+        "Mapping completeness is not verified.",
+        "Geofence areas may include water.",
+        "Location quotients are descriptive.",
+        "Low counts may produce unstable ratios.",
+        "Group percentages may overlap.",
+        "Current geography is not historical geography."
+    ]
+}

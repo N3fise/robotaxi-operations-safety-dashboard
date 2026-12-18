@@ -1,0 +1,7 @@
+﻿mode,horizon,model,version,task,loss_function,shap_scale,sample_rows,sample_hours,feature_count,max_additivity_error,negative_raw_predictions,negative_demand_predictions,top_feature,top_feature_mean_abs_shap,unclassified_features
+calendar_static,1,catboost,initial,calendar_static_h1,Poisson,log expected demand,600,120,104,4.440892098500626e-15,0,0,target_hour,0.18380227549464265,0
+calendar_static,6,catboost,optimized,calendar_static_h6,Poisson,log expected demand,600,120,104,7.549516567451064e-15,0,0,target_hour,0.18411857948698543,0
+calendar_static,24,catboost,optimized,calendar_static_h24,Poisson,log expected demand,600,120,104,5.329070518200751e-15,0,0,target_is_night_time,0.1615875270690791,0
+weather_scenario,1,catboost,optimized,weather_scenario_h1,Poisson,log expected demand,600,120,134,7.993605777301127e-15,0,0,target_hour,0.2184764970409095,0
+weather_scenario,6,catboost,initial,weather_scenario_h6,Poisson,log expected demand,600,120,134,6.217248937900877e-15,0,0,target_hour,0.1857086461938943,0
+weather_scenario,24,catboost,optimized,weather_scenario_h24,Poisson,log expected demand,600,120,134,8.43769498715119e-15,0,0,target_is_night_time,0.1845527382823902,0
