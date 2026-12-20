@@ -145,8 +145,35 @@ risk_columns = ["vehicle_id", "risk_level", "risk_reasons", "odd_assessment"]
 if not set(risk_columns).issubset(risk_data.columns):
     st.error("Risk snapshot is missing required columns.")
     st.stop()
-if risk_data["vehicle_id"].duplicated().any() or set(risk_data["vehicle_id"]) != set(fleet["vehicle_id"]):
-    st.error("Fleet and risk snapshot do not match. Regenerate risk analysis.")
+from risk_engine import evaluate_fleet
+
+expected_risk = evaluate_fleet(
+    pd.read_csv(
+        DATA_DIR / "synthetic" / "robotaxi_fleet.csv"
+    )
+)
+
+expected_snapshot = (
+    expected_risk[risk_columns]
+    .fillna("")
+    .astype(str)
+    .sort_values("vehicle_id")
+    .reset_index(drop=True)
+)
+
+actual_snapshot = (
+    risk_data[risk_columns]
+    .fillna("")
+    .astype(str)
+    .sort_values("vehicle_id")
+    .reset_index(drop=True)
+)
+
+if not expected_snapshot.equals(actual_snapshot):
+    st.error(
+        "Risk snapshot does not match current fleet "
+        "assessment. Run python risk_engine.py again."
+    )
     st.stop()
 if risk_path.stat().st_mtime < (DATA_DIR / "synthetic" / "robotaxi_fleet.csv").stat().st_mtime:
     st.error("Risk snapshot is outdated. Run python risk_engine.py again.")

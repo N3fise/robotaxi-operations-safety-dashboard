@@ -1,0 +1,3 @@
+# Preserve exact bytes of research artifacts
+data/** -text
+models/** -text
